@@ -1268,5 +1268,456 @@
    <div class="vendor">${esc((d.description||"").slice(0,220))}${(d.description||"").length>220?"\u2026":""}</div></div>
    <div class="row" style="margin:0"><button class="btn ghost" onclick="admView(${d.id})">Ver conte\xFAdo</button><button class="btn" onclick="admProd(${d.id},true,false)">Aprovar</button><button class="btn ghost" onclick="admProd(${d.id},true,true)">Aprovar e confiar</button><button class="btn danger" onclick="admProd(${d.id},false)">Rejeitar</button></div></div>`).join("")||'<div class="empty">Sem produtos por aprovar.</div>';s.insertAdjacentHTML("afterbegin",`<div class="panel" style="margin-bottom:16px"><h3>Produtos por aprovar (${(state.admPending||[]).length})</h3>${r}</div>`)}})(),(async function(){try{await window.__hyd,window.loadProducts&&await window.loadProducts()}catch{}window.zSplashDone&&window.zSplashDone()})();
 </script>
+<style>
+/* ===== Ajuste mobile-first e novo cartão de produto (produtos digitais) ===== */
+html,body{overflow-x:hidden}
+img,video{max-width:100%;height:auto}
+@media (max-width:760px){
+  main{padding:12px 10px 110px!important}
+  h1{font-size:20px!important}
+  .sub{font-size:13px}
+  #catalog,#exploreList,#favGrid,#dRecommended{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .pc{padding:0!important;border-radius:14px!important;overflow:hidden;gap:0!important;box-shadow:0 2px 10px rgba(16,24,20,.07)!important;border:1px solid #e5ebe8!important;background:#fff}
+  .pc:hover{transform:none!important}
+  .pc-img{position:relative;aspect-ratio:1/1;overflow:hidden;background:#eef3f0}
+  .pc-img img{width:100%!important;height:100%!important;object-fit:cover;display:block;border-radius:0!important}
+  .pc-views{position:absolute;top:8px;right:8px;z-index:2;background:rgba(10,20,15,.6);color:#fff;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700;display:flex;gap:4px;align-items:center}
+  .pc-ribbon{position:absolute;left:8px;bottom:8px;z-index:2;background:#0b5d46;color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .pc-body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+  .pc-title{font-size:14px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;color:var(--text)}
+  .pc-meta{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pc-meta .link{font-size:11.5px}
+  .pc .rate{font-size:11px}
+  .pc-price{font-size:17px;font-weight:800;color:var(--brand);margin-top:2px;font-variant-numeric:tabular-nums}
+  .pc-instant{font-size:11.5px;color:var(--brand-2);font-weight:600}
+  .pc-actions{display:flex;gap:6px;margin-top:8px}
+  .pc-actions .btn{flex:1;min-height:36px;font-size:13px;padding:8px 6px;min-width:0}
+  .pc-actions .btn.ghost{flex:0.8}
+  .pc-actions .btn.danger{flex:0 0 36px;padding:8px 0}
+  .pc-actions .st{align-self:center;font-size:10.5px}
+  .btn{min-height:42px}
+  input,select,textarea{font-size:16px!important}
+  .hero,#view-inicio .hero{padding:22px 18px!important;min-height:0!important}
+  .hero h1{font-size:22px!important}
+  .features{grid-template-columns:1fr 1fr!important}
+  .cats-row .mosaic{grid-template-columns:repeat(2,1fr)!important}
+  .sticky-buy{bottom:64px!important}
+  table.tbl td{font-size:13px}
+}
+@media (max-width:360px){
+  #catalog,#exploreList,#favGrid,#dRecommended{gap:8px!important}
+  .pc-title{font-size:13px}
+  .pc-price{font-size:15px}
+}
+</style>
+<script>
+(function(){
+  var EYE='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  function rateOf(id){var v=(state.reviews||[]).filter(function(r){return r.pid===id});return{n:v.length,avg:v.length?v.reduce(function(s,r){return s+r.stars},0)/v.length:0}}
+  function stars(a){var k=Math.round(a);return "\u2605".repeat(k)+"\u2606".repeat(5-k)}
+  productCard=function(e,actions){
+    var r=rateOf(e.id);
+    var views=((state.stats||{})[e.id]||{views:0}).views;
+    var instant=e.delivery==="pdf"?"PDF \u00B7 download imediato":"Acesso imediato por link";
+    return '<div class="card pc" data-eye="1" data-pid="'+e.id+'">'
+      +'<div class="pc-img" style="background:'+e.color+'">'+coverImg(e)
+      +'<div class="pc-views">'+EYE+'<span data-views="'+e.id+'">'+views+'</span></div>'
+      +'<div class="pc-ribbon">\u26A1 Entrega imediata</div></div>'
+      +'<div class="pc-body">'
+      +'<div class="pc-title">'+esc(e.name)+'</div>'
+      +'<div class="pc-meta">'+esc(e.cat)+' \u00B7 por <a class="link" data-v="'+esc(e.vendor)+'" onclick="event.stopPropagation();openSeller(this.dataset.v)">'+esc(e.vendor)+'</a></div>'
+      +(r.n?'<div class="rate"><span class="stars">'+stars(r.avg)+'</span>'+r.avg.toFixed(1)+' ('+r.n+')</div>':'')
+      +'<div class="pc-price">'+eur(e.price)+'</div>'
+      +'<div class="pc-instant">'+instant+'</div>'
+      +'<div class="pc-actions">'+actions+'</div>'
+      +'</div></div>';
+  };
+  // Volta a desenhar as listagens já visíveis com o novo cartão
+  setTimeout(function(){
+    [function(){renderCatalog()},function(){renderExplore()},function(){renderRecommended()},function(){renderFavs()}].forEach(function(f){try{f()}catch(err){}});
+  },0);
+})();
+</script>
+<style>
+/* ===== Visual mais simples (mobile) ===== */
+@media (max-width:760px){
+  /* 1. Menos bordas e sombras; verde e dourado como únicos destaques */
+  .card,.panel,.pc,.kpi div,.wstat{box-shadow:none!important;border-color:#eef2f0!important}
+  .pc-ribbon{background:var(--brand)!important;box-shadow:none!important}
+  .pc-views{background:rgba(0,0,0,.42)!important}
+  /* 2. Imagem maior, texto curto */
+  .pc-img{aspect-ratio:4/5!important}
+  .pc-instant{display:none!important}
+  /* 3. Uma ação: toque no cartão abre o produto; só "Comprar" fica como botão */
+  .pc-actions .btn{flex:1 1 100%;min-height:40px}
+  /* 4. Hierarquia tipográfica */
+  .pc-title{font-size:14px;font-weight:600;color:var(--text);min-height:0;-webkit-line-clamp:2}
+  .pc-price{font-size:18px;font-weight:800;color:var(--brand)}
+  .pc-meta{font-size:11px;color:#8a9790}
+  /* 5. Menos ruído no topo */
+  .features{display:none!important}
+  .cats-row .mosaic{display:flex!important;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .cats-row .mosaic::-webkit-scrollbar{display:none}
+  .cats-row .mo{flex:0 0 auto;min-width:128px;scroll-snap-align:start;padding:12px}
+  .cats-row{margin:12px 0 16px}
+}
+</style>
+<script>
+(function(){
+  var EYE='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  function rateOf(id){var v=(state.reviews||[]).filter(function(r){return r.pid===id});return{n:v.length,avg:v.length?v.reduce(function(s,r){return s+r.stars},0)/v.length:0}}
+  function stars(a){var k=Math.round(a);return "\u2605".repeat(k)+"\u2606".repeat(5-k)}
+  // Toque em qualquer parte do cartão abre o produto (exceto botões/links)
+  window.pcOpen=function(ev,id){if(ev.target.closest&&ev.target.closest('button,a,input,select'))return;openProduct(id)};
+  productCard=function(e,actions){
+    // Remove o botão "Ver": o próprio cartão já abre o produto
+    var keep=(actions||'').replace(/<button[^>]*openProduct[^>]*>[\s\S]*?<\/button>/g,'');
+    var r=rateOf(e.id);
+    var views=((state.stats||{})[e.id]||{views:0}).views;
+    return '<div class="card pc" data-eye="1" data-pid="'+e.id+'" onclick="pcOpen(event,'+e.id+')" style="cursor:pointer">'
+      +'<div class="pc-img" style="background:'+e.color+'">'+coverImg(e)
+      +'<div class="pc-views">'+EYE+'<span data-views="'+e.id+'">'+views+'</span></div>'
+      +'<div class="pc-ribbon">\u26A1 Entrega imediata</div></div>'
+      +'<div class="pc-body">'
+      +'<div class="pc-title">'+esc(e.name)+'</div>'
+      +'<div class="pc-price">'+eur(e.price)+'</div>'
+      +'<div class="pc-meta">'+esc(e.vendor)+'</div>'
+      +(r.n?'<div class="rate"><span class="stars">'+stars(r.avg)+'</span>'+r.avg.toFixed(1)+' ('+r.n+')</div>':'')
+      +(keep?'<div class="pc-actions">'+keep+'</div>':'')
+      +'</div></div>';
+  };
+  setTimeout(function(){
+    [function(){renderCatalog()},function(){renderExplore()},function(){renderRecommended()},function(){renderFavs()}].forEach(function(f){try{f()}catch(err){}});
+  },0);
+})();
+</script>
+<style>
+/* ===== Tipografia ===== */
+body,button,input,select,textarea{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+/* 1. Títulos mais firmes */
+h1,h2,h3,.hero h1,.welcome h1,.sellerhead h1{letter-spacing:-.025em}
+/* 2. Poucos pesos: 400 texto, 600 nomes de cartão, 800 preços e títulos */
+h1,h2,.pc-price,.price,.kpi strong,.wstat strong{font-weight:800}
+.pc-title,.card h3,h3{font-weight:600}
+/* 5. Números alinhados */
+.price,.pc-price,.kpi strong,.wstat strong,#dKpi strong,.total,.chart-total,.rev-big,.tbl td,.delta{font-variant-numeric:tabular-nums}
+@media (max-width:760px){
+  /* 3. Texto um pouco maior no telemóvel */
+  body{font-size:15px!important}
+  .hint,.sub,.tag,.pc-meta,.vendor{font-size:12px!important}
+  .btn,.chip,.tab{font-size:14px}
+  h1{font-size:22px}
+}
+</style>
+<script>
+(function(){
+  // Carrega a Inter (o CSS já a declarava mas nunca a carregava)
+  if(!document.getElementById('inter-font')){
+    var l=document.createElement('link');l.id='inter-font';l.rel='stylesheet';
+    l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap';
+    document.head.appendChild(l);
+  }
+})();
+</script>
+<style>
+/* ===== Padrão de cores ===== */
+:root{
+  --brand:#0b5d46;          /* verde principal */
+  --brand-2:#0b5d46;        /* um só verde de ação */
+  --brand-dark:#083f30;     /* fundos escuros (menu, heróis) */
+  --brand-soft:#e6f3ee;     /* estados de sucesso */
+  --gold:#f5b82e;           /* só para comprar e preços em promoção */
+  --muted:#4f5f57;          /* texto secundário com contraste legível */
+  --danger:#b42318;         /* só erros e remoções */
+}
+/* 1. Um verde só: fundos escuros unificados */
+.drawer,#view-inicio .hero,.hero,.welcome,.cta-band,.sellerhead,.drawer .ucard{background:linear-gradient(120deg,var(--brand-dark),var(--brand))!important;background-image:none!important}
+.hero::after,#view-inicio .hero::after{display:none!important}
+/* 2. Dourado só para o que vende */
+.dnav button.active,.drawer .dnav button.active{background:rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none!important}
+.drawer .count,.drawer .dnav button.active .count{background:rgba(255,255,255,.18)!important;color:#fff!important}
+.drawer .logo .wm-gold,.drawer .logo span{color:#fff!important}
+.ucard .avatar,.sellerhead .avatar{background:#fff!important;color:var(--brand)!important}
+#featuredGrid > .card::before,.gthumb.on{background:var(--brand)!important;border-color:var(--brand)!important;color:#fff!important}
+.wprog > div.done span{background:var(--brand)!important;color:#fff!important}
+.welcome .tag{color:#fff!important}
+.pc-actions .btn{background:var(--gold)!important;color:#1a1a1a!important;font-weight:800}
+#view-checkout .btn.gold,#checkoutBtn,#coBody .btn.block{background:var(--brand)!important;color:#fff!important}
+/* 3. Texto secundário legível */
+.pc-meta,.vendor,.hint,.sub,.tag,.crumbs{color:var(--muted)!important}
+/* 4. Vermelho só para erros e remoções */
+.pc-ribbon,.tag,.chip.on{background:var(--brand)!important}
+.wstat .hint,.kpi small{color:var(--muted)}
+/* 5. Checkout calmo: sem enfeites, verde de confiança */
+#coBody .panel,#coBody .trust>div{box-shadow:none!important}
+#coBody .trust b{color:var(--brand)}
+#coBody .co-steps>div.on{background:var(--brand)!important;color:#fff!important}
+</style>
+<style>
+/* ===== Menu lateral sem números; contadores só na secção correspondente ===== */
+.drawer .count{display:none!important}
+.sec-count{display:inline-flex;align-items:center;margin-left:10px;vertical-align:middle;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px}
+</style>
+<script>
+(function(){
+  var prev=show;
+  function place(e){
+    var view=document.getElementById('view-'+e);
+    if(!view)return;
+    view.querySelectorAll('.sec-count').forEach(function(n){n.remove()});
+    var c=document.querySelector('#dnav button[data-go="'+e+'"] .count');
+    if(!c||!c.textContent.trim())return;
+    var h=view.querySelector('h1');
+    if(!h)return;
+    var b=document.createElement('span');
+    b.className='sec-count';
+    b.textContent=c.textContent.trim();
+    h.appendChild(b);
+  }
+  show=function(e){
+    var r=prev.apply(this,arguments);
+    try{place(e)}catch(err){}
+    return r;
+  };
+})();
+</script>
+<style>
+/* ===== Simplificação geral (mobile) ===== */
+.fx-sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .25s ease;display:flex;flex-direction:column;gap:10px;box-shadow:0 -10px 30px rgba(0,0,0,.12);max-height:80vh;overflow:auto}
+.fx-sheet.open{transform:none}
+.fx-sheet label{margin:4px 0 0}
+.fx-head{display:flex;justify-content:space-between;align-items:center}
+.fx-back{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:89;display:none}
+.fx-back.open{display:block}
+.empty-next{margin-top:12px}
+.guar-note{margin-top:10px;font-size:12px;color:var(--muted)}
+details.more{margin-top:4px;font-size:12px;color:var(--muted)}
+details.more summary{cursor:pointer;color:var(--brand);font-weight:600;list-style:none;padding:2px 0}
+details.more summary::-webkit-details-marker{display:none}
+details.more p{margin-top:4px}
+@media (max-width:760px){
+  /* Consistência: mesmos espaços entre blocos */
+  .view .panel,.view .card{margin-bottom:12px}
+  .view h1{margin-bottom:4px}
+  .view .sub{margin-bottom:14px}
+  .bbar button{font-size:11px}
+  .fx-toggle{white-space:nowrap}
+}
+</style>
+<script>
+(function(){
+  function on(sel,fn){var el=document.querySelector(sel);if(el){try{fn(el)}catch(e){}}}
+
+  // 1. Menu em três grupos: Comprar, Vender, Conta (Afiliar mantido à parte)
+  on('#dnav',function(nav){
+    var btns={};
+    nav.querySelectorAll('button[data-go]').forEach(function(b){btns[b.dataset.go]=b});
+    var groups=[
+      ['Comprar',['loja','compras','carrinho','guardados']],
+      ['Vender',['painel','vendedor','vendas','cupons','relatorios']],
+      ['Afiliar',['explorar','afiliado','indicar']],
+      ['Conta',['perfil','config','suporte','admin','sair']]
+    ];
+    nav.innerHTML='';
+    groups.forEach(function(g){
+      var items=g[1].filter(function(k){return btns[k]}).map(function(k){var b=btns[k];delete btns[k];return b});
+      if(!items.length)return;
+      var sec=document.createElement('div');sec.className='sec';sec.textContent=g[0];nav.appendChild(sec);
+      items.forEach(function(b){nav.appendChild(b)});
+    });
+    Object.keys(btns).forEach(function(k){nav.appendChild(btns[k])});
+  });
+
+  // 2. Barra inferior só com 4 atalhos
+  on('#bbar',function(bb){
+    var keep=['inicio','loja','compras','perfil'];
+    bb.querySelectorAll('button[data-view]').forEach(function(b){
+      if(keep.indexOf(b.dataset.view)<0){b.remove();return}
+      if(b.dataset.view==='perfil'){var s=b.querySelector('span');if(s)s.textContent='Conta'}
+    });
+  });
+
+  // 3. Filtros numa folha inferior (só telemóvel)
+  if(window.matchMedia('(max-width:760px)').matches){
+    on('#view-loja .row',function(row){
+      var sheet=document.createElement('div');sheet.className='fx-sheet';
+      var back=document.createElement('div');back.className='fx-back';
+      var head=document.createElement('div');head.className='fx-head';
+      head.innerHTML='<strong>Filtrar</strong>';
+      var close=document.createElement('button');close.className='btn ghost';close.textContent='Fechar';
+      head.appendChild(close);sheet.appendChild(head);
+      ['priceSel','sortSel'].forEach(function(id){var el=document.getElementById(id);if(el){el.style.width='100%';sheet.appendChild(el)}});
+      var aff=document.getElementById('affOnly');
+      if(aff){sheet.appendChild(aff.closest('label')||aff)}
+      var apply=document.createElement('button');apply.className='btn block';apply.textContent='Ver produtos';
+      sheet.appendChild(apply);
+      document.body.appendChild(sheet);document.body.appendChild(back);
+      var toggle=document.createElement('button');toggle.className='btn ghost fx-toggle';toggle.textContent='Filtros';
+      row.appendChild(toggle);
+      function open(v){sheet.classList.toggle('open',v);back.classList.toggle('open',v)}
+      toggle.onclick=function(){open(true)};
+      close.onclick=apply.onclick=back.onclick=function(){open(false)};
+    });
+  }
+
+  // 4. Estados vazios com um próximo passo
+  var nexts=[
+    [/publicaste produtos|n\u00e3o publicaste/i,'Publicar produto','vendedor'],
+    [/Ainda sem vendas/i,'Ver produtos para afiliar','explorar'],
+    [/pediste afilia/i,'Explorar produtos','explorar'],
+    [/guardaste nada|n\u00e3o guardaste/i,'Explorar produtos','loja'],
+    [/Ainda sem compras|sem compras/i,'Ver produtos','loja']
+  ];
+  function fixEmpty(){
+    document.querySelectorAll('.empty').forEach(function(el){
+      if(el.querySelector('button,.empty-next'))return;
+      var t=el.textContent;
+      for(var i=0;i<nexts.length;i++){
+        if(nexts[i][0].test(t)){
+          var w=document.createElement('div');w.className='empty-next';
+          var b=document.createElement('button');b.className='btn';b.textContent=nexts[i][1];
+          b.onclick=(function(v){return function(){show(v)}})(nexts[i][2]);
+          w.appendChild(b);el.appendChild(w);return;
+        }
+      }
+    });
+  }
+
+  // 5. Estado da compra em linguagem simples
+  var plain={'Pendente':'Aguarda confirma\u00e7\u00e3o','Aprovada':'Ativa','A pagar':'Aguarda pagamento'};
+  function fixStatus(){
+    document.querySelectorAll('#purchaseList .st').forEach(function(s){
+      var t=s.textContent.trim();
+      if(plain[t]&&s.textContent!==plain[t])s.textContent=plain[t];
+    });
+  }
+
+  // 6. Garantia perto do botão de compra
+  function fixGuarantee(){
+    document.querySelectorAll('#prodBody .buybox').forEach(function(box){
+      if(box.querySelector('.guar-note'))return;
+      if(!box.querySelector('button'))return;
+      var p=document.createElement('p');p.className='guar-note';
+      p.textContent='Garantia de reembolso de 7 dias.';
+      box.appendChild(p);
+    });
+  }
+
+  // 7. Textos longos: mostra a primeira frase e o resto fica em "Mais detalhes"
+  function shortenHints(){
+    if(!window.matchMedia('(max-width:760px)').matches)return;
+    document.querySelectorAll('p.hint').forEach(function(p){
+      if(p.children.length||p.id||p.closest('#view-checkout,#view-como,#view-termos,#view-privacidade,#view-curso,details'))return;
+      var t=p.textContent.trim();
+      if(t.length<150)return;
+      var m=t.match(/[.!?]\s/);if(!m)return;
+      var cut=m.index+1;
+      var first=t.slice(0,cut),rest=t.slice(cut).trim();
+      if(!rest)return;
+      var d=document.createElement('details');d.className='more';
+      var s=document.createElement('summary');s.textContent='Mais detalhes';
+      var rp=document.createElement('p');rp.className='hint';rp.textContent=rest;
+      d.appendChild(s);d.appendChild(rp);
+      p.textContent=first;
+      p.insertAdjacentElement('afterend',d);
+    });
+  }
+
+  function runAll(){try{fixEmpty()}catch(e){};try{fixStatus()}catch(e){};try{fixGuarantee()}catch(e){}}
+  var mo=new MutationObserver(function(){mo.disconnect();runAll();mo.observe(document.body,{childList:true,subtree:true,characterData:true})});
+  setTimeout(function(){regroupOnce();shortenHints();runAll();mo.observe(document.body,{childList:true,subtree:true,characterData:true})},300);
+  function regroupOnce(){}
+})();
+</script>
+<style>
+/* ===== Checkout curto: nome, e-mail, WhatsApp e forma de pagamento ===== */
+#view-checkout .co-steps,#view-checkout .trust{display:none!important}
+#view-checkout .panel{box-shadow:none!important}
+</style>
+<script>
+(function(){
+  var KEEP=['kName','kEmail','kWhats'];
+  var LABELS={kName:'Nome completo',kEmail:'E-mail (aqui recebes o acesso)',kWhats:'WhatsApp (opcional)'};
+  function slim(){
+    var root=document.getElementById('coBody');
+    if(!root)return;
+    var back=document.querySelector('#view-checkout button.btn.ghost');
+    if(back&&/Carrinho/.test(back.textContent)){back.textContent='\u2190 Voltar';back.onclick=function(){show('loja')}}
+    root.querySelectorAll('input,select,textarea').forEach(function(el){
+      var lab=el.previousElementSibling&&el.previousElementSibling.tagName==='LABEL'?el.previousElementSibling:null;
+      if(KEEP.indexOf(el.id)<0){
+        el.style.display='none';
+        if(lab)lab.style.display='none';
+        return;
+      }
+      if(lab&&LABELS[el.id])lab.textContent=LABELS[el.id];
+      if(el.id==='kWhats')el.placeholder='923 456 789';
+    });
+    root.querySelectorAll('p.hint').forEach(function(p){
+      if(!/Garantia/.test(p.textContent))p.style.display='none';
+    });
+  }
+  var target=document.getElementById('coBody');
+  if(target){
+    new MutationObserver(slim).observe(target,{childList:true});
+  }
+  setTimeout(slim,400);
+})();
+</script>
+<style>
+/* ===== Sinais de segurança e ambiente acolhedor ===== */
+.guar-note{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--brand-soft);color:var(--brand);font-size:12.5px;font-weight:600}
+.checkout-head{display:flex;gap:12px;align-items:center;margin:4px 0 14px;padding:14px;border-radius:14px;background:var(--brand-soft)}
+.checkout-head .shield{font-size:26px;line-height:1}
+.checkout-head strong{display:block;color:var(--brand);font-size:15px}
+.checkout-head span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+#view-checkout .panel{border-radius:16px}
+</style>
+<script>
+(function(){
+  var SHIELD='\uD83D\uDED1'; // placeholder replaced below
+  var SH='\uD83D\uDEE1\uFE0F';   // escudo
+  var BOLT='\u26A1';             // raio
+  function trust(){
+    // Ficha do produto: escudo + raio, no lugar da garantia de 7 dias
+    document.querySelectorAll('#prodBody .buybox .guar-note').forEach(function(n){
+      var t=SH+' Compra protegida e segura \u00B7 '+BOLT+' Entrega imediata';
+      if(n.textContent!==t)n.textContent=t;
+    });
+    // Textos de garantia no checkout passam a escudo
+    document.querySelectorAll('#coBody p.hint').forEach(function(p){
+      var t=SH+' Compra protegida. O acesso \u00e9 libertado depois de confirmarmos o pagamento.';
+      if(/Garantia/.test(p.textContent)&&p.textContent!==t)p.textContent=t;
+    });
+    // Cabeçalho acolhedor no checkout
+    var view=document.getElementById('view-checkout');
+    if(view&&!view.querySelector('.checkout-head')){
+      var h=view.querySelector('h1');
+      if(h){
+        var box=document.createElement('div');box.className='checkout-head';
+        box.innerHTML='<div class="shield">'+SH+'</div><div><strong>Comprar com seguran\u00e7a</strong><span>Est\u00e1s quase l\u00e1. S\u00f3 precisamos de alguns dados para te enviar o acesso.</span></div>';
+        h.insertAdjacentElement('afterend',box);
+      }
+    }
+  }
+  var mo=new MutationObserver(function(){mo.disconnect();try{trust()}catch(e){};mo.observe(document.body,{childList:true,subtree:true})});
+  setTimeout(function(){trust();mo.observe(document.body,{childList:true,subtree:true})},400);
+})();
+</script>
+<style>
+/* ===== Correção de contraste ===== */
+/* Etiquetas: texto verde sobre fundo verde-claro (antes ficavam verde sobre verde) */
+.tag{background:var(--brand-soft)!important;color:var(--brand)!important;border-color:transparent!important}
+/* Contador de visualizações: fundo mais escuro para o branco ler sobre qualquer foto */
+.pc-views{background:rgba(0,0,0,.62)!important}
+/* Texto de campos vazios: placeholder mais escuro */
+.input::placeholder,input::placeholder,textarea::placeholder{color:#6b7a72;opacity:1}
+/* Logótipo dourado no cabeçalho claro: dourado escuro para contraste */
+header .wm .wm-gold{color:#8a5e00!important}
+/* Modo escuro: textos secundários legíveis sobre fundo escuro */
+body.dark{--muted:#b3c4ba}
+body.dark .tag{background:#17302a!important;color:#7fe0b5!important}
+body.dark .guar-note,body.dark .checkout-head{background:#17302a!important;color:#7fe0b5!important}
+body.dark .checkout-head span{color:#b3c4ba!important}
 </body>
 </html>
