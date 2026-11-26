@@ -1718,5 +1718,96 @@ button[onclick*="buyNow("]:hover,button[onclick*="coConfirm("]:hover,#checkoutBt
   setTimeout(function(){addAff();mo.observe(document.body,{childList:true,subtree:true})},400);
 })();
 </script>
+<style>
+/* ===== Imagens de produto completas (sem cortes), com fundo neutro ===== */
+.pc-img img,.gmain img,.gthumb img,.thumb img,.pcard-thumb img,.ph-thumb img,.wimg img,.mhead .ph-thumb img{
+  object-fit:contain!important;
+  object-position:center!important;
+  width:100%;
+  height:100%;
+}
+.pc-img:has(img),.gmain:has(img),.thumb:has(img),.pcard-thumb:has(img),.ph-thumb:has(img),.gthumb:has(img){
+  background:#f3f6f4!important;
+}
+</style>
+<style>
+/* ===== Animações suaves em toda a plataforma ===== */
+@keyframes zFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes zFade{from{opacity:0}to{opacity:1}}
+@keyframes zSlideUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes zPop{0%{transform:scale(.96);opacity:0}100%{transform:scale(1);opacity:1}}
+.view.on{animation:zFadeUp .35s cubic-bezier(.2,.7,.3,1) both}
+.card,.panel,.kpi div,.wstat,.cat,.qa,.features>div{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background-color .2s ease}
+#catalog>.card,#exploreList>.card,#favGrid>.card,#dRecommended>.card,.pgrid>.card{animation:zFadeUp .4s cubic-bezier(.2,.7,.3,1) both}
+#catalog>.card:nth-child(2n){animation-delay:.04s}
+#catalog>.card:nth-child(n+3){animation-delay:.08s}
+#catalog>.card:nth-child(n+5){animation-delay:.12s}
+#catalog>.card:nth-child(n+7){animation-delay:.16s}
+.btn,.chip,.tab,.bbar button,.dnav button,.cat,.qa{transition:transform .12s ease,background-color .2s ease,color .2s ease,opacity .2s ease,box-shadow .2s ease}
+.btn:active,.chip:active,.cat:active,.qa:active,.pc:active{transform:scale(.97)}
+.pc:hover{transform:translateY(-2px)}
+.pc-img img{transition:transform .4s ease}
+.pc:hover .pc-img img{transform:scale(1.03)}
+.sticky-buy{animation:zSlideUp .35s cubic-bezier(.2,.7,.3,1) both}
+.toast{transition:transform .35s cubic-bezier(.2,.7,.3,1),opacity .25s ease;opacity:0}
+.toast.show{opacity:1}
+.overlay.open .modal{animation:zPop .25s ease both}
+.scrim,.fx-back{transition:opacity .25s ease}
+.bbar button.active .ic{animation:zPop .3s ease both}
+.checkout-head{animation:zFadeUp .4s ease both}
+#coBody>*{animation:zFade .3s ease both}
+.skel{animation:shim 1.2s ease infinite}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script>
+(function(){
+  // Coloca o método escolhido no checkout (estava em falta e fazia o botão falhar)
+  window.platformMethod=function(){return (state&&state.coMethod)||'express'};
+
+  var NAMES={express:'Multicaixa Express',banco:'Transfer\u00eancia banc\u00e1ria'};
+
+  // Confirmação do checkout: cria a encomenda e mostra como pagar
+  window.coConfirm=async function(){
+    try{
+      if(!state.user){
+        toast('Entra na tua conta para finalizar a compra');
+        show('entrar');
+        return;
+      }
+      var ids=(state.cart||[]);
+      if(!ids.length){toast('O carrinho est\u00e1 vazio');return}
+      var method=window.platformMethod();
+      var phoneEl=document.getElementById('kWhats');
+      var raw=phoneEl?phoneEl.value.trim().replace(/\D/g,''):'';
+      var phone=raw.length===9?'244'+raw:(raw.length===12&&raw.indexOf('244')===0?raw:'');
+      var at=state.attr;
+      var items=ids.map(function(id){
+        var code=at&&at.productId===id?at.code:null;
+        var markup=at&&at.productId===id?at.markup:0;
+        return {product:id,code:code,markup:markup};
+      });
+      var res=await window.sb.rpc('create_order',{
+        p_items:items,
+        p_method:NAMES[method]||NAMES.express,
+        p_phone:phone||'',
+        p_coupon:''
+      });
+      if(res.error){toast('N\u00e3o foi poss\u00edvel criar a encomenda: '+res.error.message);return}
+      state.cart=[];
+      state.bumpFrom={};
+      state.couponApplied=null;
+      state.coOrder=res.data.id;
+      var cc=document.getElementById('cartCount');if(cc)cc.textContent=0;
+      if(window.loadOrders){await window.loadOrders()}
+      renderCheckout();
+    }catch(err){
+      console.error(err);
+      toast('Algo correu mal ao criar a encomenda. Tenta outra vez.');
+    }
+  };
+})();
+</script>
 </body>
 </html>
