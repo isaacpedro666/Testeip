@@ -1342,18 +1342,17 @@ img,video{max-width:100%;height:auto}
 /* ===== Visual mais simples (mobile) ===== */
 @media (max-width:760px){
   /* 1. Menos bordas e sombras; verde e dourado como únicos destaques */
-  .card,.panel,.pc,.kpi div,.wstat{box-shadow:none!important;border-color:#eef2f0!important}
-  .pc-ribbon{background:var(--brand)!important;box-shadow:none!important}
-  .pc-views{background:rgba(0,0,0,.42)!important}
+  .card,.panel,.pc,.kpi div,.wstat{box-shadow:none!important}
+  .pc-ribbon{box-shadow:none!important}
   /* 2. Imagem maior, texto curto */
   .pc-img{aspect-ratio:4/5!important}
   .pc-instant{display:none!important}
   /* 3. Uma ação: toque no cartão abre o produto; só "Comprar" fica como botão */
   .pc-actions .btn{flex:1 1 100%;min-height:40px}
   /* 4. Hierarquia tipográfica */
-  .pc-title{font-size:14px;font-weight:600;color:var(--text);min-height:0;-webkit-line-clamp:2}
-  .pc-price{font-size:18px;font-weight:800;color:var(--brand)}
-  .pc-meta{font-size:11px;color:#8a9790}
+  .pc-title{font-size:14px;font-weight:600;min-height:0;-webkit-line-clamp:2}
+  .pc-price{font-size:18px;font-weight:800}
+  .pc-meta{font-size:11px}
   /* 5. Menos ruído no topo */
   .features{display:none!important}
   .cats-row .mosaic{display:flex!important;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:4px}
@@ -1371,7 +1370,7 @@ img,video{max-width:100%;height:auto}
   window.pcOpen=function(ev,id){if(ev.target.closest&&ev.target.closest('button,a,input,select'))return;openProduct(id)};
   productCard=function(e,actions){
     // Remove o botão "Ver": o próprio cartão já abre o produto
-    var keep=(actions||'').replace(/<button[^>]*openProduct[^>]*>[\s\S]*?<\/button>/g,'');
+    var keep=(actions||'').replace(/<button(?![^>]*(buyNow|toggleFav))[^>]*>[\s\S]*?<\/button>/g,'');
     var r=rateOf(e.id);
     var views=((state.stats||{})[e.id]||{views:0}).views;
     return '<div class="card pc" data-eye="1" data-pid="'+e.id+'" onclick="pcOpen(event,'+e.id+')" style="cursor:pointer">'
@@ -1419,40 +1418,6 @@ h1,h2,.pc-price,.price,.kpi strong,.wstat strong{font-weight:800}
   }
 })();
 </script>
-<style>
-/* ===== Padrão de cores ===== */
-:root{
-  --brand:#0b5d46;          /* verde principal */
-  --brand-2:#0b5d46;        /* um só verde de ação */
-  --brand-dark:#083f30;     /* fundos escuros (menu, heróis) */
-  --brand-soft:#e6f3ee;     /* estados de sucesso */
-  --gold:#f5b82e;           /* só para comprar e preços em promoção */
-  --muted:#4f5f57;          /* texto secundário com contraste legível */
-  --danger:#b42318;         /* só erros e remoções */
-}
-/* 1. Um verde só: fundos escuros unificados */
-.drawer,#view-inicio .hero,.hero,.welcome,.cta-band,.sellerhead,.drawer .ucard{background:linear-gradient(120deg,var(--brand-dark),var(--brand))!important;background-image:none!important}
-.hero::after,#view-inicio .hero::after{display:none!important}
-/* 2. Dourado só para o que vende */
-.dnav button.active,.drawer .dnav button.active{background:rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none!important}
-.drawer .count,.drawer .dnav button.active .count{background:rgba(255,255,255,.18)!important;color:#fff!important}
-.drawer .logo .wm-gold,.drawer .logo span{color:#fff!important}
-.ucard .avatar,.sellerhead .avatar{background:#fff!important;color:var(--brand)!important}
-#featuredGrid > .card::before,.gthumb.on{background:var(--brand)!important;border-color:var(--brand)!important;color:#fff!important}
-.wprog > div.done span{background:var(--brand)!important;color:#fff!important}
-.welcome .tag{color:#fff!important}
-.pc-actions .btn{background:var(--gold)!important;color:#1a1a1a!important;font-weight:800}
-#view-checkout .btn.gold,#checkoutBtn,#coBody .btn.block{background:var(--brand)!important;color:#fff!important}
-/* 3. Texto secundário legível */
-.pc-meta,.vendor,.hint,.sub,.tag,.crumbs{color:var(--muted)!important}
-/* 4. Vermelho só para erros e remoções */
-.pc-ribbon,.tag,.chip.on{background:var(--brand)!important}
-.wstat .hint,.kpi small{color:var(--muted)}
-/* 5. Checkout calmo: sem enfeites, verde de confiança */
-#coBody .panel,#coBody .trust>div{box-shadow:none!important}
-#coBody .trust b{color:var(--brand)}
-#coBody .co-steps>div.on{background:var(--brand)!important;color:#fff!important}
-</style>
 <style>
 /* ===== Menu lateral sem números; contadores só na secção correspondente ===== */
 .drawer .count{display:none!important}
@@ -1705,19 +1670,53 @@ details.more p{margin-top:4px}
 })();
 </script>
 <style>
-/* ===== Correção de contraste ===== */
-/* Etiquetas: texto verde sobre fundo verde-claro (antes ficavam verde sobre verde) */
-.tag{background:var(--brand-soft)!important;color:var(--brand)!important;border-color:transparent!important}
-/* Contador de visualizações: fundo mais escuro para o branco ler sobre qualquer foto */
-.pc-views{background:rgba(0,0,0,.62)!important}
-/* Texto de campos vazios: placeholder mais escuro */
-.input::placeholder,input::placeholder,textarea::placeholder{color:#6b7a72;opacity:1}
-/* Logótipo dourado no cabeçalho claro: dourado escuro para contraste */
-header .wm .wm-gold{color:#8a5e00!important}
-/* Modo escuro: textos secundários legíveis sobre fundo escuro */
-body.dark{--muted:#b3c4ba}
-body.dark .tag{background:#17302a!important;color:#7fe0b5!important}
-body.dark .guar-note,body.dark .checkout-head{background:#17302a!important;color:#7fe0b5!important}
-body.dark .checkout-head span{color:#b3c4ba!important}
+/* ===== Grelha de produtos no formato da referência (2 colunas, imagem quadrada) ===== */
+@media (max-width:760px){
+  main{padding-left:14px!important;padding-right:14px!important}
+  #catalog,#exploreList,#favGrid,#dRecommended{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 12px!important}
+  .pc{border-radius:12px!important}
+  .pc-img{aspect-ratio:1/1!important}
+  .pc-body{padding:10px 10px 12px!important}
+  /* Um só produto ocupa a largura toda */
+  #catalog > .pc:only-child,#exploreList > .pc:only-child,#favGrid > .pc:only-child,#dRecommended > .pc:only-child{grid-column:1/-1}
+}
+</style>
+<style>
+/* ===== Botões de compra numa cor própria (dourado), fora do verde ===== */
+button[onclick*="buyNow("],button[onclick*="coConfirm("],#checkoutBtn,.sticky-buy .btn,#coBody .btn.block{background:var(--gold)!important;color:#1a1a1a!important;font-weight:800;box-shadow:none}
+button[onclick*="buyNow("]:hover,button[onclick*="coConfirm("]:hover,#checkoutBtn:hover,.sticky-buy .btn:hover,#coBody .btn.block:hover{background:var(--gold-2)!important;color:#1a1a1a!important;opacity:1}
+</style>
+<style>
+/* ===== Pedir afiliação: passo depois de abrir o produto ===== */
+.req-aff{display:flex;flex-direction:column;gap:4px}
+.req-aff .hint{margin:0}
+</style>
+<script>
+(function(){
+  // Na página do produto, por baixo do botão de compra
+  function addAff(){
+    document.querySelectorAll('#prodBody .buybox').forEach(function(box){
+      if(box.querySelector('.req-aff'))return;
+      var m=box.innerHTML.match(/buyNow\((\d+)\)/);
+      if(!m)return;
+      var id=+m[1];
+      var p=(state.products||[]).find(function(x){return x.id===id});
+      if(!p||!p.affiliable||p.vendor==='A tua loja')return;
+      var a=(state.affs||[]).find(function(x){return x.productId===id});
+      var w=document.createElement('div');w.className='req-aff';w.style.marginTop='12px';
+      if(a){
+        var ok=a.status==='aprovado';
+        w.innerHTML='<span class="st '+(ok?'st-ok':'st-pend')+'" style="align-self:flex-start">'+(ok?'Afiliação aprovada':'Pedido de afiliação enviado')+'</span>';
+      }else{
+        w.innerHTML='<button class="btn ghost block" onclick="requestAff('+id+')">Pedir afiliação</button>'
+          +'<p class="hint">Ganhas comissão ao partilhar este produto.</p>';
+      }
+      box.appendChild(w);
+    });
+  }
+  var mo=new MutationObserver(function(){mo.disconnect();try{addAff()}catch(e){};mo.observe(document.body,{childList:true,subtree:true})});
+  setTimeout(function(){addAff();mo.observe(document.body,{childList:true,subtree:true})},400);
+})();
+</script>
 </body>
 </html>
