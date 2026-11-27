@@ -119,6 +119,25 @@ header{box-shadow:0 1px 0 #e1e9e5!important}
 #view-inicio .hero{border-radius:6px!important}
 #view-inicio .features{border-radius:6px!important}
 </style>
+<style>
+/* ===== Pagamento guiado ===== */
+.guide{background:#f4f8f6;border:1px solid #dfe8e3;border-radius:8px;padding:16px}
+.guide h3{margin:0 0 10px;font-size:16px;color:#14251d}
+.guide-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.guide-steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5}
+.guide-steps li span{flex:0 0 28px;height:28px;border-radius:50%;background:#0f5c43;color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.pay-box{padding:16px}
+.copy-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e6ece9}
+.copy-row:last-child{border-bottom:0}
+.copy-row.static{justify-content:flex-start}
+.copy-main{min-width:0}
+.copy-lbl{font-size:12px;color:#64736b;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.copy-val{font-size:16px;font-weight:700;color:#14251d;font-variant-numeric:tabular-nums;word-break:break-all}
+.copy-val.big{font-size:20px;letter-spacing:.04em}
+.copy-btn{flex:0 0 auto;border:1px solid #0f5c43;background:#fff;color:#0f5c43;border-radius:6px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.copy-btn:hover{background:#0f5c43;color:#fff}
+.warn-note{margin:16px 0 10px;font-size:14px;color:#8a3b00;background:#fff4e5;border:1px solid #f5d7a8;border-radius:6px;padding:10px 12px}
+</style>
 </head>
 <body>
 <div id="zl" role="status" aria-live="polite" aria-label="A carregar ZungaOnline"><div class="c"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="z" d="M22 24H78L22 76H78"/></svg><div class="n">Zunga<b>Online</b></div><div class="t">Descobre. Compra. Vende. Cresce.</div><div class="slow">A ligação está lenta. <button type="button" onclick="location.reload()">Tentar de novo</button></div></div></div>
@@ -440,12 +459,12 @@ header{box-shadow:0 1px 0 #e1e9e5!important}
 <!-- INDICAR -->
 <section class="view" id="view-indicar">
 <h1>Indicar amigos</h1>
-<p class="sub">Só quem tem conta pode indicar. Ganhas uma percentagem da taxa da ZungaOnline durante 3 meses de atividade de cada pessoa indicada.</p>
+<p class="sub">Ganha 1.500 Kz por cada pessoa que indicares e que faça uma venda de pelo menos 3.000 Kz.</p>
 <div class="grid2">
 <div class="panel">
 <h3 style="margin-bottom:8px">O teu link de indicação</h3>
 <div class="linkbox"><input aria-label="Link de indicação" class="input" id="refLink" readonly=""/><button class="btn" onclick="copyRef()">Copiar</button></div>
-<p class="hint" style="margin-top:10px"><span class="attn">Ganhas 10% da taxa da ZungaOnline durante 3 meses.</span></p>
+<p class="hint" style="margin-top:10px"><span class="attn">1.500 Kz por indicado, pago na primeira venda de no mínimo 3.000 Kz.</span></p>
 
 </div>
 <div class="panel">
@@ -2129,25 +2148,30 @@ function renderProductChecklist(){let saved=JSON.parse(localStorage.getItem('zo_
       '<div style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:8px"><span>Total</span><strong style="font-size:18px">' + eur(total) + '</strong></div></div>';
   }
 
+  function copyRow(label, shown, copyVal, big){
+    return '<div class="copy-row"><div class="copy-main"><div class="copy-lbl">' + label + '</div>' +
+      '<div class="copy-val' + (big ? ' big' : '') + '">' + esc(shown) + '</div></div>' +
+      '<button type="button" class="copy-btn" data-copy="' + esc(copyVal) + '" onclick="flowCopy(this)">Copiar</button></div>';
+  }
   function payBlock(o, m){
     var acc = payToAccount(m);
     if(!acc) return '<span class="attn">Conta de recebimento ainda não configurada. Contacta o suporte.</span>';
-    var head = '<div class="panel" style="background:var(--bg);padding:14px">' + methodLogo(m, true) + '<div class="hint" style="margin:0 0 6px">' + esc(METHOD_NAMES[m]) + '</div>';
+    var ref = orderRef(o);
+    var rows;
     if(acc.kind === "referencia"){
-      return head +
-        '<div>Banco: <strong>' + esc(acc.bank) + '</strong></div>' +
-        '<div>Entidade: <strong style="font-variant-numeric:tabular-nums">' + esc(acc.number) + '</strong></div>' +
-        '<div>Referência: <strong style="font-size:18px;letter-spacing:.04em;font-variant-numeric:tabular-nums">' + esc(orderRef(o)) + '</strong></div>' +
-        '<div>Titular: ' + esc(acc.holder) + '</div>' +
-        '<div class="hint" style="margin-top:8px">Paga em multibanco ou no balcão do banco, com a entidade e a referência acima.</div></div>';
+      rows = copyRow("Entidade", acc.number, acc.number) +
+        copyRow("Referência", ref, ref, true) +
+        '<div class="copy-row static"><div class="copy-main"><div class="copy-lbl">Titular</div><div class="copy-val">' + esc(acc.holder) + '</div></div></div>';
+    } else if(acc.kind === "banco"){
+      rows = copyRow("IBAN", acc.number, acc.number) +
+        copyRow("Referência", ref, ref, true) +
+        '<div class="copy-row static"><div class="copy-main"><div class="copy-lbl">Banco e titular</div><div class="copy-val">' + esc(acc.bank) + ' · ' + esc(acc.holder) + '</div></div></div>';
+    } else {
+      rows = copyRow("Número Multicaixa Express", fmtPhone(acc.number), acc.number) +
+        copyRow("Referência", ref, ref, true) +
+        '<div class="copy-row static"><div class="copy-main"><div class="copy-lbl">Titular</div><div class="copy-val">' + esc(acc.holder) + '</div></div></div>';
     }
-    var title = acc.kind === "banco" ? acc.bank : "Multicaixa Express";
-    var num = acc.kind === "banco" ? acc.number : fmtPhone(acc.number);
-    return head +
-      '<strong>' + esc(title) + '</strong>' +
-      '<div>Titular: ' + esc(acc.holder) + '</div>' +
-      '<div style="font-variant-numeric:tabular-nums;font-size:16px;font-weight:700;margin-top:4px">' + esc(num) + '</div>' +
-      '<div class="hint" style="margin-top:8px">Referência: <strong>' + esc(orderRef(o)) + '</strong> (escreve-a na descrição do pagamento)</div></div>';
+    return '<div class="panel pay-box">' + methodLogo(m, true) + rows + '</div>';
   }
 
   function p1(o){
@@ -2165,6 +2189,16 @@ function renderProductChecklist(){let saved=JSON.parse(localStorage.getItem('zo_
       '<button class="btn block" style="margin-top:16px" onclick="flowNext1()">Continuar</button></div>';
   }
 
+  function guideHtml(m){
+    var what = m === "referencia" ? "a entidade e a referência" : (m === "banco" ? "o IBAN" : "o número do Multicaixa Express");
+    var where = m === "referencia" ? "a máquina multibanco ou ao balcão do banco" : "a app Multicaixa (ou a app do seu banco)";
+    return '<div class="guide"><h3>Como pagar em 3 passos</h3><ol class="guide-steps">' +
+      '<li><span>1</span><div>Copie ' + what + ' abaixo. Copie também a referência.</div></li>' +
+      '<li><span>2</span><div>Vá a ' + where + ' e faça o pagamento com estes dados. Coloque a referência na descrição, se o sistema pedir.</div></li>' +
+      '<li><span>3</span><div>Guarde o comprovativo. Só depois clique em <strong>Já fiz o pagamento</strong>, envie o comprovativo e aguarde a confirmação em até 24 horas.</div></li>' +
+      '</ol></div>';
+  }
+
   function p2(o){
     var m = enabledMethods();
     if(!m.length) return '<div class="panel"><p class="attn">Não há formas de pagamento disponíveis de momento.</p><button class="btn ghost" onclick="flowGo(1)">← Dados</button></div>';
@@ -2174,10 +2208,11 @@ function renderProductChecklist(){let saved=JSON.parse(localStorage.getItem('zo_
         methodLogo(k, false) + '<strong>' + esc(METHOD_NAMES[k]) + '</strong><span class="hint" style="margin:0">' + esc(METHOD_DESC[k]) + '</span></button>';
     }).join("");
     return '<div class="panel"><h2 style="margin:0 0 4px">Pagamento</h2>' +
-      '<p class="hint" style="margin:0 0 12px">Escolhe a forma de pagamento e transfere o valor exato.</p>' +
       '<div class="pay-opts">' + opts + '</div>' +
+      '<div style="margin-top:16px">' + guideHtml(state.coMethod) + '</div>' +
       '<div style="margin-top:14px">' + payBlock(o, state.coMethod) + '</div>' +
-      '<button class="btn block" style="margin-top:16px" onclick="flowGo(3)">Já fiz o pagamento</button>' +
+      '<p class="warn-note">Só clique em "Já fiz o pagamento" depois de ter feito o pagamento.</p>' +
+      '<button class="btn block" onclick="flowGo(3)">Já fiz o pagamento</button>' +
       '<button class="btn ghost block" style="margin-top:8px" onclick="flowGo(1)">← Voltar aos dados</button></div>';
   }
 
@@ -2185,7 +2220,7 @@ function renderProductChecklist(){let saved=JSON.parse(localStorage.getItem('zo_
     if(o.proof){
       return '<div class="panel" style="text-align:center;padding:26px 18px">' +
         '<h2 style="margin:0 0 6px">Comprovativo recebido</h2>' +
-        '<p class="hint" style="margin:0 auto 14px;max-width:420px">Confirmamos em horário de expediente, normalmente em até 48 horas. Quando confirmarmos, o acesso fica disponível em Minhas compras.</p>' +
+        '<p class="hint" style="margin:0 auto 14px;max-width:420px">Confirmamos em até 24 horas. Quando confirmarmos, o acesso fica disponível em Minhas compras.</p>' +
         '<div><span class="st st-pend">Em análise</span></div>' +
         '<div class="hint" style="margin-top:12px">Referência: <strong>' + esc(orderRef(o)) + '</strong></div>' +
         '<button class="btn ghost block" style="margin-top:16px" onclick="flowDone()">Voltar à loja</button></div>';
@@ -2487,31 +2522,48 @@ function startWall(n){
   wallState.raf = requestAnimationFrame(tick);
 }
 
+function compressImage(file, maxW, quality){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      var scale = Math.min(1, maxW / img.width);
+      var w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+      var c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      var ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      var out = c.toDataURL("image/webp", quality);
+      if(out.indexOf("data:image/webp") !== 0) out = c.toDataURL("image/jpeg", quality);
+      URL.revokeObjectURL(url);
+      resolve(out);
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("imagem inválida")); };
+    img.src = url;
+  });
+}
+
 window.wallAdd = function(inp){
   var room = WALL_MAX - (state.wall || []).length;
   var files = Array.prototype.slice.call(inp.files || []);
   if(!files.length) return;
-  var valid = files.filter(function(f){ return /^image\//.test(f.type) && f.size <= WALL_MAX_BYTES; });
-  if(valid.length < files.length) toast("Algumas imagens foram ignoradas (só imagens até 1 MB)");
+  var valid = files.filter(function(f){ return /^image\//.test(f.type) && f.size <= 15 * 1024 * 1024; });
+  if(valid.length < files.length) toast("Algumas imagens foram ignoradas (só imagens até 15 MB)");
   valid = valid.slice(0, Math.max(room, 0));
   if(!valid.length){
     toast(room <= 0 ? "A vitrine já tem 8 imagens" : "Nenhuma imagem válida");
     inp.value = ""; return;
   }
-  var results = new Array(valid.length), done = 0;
-  valid.forEach(function(f, idx){
-    var fr = new FileReader();
-    fr.onload = function(){
-      results[idx] = fr.result;
-      done++;
-      if(done === valid.length){
-        results.forEach(function(src){ state.wall.push({ id: state.nextId++, src: src }); });
-        inp.value = "";
-        renderAdmin(); renderWall();
-        toast("Vitrine atualizada \u2713");
-      }
-    };
-    fr.readAsDataURL(f);
+  toast("A otimizar imagens...");
+  Promise.all(valid.map(function(f){ return compressImage(f, 1400, 0.8); })).then(function(results){
+    results.forEach(function(src){ state.wall.push({ id: state.nextId++, src: src }); });
+    inp.value = "";
+    renderAdmin(); renderWall();
+    toast("Vitrine atualizada \u2713");
+  }).catch(function(){
+    toast("Não foi possível processar uma das imagens");
+    inp.value = "";
   });
 };
 
@@ -2529,7 +2581,7 @@ function wallAdminHtml(){
   }).join("");
   return '<div class="panel" id="wallPanel" style="margin-bottom:16px;border-color:var(--gold)">' +
     '<h3 style="margin:0 0 4px">Vitrine da página inicial</h3>' +
-    '<p class="hint" style="margin:0 0 10px">Até 8 imagens no topo da página inicial. Deslizam sozinhas e podem ser arrastadas. Cada imagem até 1 MB.</p>' +
+    '<p class="hint" style="margin:0 0 10px">Até 8 imagens no topo da página inicial. Deslizam sozinhas e podem ser arrastadas. As imagens são comprimidas automaticamente ao carregar.</p>' +
     (thumbs ? '<div class="row" style="gap:8px;margin:0 0 10px">' + thumbs + '</div>' : '<p class="hint" style="margin:0 0 10px">Ainda sem imagens. A vitrine fica escondida.</p>') +
     '<label>Adicionar imagens (' + list.length + '/' + WALL_MAX + ')</label>' +
     '<input type="file" id="wallFiles" accept="image/*" multiple class="input field" style="padding:8px"' + (list.length >= WALL_MAX ? ' disabled' : '') + ' onchange="wallAdd(this)">' +
@@ -2552,6 +2604,102 @@ show = function(e){
 };
 
 renderWall();
+</script>
+
+<script>
+/* ===== Copiar dados de pagamento + mensagem "Copiado" ===== */
+window.flowCopy = function(btn){
+  var val = btn.getAttribute("data-copy") || "";
+  function done(){ showCopied(); }
+  function fallback(){
+    var t = document.createElement("textarea");
+    t.value = val; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(t);
+    done();
+  }
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(val).then(done, fallback);
+  } else {
+    fallback();
+  }
+};
+
+function showCopied(){
+  var old = document.getElementById("copyToast"); if(old) old.remove();
+  var el = document.createElement("div");
+  el.id = "copyToast";
+  el.setAttribute("role", "status");
+  el.textContent = "Copiado";
+  el.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#e65100;color:#fff;padding:12px 22px;border-radius:6px;font-weight:700;font-size:14px;z-index:300;box-shadow:0 6px 18px rgba(0,0,0,.2)";
+  document.body.appendChild(el);
+  setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 1600);
+}
+</script>
+
+<script>
+/* ===== Indicações: 1.500 Kz quando o indicado faz a primeira venda de no mínimo 3.000 Kz ===== */
+var REF_BONUS = 1500, REF_MIN_SALE = 3000;
+
+(function(){
+  var p = new URLSearchParams(location.search).get("ref");
+  if(p && /^MP[A-Z0-9]+$/.test(p)) state.pendingRef = p;
+})();
+
+function captureReferral(){
+  if(!state.user || !state.pendingRef) return;
+  var code = state.pendingRef;
+  state.pendingRef = null;
+  var referrer = Object.keys(state.refCodes || {}).find(function(k){ return state.refCodes[k] === code; });
+  if(!referrer || referrer === state.user.email) return;
+  var exists = state.refs.some(function(r){ return r.email === state.user.email; });
+  if(exists) return;
+  state.refs.push({ id: state.nextId++, name: state.user.name, email: state.user.email, referrer: referrer, joinedAt: Date.now(), firstSaleDone: false, bonusPaid: false });
+}
+
+var _finishAuthRef = finishAuth;
+finishAuth = function(msg){
+  _finishAuthRef(msg);
+  captureReferral();
+};
+
+var _settleRef = settleOrder;
+settleOrder = function(order, ok){
+  _settleRef(order, ok);
+  if(!ok || !state.user) return;
+  var rec = state.refs.find(function(r){ return r.email === state.user.email && !r.bonusPaid; });
+  if(!rec) return;
+  for(var i = 0; i < order.items.length; i++){
+    var it = order.items[i];
+    var p = state.products.find(function(x){ return x.id === it.productId; });
+    if(!p || p.vendor !== "A tua loja") continue;
+    if(it.final >= REF_MIN_SALE){
+      state.refEarn.push({ refId: rec.id, referrer: rec.referrer, amount: REF_BONUS, at: Date.now(), product: p.name });
+      rec.bonusPaid = true;
+      pushNote("Bónus de indicação: " + eur(REF_BONUS) + " (" + rec.name + ")");
+      break;
+    }
+  }
+  renderRefs();
+};
+
+renderRefs = function(){
+  if(!$("refList") || !state.user) return;
+  var code = refCodeFor(state.user.email);
+  $("refLink").value = BASE + "cadastro?ref=" + code;
+  var mine = state.refs.filter(function(r){ return r.referrer === state.user.email; });
+  var earned = state.refEarn.filter(function(e){ return e.referrer === state.user.email; }).reduce(function(s, e){ return s + e.amount; }, 0);
+  var pagos = mine.filter(function(r){ return r.bonusPaid; }).length;
+  $("refKpi").innerHTML = '<div><small>Indicados</small><strong>' + mine.length + '</strong></div>' +
+    '<div><small>Ganhos de indicação</small><strong class="green">' + eur(earned) + '</strong></div>';
+  $("refCap").textContent = "Bónus pagos: " + pagos + " de " + mine.length;
+  $("refList").innerHTML = mine.length ? mine.map(function(r){
+    var st = r.bonusPaid ? '<span class="st st-ok">Bónus pago</span>' : '<span class="st st-pend">Aguarda uma venda de 3.000 Kz</span>';
+    return '<div class="list-item"><div class="info"><strong>' + esc(r.name) + '</strong>' +
+      '<div class="vendor">Entrou em ' + new Date(r.joinedAt).toLocaleDateString("pt-PT") + '</div></div>' + st + '</div>';
+  }).join("") : '<div class="empty">Ainda sem indicados. Partilha o teu link para começar.</div>';
+};
 </script>
 </body>
 </html>
