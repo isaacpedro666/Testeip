@@ -2646,12 +2646,23 @@ function initHero(hb, n){
       if(im.classList.contains("hb-img")) fit(im);
     });
   }
-  function go(k){
+  var flipT = null;
+  function settle(){
+    clearTimeout(flipT);
+    sl.forEach(function(x, i){ x.classList.remove("flip-out", "flip-in", "under"); if(i !== cur) x.classList.remove("on"); });
+  }
+  function go(k, dir){
     k = (k + n) % n;
     if(k === cur) return;
+    if(!dir) dir = k > cur ? 1 : -1;
     load(k); load(k + 1);
-    sl[cur].classList.remove("on"); sl[cur].setAttribute("aria-hidden", "true");
-    sl[k].classList.add("on"); sl[k].removeAttribute("aria-hidden");
+    settle();
+    var old = sl[cur], nw = sl[k];
+    old.setAttribute("aria-hidden", "true"); nw.removeAttribute("aria-hidden");
+    if(reduce){ old.classList.remove("on"); nw.classList.add("on"); }
+    else if(dir > 0){ nw.classList.add("on"); old.classList.add("flip-out"); }
+    else { old.classList.add("under"); nw.classList.add("on", "flip-in"); }
+    if(!reduce) flipT = setTimeout(settle, 850);
     if(dots.length){ dots[cur].classList.remove("on"); dots[k].classList.add("on"); }
     cur = k;
   }
@@ -2660,12 +2671,12 @@ function initHero(hb, n){
   var warm = setTimeout(function(){ load(1); }, 1200);
 
   var prev = hb.querySelector(".hb-prev"), next = hb.querySelector(".hb-next");
-  prev.addEventListener("click", function(){ go(cur - 1); });
-  next.addEventListener("click", function(){ go(cur + 1); });
+  prev.addEventListener("click", function(){ go(cur - 1, -1); });
+  next.addEventListener("click", function(){ go(cur + 1, 1); });
   dots.forEach(function(d, k){ d.addEventListener("click", function(){ go(k); }); });
   hb.addEventListener("keydown", function(e){
-    if(e.key === "ArrowLeft"){ go(cur - 1); e.preventDefault(); }
-    else if(e.key === "ArrowRight"){ go(cur + 1); e.preventDefault(); }
+    if(e.key === "ArrowLeft"){ go(cur - 1, -1); e.preventDefault(); }
+    else if(e.key === "ArrowRight"){ go(cur + 1, 1); e.preventDefault(); }
   });
   hb.addEventListener("mouseenter", function(){ hover = true; });
   hb.addEventListener("mouseleave", function(){ hover = false; });
@@ -2676,7 +2687,7 @@ function initHero(hb, n){
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     drag = null;
     if(cancel) return;
-    if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) go(cur + (dx < 0 ? 1 : -1));
+    if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
   }
   hb.addEventListener("pointerup", function(e){ end(e, false); });
   hb.addEventListener("pointercancel", function(e){ end(e, true); });
@@ -2690,8 +2701,8 @@ function initHero(hb, n){
     wallState.iv = setInterval(function(){
       if(hover || drag || document.hidden || !seen) return;
       if(hb.contains(document.activeElement) && document.activeElement !== hb) return;
-      go(cur + 1);
-    }, 6000);
+      go(cur + 1, 1);
+    }, 5000);
   }
   wallState.cleanup = function(){ clearTimeout(warm); if(io) io.disconnect(); };
 }
@@ -3332,6 +3343,25 @@ button[onclick*="buyNow("]:hover,button[onclick*="coConfirm("]:hover,#checkoutBt
 <style>
 /* "Zunga" laranja */
 header .wm,.drawer .wm,.wm,body.dark header .wm{color:#F97316!important}
+</style>
+<style>
+/* ===== Vitrine: folhear de caderno + ícones do cartão trocados ===== */
+.hb{background:#0a2b20}
+.hb-slide{opacity:0;transform:none;transition:none!important;backface-visibility:hidden;will-change:transform,opacity}
+.hb-slide.on{opacity:1;transform:none;z-index:1}
+.hb-slide.under{opacity:1;z-index:1}
+.hb-slide.under::after,.hb-slide.on:not(.flip-in)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 55%);opacity:0;pointer-events:none;z-index:2}
+.hb-slide.flip-out{opacity:1;z-index:3;transform-origin:left center;animation:pgOut .75s cubic-bezier(.65,0,.35,1) forwards;pointer-events:none}
+.hb-slide.flip-in{opacity:1;z-index:3;transform-origin:left center;animation:pgIn .75s cubic-bezier(.65,0,.35,1) forwards;pointer-events:none}
+.hb-slide.flip-out::before,.hb-slide.flip-in::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(270deg,rgba(0,0,0,.35),rgba(0,0,0,0) 22%);animation:pgShade .75s ease-in-out forwards}
+.hb-slide.on:not(.flip-in):not(.flip-out):not(.under){}
+@keyframes pgOut{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+@keyframes pgIn{0%{transform:translateX(-100%)}100%{transform:translateX(0)}}
+@keyframes pgShade{0%,100%{opacity:0}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hb-slide.flip-out,.hb-slide.flip-in{animation:none}.hb-slide.flip-out{opacity:0}}
+/* cartão: olho no canto superior, coração no canto inferior */
+.pc-views{top:8px!important;bottom:auto!important;right:8px!important;left:auto!important}
+.pc-fav{top:auto!important;bottom:8px!important;right:8px!important}
 </style>
 </body>
 </html>
