@@ -733,7 +733,7 @@ header .bar{min-height:80px!important}
 </div>
 <div><h3 style="margin-bottom:6px">Histórico de saques</h3><div id="payoutList"></div>
 <h3 style="margin:18px 0 6px">Extrato de movimentos</h3>
-<select aria-label="Filtrar movimentos" class="select" id="stFilter" onchange="renderStatement()" style="width:auto;margin-bottom:8px">
+<label for="stFilter" style="display:block;margin:0 0 4px">Filtrar movimentos</label><select aria-label="Filtrar movimentos" class="select" id="stFilter" onchange="renderStatement()" style="width:auto;margin-bottom:8px">
 <option value="all">Todos</option><option value="in">Entradas</option><option value="out">Saídas</option>
 </select>
 <div id="statement"></div></div>
@@ -1937,7 +1937,7 @@ details.more p{margin-top:4px}
 <script>
 (function(){
   var KEEP=['kName','kEmail','kWhats'];
-  var LABELS={kName:'Nome completo',kEmail:'E-mail (aqui recebes o acesso)',kWhats:'WhatsApp (opcional)'};
+  var LABELS={kName:'Nome completo',kEmail:'E-mail',kWhats:'N\u00famero de telefone'};
   function slim(){
     var root=document.getElementById('coBody');
     if(!root)return;
@@ -1954,7 +1954,7 @@ details.more p{margin-top:4px}
       if(el.id==='kWhats')el.placeholder='923 456 789';
     });
     root.querySelectorAll('p.hint').forEach(function(p){
-      if(!/Garantia/.test(p.textContent))p.style.display='none';
+      if(!/Garantia/.test(p.textContent)&&!p.classList.contains('zg-lead'))p.style.display='none';
     });
   }
   var target=document.getElementById('coBody');
@@ -3812,5 +3812,203 @@ document.addEventListener("pointerout",function(e){
   setInterval(function(){ try{sync()}catch(e){} },800); try{sync()}catch(e){}
 })();
 </script>
+<style>
+/* ===== Checkout: formulário de dados do comprador (Enviar → Enviado ✓ → pagamento) ===== */
+#coBody .zg-data h2{margin:0 0 4px}
+#coBody .zg-data .zg-lead{margin:0 0 10px;color:#58675f!important;font-weight:500!important}
+#coBody .zg-data .btn.block.sent,#coBody .zg-data .btn.block.sent:hover{background:#15704c!important;color:#fff!important;box-shadow:0 4px 14px rgba(21,112,76,.28)!important;transform:none!important;filter:none!important;opacity:1}
+#coBody .zg-data .btn.block.sending{opacity:.75}
+#coBody .zg-data input:disabled{opacity:.7}
+.pq-buyer{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 14px;margin:10px 0 4px;padding:10px 12px;border:1px dashed #b9cfc4;border-radius:10px;background:#f3f8f5}
+.pq-buyer span{display:block;font-size:11px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#58675f}
+.pq-buyer strong{display:block;font-size:14px;word-break:break-word;color:#14251d}
+.pq-buyer a{font-size:12px;font-weight:700;color:#0a4430}
+</style>
+<script>
+/* ===== Pagamento: pedir Nome, Telefone e E-mail depois de "Comprar" ===== */
+(function(){
+  var busy = false;
+  var NM = {express:"Multicaixa Express", banco:"Transfer\u00eancia banc\u00e1ria", referencia:"Pagamento por refer\u00eancia"};
+  function $$(id){ return document.getElementById(id); }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function curOrder(){ return (state.orders || []).find(function(x){ return x.id === state.coOrder; }) || null; }
+
+  /* Guarda o que a pessoa escreve (não perde nada se o ecrã for redesenhado) */
+  document.addEventListener("input", function(e){
+    var id = e.target && e.target.id;
+    if(id !== "kName" && id !== "kWhats" && id !== "kEmail") return;
+    var g = state.coGuest = state.coGuest || {};
+    if(id === "kName") g.name = e.target.value;
+    if(id === "kWhats") g.phone = e.target.value;
+    if(id === "kEmail") g.email = e.target.value;
+  });
+
+  function formHtml(){
+    var u = state.user, g = state.coGuest || {}, o = curOrder();
+    var name  = g.name  != null ? g.name  : (o ? (o.contactName || o.buyer) : (u ? u.name : ""));
+    var email = g.email != null ? g.email : (o ? (o.contactEmail || o.email) : (u ? u.email : ""));
+    var phone = g.phone != null ? g.phone : (o && o.phone ? String(o.phone).replace(/^244/, "") : (u && u.phone ? String(u.phone).replace(/^244/, "") : ""));
+    return '<h2>Os teus dados</h2>' +
+      '<p class="hint zg-lead">Preenche para podermos acompanhar o teu pedido. Depois de enviares, mostramos os dados de pagamento.</p>' +
+      '<label>Nome completo</label><input class="input field" id="kName" autocomplete="name" value="' + esc(name) + '">' +
+      '<label>N\u00famero de telefone</label><input class="input field" id="kWhats" inputmode="tel" autocomplete="tel" placeholder="923 456 789" value="' + esc(phone) + '">' +
+      '<label>E-mail</label><input class="input field" id="kEmail" type="email" autocomplete="email" value="' + esc(email) + '">' +
+      '<button class="btn block" id="zgSendBtn" style="margin-top:16px" onclick="flowNext1()">Enviar</button>';
+  }
+
+  /* Troca o formulário antigo (fase 1) pelo novo */
+  function decorate(){
+    if(state.coPhase !== 1) return;
+    var btn = document.querySelector('#coBody button[onclick="flowNext1()"]');
+    var panel = btn && btn.closest(".panel");
+    if(!panel || panel.classList.contains("zg-data")) return;
+    panel.classList.add("zg-data");
+    panel.innerHTML = formHtml();
+  }
+  var prev = window.renderCheckout;
+  window.renderCheckout = function(){
+    var r = prev.apply(this, arguments);
+    try{ decorate(); }catch(e){ console.warn(e); }
+    return r;
+  };
+
+  /* Liga os dados à encomenda (nome/e-mail de contacto + telefone) */
+  async function saveContact(id, name, email, phone){
+    state.zgContacts = state.zgContacts || {};
+    state.zgContacts[id] = {name: name, email: email, phone: phone};
+    try{
+      var r = await window.sb.rpc("set_buyer_data", {oid: id, p_name: name, p_email: email, p_phone: phone});
+      if(r && r.error) console.warn("set_buyer_data:", r.error.message);
+    }catch(e){ console.warn("set_buyer_data", e); }
+  }
+  function applyLocal(){
+    var m = state.zgContacts || {};
+    (state.orders || []).forEach(function(o){
+      var c = m[o.id]; if(!c) return;
+      o.contactName = c.name; o.contactEmail = c.email; if(c.phone && !o.phone) o.phone = c.phone;
+    });
+  }
+
+  function setBtn(label, cls){
+    var b = $$("zgSendBtn"); if(!b) return;
+    b.textContent = label;
+    b.className = "btn block" + (cls ? " " + cls : "");
+    b.disabled = !!cls;
+  }
+  function lockInputs(v){ ["kName","kWhats","kEmail"].forEach(function(i){ if($$(i)) $$(i).disabled = v; }); }
+
+  window.flowNext1 = async function(){
+    if(busy || !$$("kName")) return;
+    if(!validateFields([
+      {id:"kName",  test:function(r){ return r.trim().split(/\s+/).filter(Boolean).length >= 2 && r.trim().length >= 5; }, msg:"Indica o nome completo"},
+      {id:"kWhats", test:function(r){ return !!cleanPhone(r.trim()); }, msg:"Telefone inv\u00e1lido (ex.: 923 456 789)"},
+      {id:"kEmail", test:function(r){ return /^\S+@\S+\.\S+$/.test(r.trim()); }, msg:"E-mail inv\u00e1lido"}
+    ])) return;
+    var name = $$("kName").value.trim().replace(/\s+/g, " "),
+        phoneRaw = $$("kWhats").value.trim(),
+        phone = cleanPhone(phoneRaw),
+        email = $$("kEmail").value.trim().toLowerCase();
+    state.coGuest = {name: name, phone: phoneRaw, email: email};
+    if(!state.user){ toast("Entra na tua conta para finalizar a compra"); show("entrar"); return; }
+
+    busy = true; lockInputs(true); setBtn("A enviar...", "sending");
+    try{
+      var cur = curOrder(), id;
+      if(cur){
+        id = cur.id;
+      } else {
+        var lines = coLines(state.user.email);
+        if(!lines.length){ toast("O carrinho est\u00e1 vazio"); lockInputs(false); setBtn("Enviar"); return; }
+        var m = state.coMethod || "express", c = activeCoupon();
+        var r = await window.sb.rpc("create_order", {
+          p_items: lines.map(function(p){ var g = typeof attrFor === "function" ? attrFor(p.p.id) : null; return {product: p.p.id, code: g ? g.code : null, markup: g ? g.markup : 0}; }),
+          p_method: NM[m] || "Multicaixa Express", p_phone: phone || "", p_coupon: c ? c.code : ""
+        });
+        if(r.error){ toast("N\u00e3o foi poss\u00edvel criar a encomenda: " + r.error.message); lockInputs(false); setBtn("Enviar"); return; }
+        id = r.data.id;
+      }
+      await saveContact(id, name, email, phone);
+      setBtn("Enviado \u2713", "sent");
+      if(!cur && window.loadOrders) await window.loadOrders();
+      applyLocal();
+      await sleep(900);
+      if(!cur){ state.cart = []; state.bumpFrom = {}; state.couponApplied = null; }
+      state.coOrder = id; state.coPhase = 2;
+      try{ updateCounts(); }catch(e){}
+      renderCheckout(); window.scrollTo(0, 0);
+    }catch(e){
+      console.warn(e);
+      toast("Erro de liga\u00e7\u00e3o. Tenta outra vez.");
+      lockInputs(false); setBtn("Enviar");
+    }finally{ busy = false; }
+  };
+
+  /* ---- Administração: dados do comprador anexados ao comprovativo ---- */
+  function waNum(p){ var d = String(p || "").replace(/\D/g, ""); return d.length === 9 ? "244" + d : d; }
+  function showPhone(p){
+    var d = waNum(p); if(!d) return "\u2014";
+    return d.indexOf("244") === 0 && d.length === 12 ? "+244 " + d.slice(3).replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3") : "+" + d;
+  }
+  function buyerBlock(o){
+    var name = o.contactName || o.buyer || "\u2014", email = o.contactEmail || o.email || "\u2014", d = waNum(o.phone);
+    return '<div class="pq-buyer">' +
+      '<div><span>Nome completo</span><strong>' + esc(name) + '</strong></div>' +
+      '<div><span>Telefone</span><strong>' + esc(showPhone(o.phone)) + '</strong>' +
+        (d ? '<a href="https://wa.me/' + d + '" target="_blank" rel="noopener">Abrir WhatsApp</a>' : '') + '</div>' +
+      '<div><span>E-mail</span><strong>' + esc(email) + '</strong></div></div>';
+  }
+  if(typeof pqCard === "function"){
+    var _pqCard = pqCard;
+    pqCard = function(o){
+      var h = _pqCard(o), mark = '<div class="pq-meta">';
+      var i = h.indexOf(mark);
+      return i < 0 ? h : h.slice(0, i) + buyerBlock(o) + h.slice(i);
+    };
+  }
+  async function fetchContacts(){
+    if(typeof isAdmin !== "function" || !isAdmin() || !window.sb) return;
+    var todo = (state.orders || []).filter(function(o){ return !o.zgFetched; });
+    if(!todo.length) return;
+    todo.forEach(function(o){ o.zgFetched = true; });
+    try{
+      var r = await window.sb.from("orders").select("id,contact_name,contact_email").in("id", todo.map(function(o){ return o.id; }));
+      if(r.error || !r.data) return;
+      var changed = false;
+      r.data.forEach(function(x){
+        var o = todo.find(function(t){ return t.id === x.id; });
+        if(o && (x.contact_name || x.contact_email)){ o.contactName = x.contact_name; o.contactEmail = x.contact_email; changed = true; }
+      });
+      if(changed) renderAdmin();
+    }catch(e){ console.warn(e); }
+  }
+  var _pl = window.pqLoadUrls;
+  if(typeof _pl === "function"){
+    window.pqLoadUrls = async function(){ await fetchContacts(); return _pl.apply(this, arguments); };
+  }
+})();
+</script>
+<style>
+/* ===== Com sessão iniciada: só um hambúrguer no topo (o que está junto ao Entrar/lado direito) ===== */
+@media (max-width:900px){
+  html body.app header .bar > #menuBtn,html body header .bar > #menuBtn{display:none!important}
+}
+</style>
+<style>
+/* ===== Botões sempre visíveis: nada transparente ===== */
+header .tab{color:#33453b!important;background:transparent!important}
+header .tab:hover,header .tab.active{color:#0d5c3e!important}
+header .tab.active::after{background:#F97316!important}
+header .tab#authBtn{background:#0d5c3e!important;color:#fff!important;border:1.5px solid #0d5c3e!important;font-weight:700!important}
+header .tab#authBtn:hover{background:#0a4430!important;color:#fff!important}
+.btn.ghost,#coBody .btn.ghost.block{background:#e7f3ec!important;color:#0a4430!important;border:1.5px solid #0a4430!important;font-weight:700!important}
+.btn.ghost:hover{background:#d3eadf!important}
+.btn.ghost:disabled{opacity:.6}
+.select,select.select,input[type=date].input{background:#fff!important;color:#14201a!important;border:1.5px solid #c9d6cf!important}
+:root[data-theme="dark"] header .tab,body.dark header .tab{color:#d6e6dd!important}
+:root[data-theme="dark"] header .tab:hover,:root[data-theme="dark"] header .tab.active,body.dark header .tab.active{color:#fff!important}
+:root[data-theme="dark"] .btn.ghost,body.dark .btn.ghost{background:#17372b!important;color:#3ddc97!important;border-color:#3ddc97!important}
+:root[data-theme="dark"] .select,body.dark .select,body.dark input[type=date].input{background:#10231b!important;color:#e8f3ed!important;border-color:#2f5a49!important}
+@media(min-width:901px){header nav{flex-wrap:nowrap!important}header nav .tab{white-space:nowrap}header .hsearch{width:170px!important}}
+</style>
 </body>
 </html>
