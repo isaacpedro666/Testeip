@@ -2360,17 +2360,17 @@ function renderProductChecklist(){let saved=JSON.parse(localStorage.getItem('zo_
         '<p class="hint" style="margin:0 auto 14px;max-width:420px">Confirmamos em até 24 horas. Quando confirmarmos, o acesso fica disponível em Minhas compras.</p>' +
         '<div><span class="st st-pend">Em análise</span></div>' +
         '<div class="hint" style="margin-top:12px">Referência: <strong>' + esc(orderRef(o)) + '</strong></div>' +
-        '<button class="btn ghost block" style="margin-top:16px" onclick="state.coReplace=true;renderCheckout()">Enviei o ficheiro errado. Enviar outro</button>' +
+        '<button class="btn ghost block" style="margin-top:16px" onclick="state.coReplace=true;forceCheckout()">Enviei o ficheiro errado. Enviar outro</button>' +
         '<button class="btn ghost block" style="margin-top:8px" onclick="flowDone()">Voltar à loja</button></div>';
     }
     return '<div class="panel"><h2 style="margin:0 0 4px">Comprovativo</h2>' +
       (o.proof ? '<p class="attn" style="margin:0 0 10px">O novo ficheiro vai substituir o anterior. Só o último fica para an\u00e1lise.</p>' : '') +
       '<p class="hint" style="margin:0 0 12px">Envia a foto ou o PDF do comprovativo, com a referência <strong>' + esc(orderRef(o)) + '</strong> visível.</p>' +
-      '<label class="upbox" style="cursor:pointer;margin:0"><strong>Escolher ficheiro</strong>' +
-      '<span class="hint" id="flowProofName" style="margin:0">Imagem ou PDF até 5 MB (otimizado automaticamente)</span>' +
-      '<input type="file" id="flowProof" accept="image/*,application/pdf" style="display:none" onchange="flowProofPick(this)"></label>' +
-      '<button class="btn block" id="flowSendBtn" style="margin-top:16px" onclick="flowSend()" disabled>' + (o.proof ? 'Enviar o comprovativo correto' : 'Enviar comprovativo') + '</button>' + (o.proof ? '<button class="btn ghost block" style="margin-top:8px" onclick="state.coReplace=false;renderCheckout()">Cancelar</button>' : '') +
-      '<button class="btn ghost block" style="margin-top:8px" onclick="flowGo(2)">← Voltar ao pagamento</button></div>';
+      '<div class="upbox" style="margin:0"><strong>1. Escolhe a foto ou o PDF</strong>' +
+      '<input type="file" id="flowProof" accept="image/*,application/pdf" style="width:100%;margin-top:8px" onchange="flowProofPick(this)">' +
+      '<span class="hint" id="flowProofName" style="margin:6px 0 0">Nenhum ficheiro escolhido</span></div>' +
+      '<button class="btn block" id="flowSendBtn" style="margin-top:16px" onclick="flowSend()" >' + (o.proof ? '2. Enviar o comprovativo correto' : '2. Enviar comprovativo') + '</button>' + (o.proof ? '<button class="btn ghost block" style="margin-top:8px" onclick="state.coReplace=false;forceCheckout()">Cancelar</button>' : '') +
+      '<button class="btn ghost block" style="margin-top:8px" onclick="flowGo(2)">← Voltar ao pagamento</button><p class="hint" style="text-align:center;margin:12px 0 0;font-size:11px">v28</p></div>';
   }
 
   function confirmed(){
@@ -2450,11 +2450,12 @@ function renderProductChecklist(){let saved=JSON.parse(localStorage.getItem('zo_
   };
 
   window.flowProofPick = function(inp){
-    var f = inp.files[0];
-    if(f && !(/^image\//.test(proofType(f)) || proofType(f) === "application/pdf")){ toast("Formato n\u00e3o suportado. Envia JPG, PNG, WEBP ou PDF."); inp.value = ""; return; }
-    var maxMB = (f && /^image\//.test(proofType(f))) ? 15 : 5; if(f && f.size > maxMB * 1024 * 1024){ toast("Ficheiro demasiado grande (máx. " + maxMB + " MB)"); inp.value = ""; return; }
-    var n = document.getElementById("flowProofName"); if(n) n.textContent = f ? f.name : "Imagem ou PDF até 5 MB (otimizado automaticamente)";
-    var b = document.getElementById("flowSendBtn"); if(b) b.disabled = !f;
+    var f = inp.files && inp.files[0], n = document.getElementById("flowProofName");
+    var m = document.getElementById("flowSendMsg"); if(m) m.textContent = "";
+    if(!f){ if(n) n.textContent = "Nenhum ficheiro escolhido"; return; }
+    var ft = proofType(f);
+    if(!(/^image\//.test(ft) || ft === "application/pdf")){ if(n) n.textContent = "Formato n\u00e3o suportado. Usa JPG, PNG ou PDF."; toast("Formato n\u00e3o suportado. Usa JPG, PNG ou PDF."); return; }
+    if(n) n.textContent = "\u2713 " + f.name + " (" + (f.size/1048576).toFixed(1) + " MB)";
   };
 
   window.flowSend = function(){
@@ -2942,34 +2943,54 @@ window.proofType = function(f){
   var m = /\.([a-z0-9]+)$/i.exec(f.name || ""), e = m ? m[1].toLowerCase() : "";
   return ({jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",pdf:"application/pdf"})[e] || "";
 };
+window.proofShrink = function(f){
+  return new Promise(function(res, rej){
+    var done = false, t = setTimeout(function(){ if(!done){ done = true; rej(new Error("timeout")); } }, 12000);
+    function fin(fn, v){ if(done) return; done = true; clearTimeout(t); fn(v); }
+    function draw(src, w, h){
+      var k = Math.min(1, 1600/Math.max(w, h)), cw = Math.round(w*k), ch = Math.round(h*k), c = document.createElement("canvas");
+      c.width = cw; c.height = ch; var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, cw, ch); x.drawImage(src, 0, 0, cw, ch);
+      c.toBlob(function(b){ b ? fin(res, b) : fin(rej, new Error("canvas")); }, "image/jpeg", 0.78);
+    }
+    function viaImg(){
+      var u = URL.createObjectURL(f), im = new Image();
+      im.onload = function(){ try{ draw(im, im.naturalWidth, im.naturalHeight); }catch(e){ fin(rej, e); } URL.revokeObjectURL(u); };
+      im.onerror = function(){ URL.revokeObjectURL(u); fin(rej, new Error("imagem inválida")); };
+      im.src = u;
+    }
+    if(window.createImageBitmap){ createImageBitmap(f).then(function(bm){ draw(bm, bm.width, bm.height); }).catch(viaImg); } else viaImg();
+  });
+};
 window.flowSend = function(){
-  var o = (state.orders||[]).find(function(x){ return x.id === state.coOrder; }), inp = document.getElementById("flowProof"), f = inp && inp.files[0];
-  var btn = document.getElementById("flowSendBtn");
+  var o = (state.orders||[]).find(function(x){ return x.id === state.coOrder; }), inp = document.getElementById("flowProof"), f = inp && inp.files && inp.files[0];
+  var btn = document.getElementById("flowSendBtn"), original = btn ? btn.textContent : "";
   function say(msg, bad){
     var el = document.getElementById("flowSendMsg");
-    if(!el && btn){ el = document.createElement("div"); el.id = "flowSendMsg"; el.style.cssText = "margin-top:10px;font-size:13px;font-weight:700;text-align:center"; btn.insertAdjacentElement("afterend", el); }
+    if(!el && btn){ el = document.createElement("div"); el.id = "flowSendMsg"; el.style.cssText = "margin-top:10px;font-size:14px;font-weight:700;text-align:center"; btn.insertAdjacentElement("afterend", el); }
     if(el){ el.textContent = msg; el.style.color = bad ? "#c0392b" : "#0a4430"; }
     if(bad) toast(msg);
   }
   function fail(err){
-    if(btn){ btn.disabled = false; btn.textContent = "Tentar outra vez"; }
     var m = (err && err.message) || String(err || "erro desconhecido");
-    say("Falha: " + (m === "imagem inválida" ? "n\u00e3o consegui abrir a imagem. Usa JPG, PNG ou PDF." : m), true);
+    var b2 = document.getElementById("flowSendBtn"); if(b2){ b2.disabled = false; b2.textContent = "Tentar outra vez"; }
+    say("Falha: " + (m === "imagem inválida" ? "n\u00e3o consegui abrir a imagem. Tenta um screenshot ou um PDF." : m), true);
   }
+  say("A processar...", false);
   try{
-    if(!o || !f){ say("Escolhe primeiro o ficheiro do comprovativo", true); return; }
-    var ft = proofType(f), isImg = /^image\//.test(ft), isPdf = ft === "application/pdf";
-    if(!isImg && !isPdf){ say("Formato n\u00e3o suportado. Envia JPG, PNG, WEBP ou PDF.", true); return; }
-    if(isPdf && f.size > 5*1024*1024){ say("O PDF tem mais de 5 MB. Envia uma foto do comprovativo.", true); return; }
+    if(!o){ say("Encomenda n\u00e3o encontrada. Volta atr\u00e1s e abre-a outra vez.", true); return; }
+    if(!f){ say("Primeiro toca em \u201CEscolher ficheiro\u201D e escolhe a foto ou o PDF.", true); return; }
+    var ft = proofType(f), isPdf = ft === "application/pdf", isImg = /^image\//.test(ft);
+    if(!isImg && !isPdf){ say("Formato n\u00e3o suportado. Usa JPG, PNG ou PDF.", true); return; }
+    if(isPdf && f.size > 5*1048576){ say("O PDF tem mais de 5 MB. Envia uma foto do comprovativo.", true); return; }
     var oldPath = o.proofPath || null;
     if(btn){ btn.disabled = true; btn.textContent = "A enviar..."; }
-    say("A enviar o comprovativo. Aguarda...", false);
-    var timer = setTimeout(function(){ fail(new Error("demorou demasiado. Verifica a internet e tenta outra vez.")); }, 60000), dead = false;
-    var work;
-    if(isPdf || f.size <= 1.5*1024*1024) work = Promise.resolve(f);
-    else work = compressImage(f, 1600, 0.75).then(function(d){ return fetch(d).then(function(r){ return r.blob(); }); }).catch(function(){ if(f.size <= 5*1024*1024) return f; throw new Error("imagem inválida"); });
+    say(isPdf || f.size <= 800*1024 ? "A enviar..." : "A preparar a imagem...", false);
+    var timer = setTimeout(function(){ fail(new Error("demorou demasiado. Verifica a internet e tenta outra vez.")); }, 90000);
+    var work = (isPdf || f.size <= 800*1024) ? Promise.resolve(f) :
+      window.proofShrink(f).catch(function(){ if(f.size <= 10*1048576) return f; throw new Error("imagem inválida"); });
     work.then(function(blob){
-      var type = blob.type || ft, ext = type === "application/pdf" ? "pdf" : (type === "image/webp" ? "webp" : (type === "image/png" ? "png" : "jpg"));
+      say("A enviar...", false);
+      var type = blob.type || ft, ext = type === "application/pdf" ? "pdf" : (type === "image/png" ? "png" : (type === "image/webp" ? "webp" : "jpg"));
       var path = state.user.id + "/" + o.id + "-" + Date.now() + "-comprovativo." + ext;
       return window.sb.storage.from("comprovativos").upload(path, blob, {contentType: type}).then(function(r){
         if(r.error) throw r.error;
@@ -2982,8 +3003,9 @@ window.flowSend = function(){
     }).then(function(){
       clearTimeout(timer);
       state.coReplace = false;
-      pushNote("Comprovativo recebido da encomenda #" + o.id);
-      updateCounts(); renderCheckout(); window.scrollTo(0, 0);
+      try{ pushNote("Comprovativo recebido da encomenda #" + o.id); }catch(e){}
+      try{ updateCounts(); }catch(e){}
+      window.forceCheckout(); window.scrollTo(0, 0);
       toast("Comprovativo enviado \u2713");
     }).catch(function(err){ clearTimeout(timer); fail(err); });
   }catch(err){ fail(err); }
@@ -3422,6 +3444,19 @@ header .wm,.drawer .wm,.wm,body.dark header .wm{color:#F97316!important}
     toast("Senha alterada \u2713");
   };
   if(window.sb) window.sb.auth.onAuthStateChange(function(ev){ if(ev==="PASSWORD_RECOVERY") setTimeout(window.showRecovery,300); });
+})();
+</script>
+<script>
+/* Proteção: eventos de sessão do Supabase (ao voltar do seletor de ficheiros/câmara) voltavam a desenhar o ecrã e apagavam o ficheiro escolhido */
+(function(){
+  var orig = window.renderCheckout;
+  if(typeof orig !== "function") return;
+  window.forceCheckout = function(){ window.__force = true; try{ orig.apply(window, arguments); } finally { window.__force = false; } };
+  window.renderCheckout = function(){
+    var i = document.getElementById("flowProof");
+    if(!window.__force && i && i.files && i.files.length && state.coPhase === 3) return;
+    return orig.apply(this, arguments);
+  };
 })();
 </script>
 </body>
