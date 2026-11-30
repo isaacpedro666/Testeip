@@ -309,7 +309,7 @@ header{position:sticky;top:0;z-index:50}
 <div class="sec">Afiliar</div>
 <button data-go="explorar"><svg class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg><span>Explorar produtos</span></button>
 <button data-go="afiliado"><svg class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M3 11v2a1 1 0 001 1h3l5 4V6L7 10H4a1 1 0 00-1 1z"></path><path d="M16 8a5 5 0 010 8"></path></svg><span>Minhas afiliações</span> <span class="count" id="cntAff">0</span></button>
-<button data-go="indicar"><svg class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg><span>Indicar amigos</span></button>
+<button data-go="indicar"><svg class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg><span>Zunga Indica</span></button>
 <div class="sec">Comprar</div>
 <button data-go="compras"><svg class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" x2="21" y1="6" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg><span>Minhas compras</span> <span class="count" id="cntBuy">0</span></button>
 <button data-go="carrinho"><svg class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"></path></svg><span>Carrinho</span> <span class="count" id="cntCart">0</span></button>
@@ -414,7 +414,7 @@ header{position:sticky;top:0;z-index:50}
 <h3 style="margin-bottom:8px">Metas</h3>
 <div id="goalList"></div>
 <div class="grid2" style="gap:8px;margin-top:4px">
-<div><label>Vendas do mês (Kz)</label><input class="input field" id="gSales" min="1" onchange="setGoal('salesKz',this.value)" type="number"/></div>
+<div><label>Vendas do mês (Kz)</label><div class="hint" style="padding:10px 0"><strong>10.000 Kz</strong> · meta fixa</div><input hidden id="gSales" type="number"/></div>
 <div><label>Produtos publicados</label><input class="input field" id="gProducts" min="1" onchange="setGoal('products',this.value)" type="number"/></div>
 </div>
 <div style="margin-top:8px"><label>Afiliados aprovados</label><input class="input field" id="gAff" min="1" onchange="setGoal('affiliates',this.value)" type="number"/></div>
@@ -578,13 +578,13 @@ header{position:sticky;top:0;z-index:50}
 </section>
 <!-- INDICAR -->
 <section class="view" id="view-indicar">
-<h1>Indicar amigos</h1>
-<p class="sub">Ganha 1.500 Kz por cada pessoa que indicares e que faça uma venda de pelo menos 3.000 Kz.</p>
+<h1>Zunga Indica</h1>
+<p class="sub" id="zoIndicaSub">Ganha recompensas por cada pessoa que indicares.</p>
 <div class="grid2">
 <div class="panel">
 <h3 style="margin-bottom:8px">O teu link de indicação</h3>
 <div class="linkbox"><input aria-label="Link de indicação" class="input" id="refLink" readonly=""/><button class="btn" onclick="copyRef()">Copiar</button></div>
-<p class="hint" style="margin-top:10px"><span class="attn">1.500 Kz por indicado, pago na primeira venda de no mínimo 3.000 Kz.</span></p>
+<p class="hint" style="margin-top:10px"><span class="attn" id="zoIndicaAttn"></span></p>
 
 </div>
 <div class="panel">
@@ -640,7 +640,7 @@ header{position:sticky;top:0;z-index:50}
 <li>Garantem que têm direito sobre o conteúdo que publicam.</li>
 <li>É proibido publicar conteúdo ilegal, ofensivo, enganoso ou que viole direitos de terceiros.</li>
 <li>A ZungaOnline cobra 10% do valor pago pelo cliente. As comissões e o acréscimo de afiliados seguem as regras mostradas em cada produto.</li>
-<li>Os saques têm valor mínimo de 7.000 Kz e são pagos em até 48 horas após o pedido, depois da verificação de identidade.</li>
+<li>Os saques têm valor mínimo de <span class="zo-min-payout">7.000 Kz</span> e são pagos em até 48 horas após o pedido, depois da verificação de identidade.</li>
 </ul>
 <h3 style="margin:18px 0 6px">8. Afiliados</h3>
 <ul style="padding-left:20px;line-height:1.7;margin:0 0 6px">
@@ -726,7 +726,7 @@ header{position:sticky;top:0;z-index:50}
 <div>
 <div class="kpi" style="grid-template-columns:repeat(3,1fr);margin:0 0 4px"><div><small>Pendente</small><strong id="saldoPend">—</strong></div><div><small>Disponível</small><strong class="green" id="saldoDisp">—</strong></div><div><small>Já sacado</small><strong id="saldoSac">—</strong></div></div>
 <label>Valor (Kz)</label><input class="input field" id="wAmount" min="5000" placeholder="5000" type="number"/>
-<div class="attn danger" style="font-size:11px;display:inline-block;margin-top:4px">Valor mínimo para saque: 7.000 Kz</div>
+<div class="attn danger" style="font-size:11px;display:inline-block;margin-top:4px">Valor mínimo para saque: <span class="zo-min-payout">7.000 Kz</span></div>
 <label>Telefone (+244)</label><input class="input field" id="wPhone" placeholder="923 456 789"/>
 <label>Número do BI</label><input class="input field" id="wBi" placeholder="000000000LA000"/>
 <label>Forma de recebimento <span class="tip" data-tip="Como queres receber o saque: banco, Multicaixa Express ou levantamento sem cartão." tabindex="0">?</span></label>
@@ -889,11 +889,11 @@ header{position:sticky;top:0;z-index:50}
 <option>Template</option><option>Software</option><option>Outro</option>
 </select>
 <label>Subcategoria <span class="hint" style="font-weight:500">· opcional</span></label>
-<input class="input field" id="pSub" list="subList" placeholder="Ex.: Negócio, Direito, Saúde" type="text"/>
-<label>Preço (Kz) <span class="hint" style="font-weight:500">· entre 250 e 500.000 Kz</span></label>
-<input class="input field" id="pPrice" min="250" max="500000" placeholder="4900" step="1" type="number"/>
+<select class="select field" id="pSub"><option value="">Sem subcategoria</option><option>Negócio</option><option>Direito</option><option>Desenvolvimento pessoal</option><option>Saúde</option><option>Tecnologia</option><option>Finanças</option><option>Marketing</option><option>Educação</option><option>Culinária</option><option>Design</option><option>Outro</option></select>
+<label>Preço (Kz) <span class="hint" style="font-weight:500">· mínimo 150 Kz, sem limite máximo</span></label>
+<input class="input field" id="pPrice" min="150" placeholder="4900" step="1" type="number"/>
 <label>Preço de comparação (Kz) <span class="hint" style="font-weight:500">· opcional</span></label>
-<input class="input field" id="pOldPrice" min="1001" max="5000000" placeholder="65000" step="1" type="number"/>
+<input class="input field" id="pOldPrice" min="151" placeholder="65000" step="1" type="number"/>
 <div class="hint">O valor que aparece riscado no cartão do produto, ao lado do preço. Tem de ser maior que o preço. Deixa em branco se não houver promoção.</div>
 <label>Descrição curta</label>
 <textarea class="input field" id="pShort" maxlength="200" placeholder="Resumo em 1 ou 2 frases. Aparece em &quot;Sobre o produto&quot;." rows="2" oninput="document.getElementById('shortCount').textContent=this.value.length+' / 200 caracteres'"></textarea>
@@ -984,6 +984,7 @@ header{position:sticky;top:0;z-index:50}
 <div class="panel">
 <h3 style="margin-bottom:6px">Pedidos de afiliação</h3>
 <div id="reqList" style="margin-bottom:22px"></div>
+<div id="zoComboBox" style="margin-bottom:22px"></div>
 <h3 style="margin-bottom:6px">Os teus produtos</h3>
 <div id="myProducts"></div>
 </div>
@@ -1107,7 +1108,7 @@ function openProduct(e){const t=state.products.find(u=>u.id===e);if(!t)return;tr
 }
 window.imgUrl=imgUrl;
 function coverImg(e){return e.cover?`<img src="${esc(imgUrl(e.cover))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover">`:`<div class="cov-fb" style="--cv:${esc(/^#[0-9a-f]{3,8}$/i.test(e.color||"")?e.color:"#15704c")}">${svgIcon(CAT_ICON_KEY[e.cat]||"layers",54)}</div>`}function catDelivery(){const v=$("pCat").value==="Curso em v\xEDdeo",d=$("pDelivery");if(v)d.value="link";[...d.options].forEach(o=>{if(o.value==="pdf")o.disabled=v});toggleDelivery();const h=document.querySelector("#dLink .hint");if(h)h.textContent=v?"Curso em v\xEDdeo: cola o link de onde o alojaste (Vimeo, Bunny, YouTube n\xE3o listado...). O v\xEDdeo nunca \xE9 enviado para a plataforma.":"S\xF3 guardamos o link. O conte\xFAdo fica alojado onde preferires."}function toggleDelivery(){const e=$("pDelivery").value==="pdf";$("dPdf").style.display=e?"block":"none",$("dLink").style.display=e?"none":"block"}function lookupPurchases(){const e=$("lookupIn").value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(e)){toast("Indica um e-mail v\xE1lido");return}if(!state.purchases.some(t=>t.email===e)){toast("N\xE3o encontr\xE1mos compras com este e-mail");return}state.lookupEmail=e,renderPurchases()}function useDownload(e,t){const a=state.products.find(n=>n.id===e),o=state.purchases.find(n=>n.productId===e&&n.email===(t||state.user&&state.user.email));if(o&&o.status==="reembolsado"){toast("Compra reembolsada");return}if(!(!a||!o)){if(a.downloadLimit>0&&o.used>=a.downloadLimit){toast("Limite de downloads atingido");return}if(a.delivery==="pdf"&&!a.file){toast("Este produto ainda n\xE3o tem ficheiro dispon\xEDvel");return}if(o.used++,a.delivery==="pdf"){const n=URL.createObjectURL(a.file),i=document.createElement("a");i.href=n,i.download=a.file.name||"produto.pdf",i.click(),setTimeout(()=>URL.revokeObjectURL(n),1e3)}else window.open(a.link,"_blank","noopener");renderPurchases(),toast("Download registado \u2713")}}$("publishBtn").onclick=()=>{const e=$("pDelivery").value,t=$("pFile").files[0],a=$("pLink").value.trim(),o=+$("pLimit").value,n=[...$("pGalFiles").files].map(m=>URL.createObjectURL(m)).concat($("pGalLinks").value.split(`
-`).map(m=>m.trim()).filter(m=>/^https?:\/\//.test(m))).slice(0,4);let i=null;if($("pCoverType").value==="link"){const m=$("pCoverUrl").value.trim();if(m&&!/^https?:\/\//.test(m)){toast("Link da capa inv\xE1lido");return}i=m?imgUrl(m):null}else{const m=$("pCoverFile").files[0];if(m){if(!m.type.startsWith("image/")){toast("A capa tem de ser uma imagem");return}i=URL.createObjectURL(m)}}if(e==="pdf"&&(!t||t.type!=="application/pdf")){toast("Carrega um ficheiro PDF v\xE1lido");return}if(e==="link"&&!/^https:\/\//.test(a)){toast("Indica um link https v\xE1lido");return}const s=$("pName").value.trim(),r=$("pDesc").value.trim(),sd=$("pShort").value.trim(),incl=$("pIncludes").value.split("\n").map(x=>x.trim()).filter(Boolean);if(!$("pCat").value){toast("Escolhe uma categoria");return}if(!sd){toast("Escreve a descrição curta");return}if(!r){toast("Escreve a descri\xE7\xE3o do produto");return}if(r.length>6e3){toast("A descri\xE7\xE3o tem no m\xE1ximo 6000 caracteres");return}const d=+$("pPrice").value,c=+$("pComm").value,l=+$("pMax").value;if(!s||!d){toast("Preenche o nome e o pre\xE7o");return}if(d<250||d>500000){toast("O pre\xE7o tem de estar entre 250 e 500.000 Kz");return}const oldP=$("pOldPrice").value.trim()?+$("pOldPrice").value:null;if(oldP!==null&&!(Number.isInteger(oldP)&&oldP>d)){toast("O pre\xE7o de compara\xE7\xE3o tem de ser maior que o pre\xE7o");return}if(c<0||c>80){toast("Comiss\xE3o entre 0% e 80%");return}const u=$("pCat").value,p=["#0d5c3e","#15704c","#b45309","#0b4a33","#15704c","#b45309"],g={"Curso em v\xEDdeo":"\u{1F3AC}","E-book":"\u{1F4D8}",Comunidade:"\u{1F4AC}",Template:"\u{1F9E9}",Software:"\u{1F6E0}\uFE0F",Outro:"\u2728"};state.products.push({id:state.nextId++,name:s,cat:u,vendor:"A tua loja",price:d,oldPrice:oldP,comm:c,maxMarkup:l,color:p[Math.floor(Math.random()*p.length)],icon:g[u],desc:r,shortDesc:sd,sub:$("pSub").value.trim()||null,author:$("pAuthor").value.trim(),lang:$("pLang").value,pages:+$("pPages").value||null,includes:incl,lifetime:$("pLifetime").checked,delivery:e,file:e==="pdf"?t:null,link:e==="link"?a:null,downloadLimit:o,affiliable:$("pAff").checked,mat:$("pMat").value.trim(),cover:i,approval:$("pApprove").value,gallery:n,bumpId:$("pBump").value?+$("pBump").value:null,upsellId:$("pUpsell").value?+$("pUpsell").value:null,featured:$("pFeat").checked}),DEMO&&$("pAff").checked&&$("pApprove").value==="manual"&&(state.incoming.push({id:state.nextId++,name:"Carlos Mendes",product:s,status:"pendente"}),pushNote("Novo pedido de afilia\xE7\xE3o de Carlos Mendes em "+s)),$("newProductForm").reset(),$("pComm").value=30,$("pMax").value=30,renderMyProducts(),renderCatalog(),renderRequests(),renderExplore(),renderDashboard(),populateBump(),toast("Produto publicado \u2713")},state.user=null,state.users=[];const HOME_BY_ROLE={cliente:"loja",vendedor:"vendedor",afiliado:"afiliado"};function renderAuth(){const e=$("authBtn");state.user?(e.textContent="Sair ("+state.user.name.split(" ")[0]+")",e.dataset.view="sair"):(e.textContent="Entrar",e.dataset.view="entrar"),document.body.classList.toggle("app",!!state.user),$("menuBtn").style.display=state.user?"inline-block":"none",updateCounts()}function switchAuth(e){$("formLogin").style.display=e==="login"?"block":"none",$("formSignup").style.display=e==="signup"?"block":"none",document.querySelectorAll("[data-auth]").forEach(t=>t.classList.toggle("on",t.dataset.auth===e))}function openSignup(){switchAuth("signup"),show("entrar")}function finishAuth(e){renderAuth(),toast(e),show("painel")}function toggleDrawer(e){const t=e===void 0?!$("drawer").classList.contains("open"):e;$("drawer").classList.toggle("open",t),$("scrim").classList.toggle("open",t),document.body.classList.toggle("drawer-open",t)}$("menuBtn").onclick=()=>toggleDrawer(),document.querySelectorAll("#dnav button").forEach(e=>e.onclick=()=>{show(e.dataset.go),toggleDrawer(!1)});function updateCounts(){$("cntProd").textContent=state.products.filter(a=>a.vendor==="A tua loja").length,$("cntAff").textContent=approvedProducts().length,$("cntBuy").textContent=state.purchases.length,$("cntCart").textContent=state.cart.length;const e=$("hAvatar"),t=$("bellBtn");e&&(e.style.display=state.user?"grid":"none",state.user&&(e.textContent=state.user.name.split(" ").map(a=>a[0]).slice(0,2).join("").toUpperCase())),t&&(t.style.display=state.user?"inline-grid":"none",$("bellDot").style.display=state.notes.some(a=>!a.read)?"block":"none")}function renderOverview(){if(!state.user)return;const e=state.sales.filter(n=>!n.paid).reduce((n,i)=>n+i.affEarn,0),a=[["Produtos publicados",state.products.filter(n=>n.vendor==="A tua loja").length],["Vendas",state.sales.length],["Comiss\xF5es a pagar",eur(e)],["Compras",state.purchases.length],["Afilia\xE7\xF5es aprovadas",approvedProducts().length]];$("dKpi").innerHTML=a.map(([n,i])=>`<div><small>${n}</small><strong>${i}</strong></div>`).join("");const o=[];state.sales.slice(0,3).forEach(n=>o.push(`Venda de ${esc(n.product)} por ${esc(n.affiliate)} (${eur(n.final)})`)),state.incoming.filter(n=>n.status==="pendente").slice(0,3).forEach(n=>o.push(`${esc(n.name)} pediu afilia\xE7\xE3o a ${esc(n.product)}`)),state.purchases.slice(-3).forEach(n=>{const i=state.products.find(s=>s.id===n.productId);i&&o.push(`Compraste ${esc(i.name)}`)}),$("dActivity").innerHTML=o.length?o.map(n=>`<div class="list-item"><div class="info">${n}</div></div>`).join(""):'<div class="empty">Ainda sem atividade. Explora produtos ou publica o teu primeiro.</div>'}function renderProfile(){state.user&&($("avatar").textContent=state.user.name.split(" ").map(e=>e[0]).slice(0,2).join("").toUpperCase(),$("pfName").textContent=state.user.name,$("pfEmail").textContent=state.user.email,$("pfNameIn").value=state.user.name,$("pfEmailIn").value=state.user.email,$("pfKpi").innerHTML=`<div><small>Produtos</small><strong>${state.products.filter(e=>e.vendor==="A tua loja").length}</strong></div><div><small>Compras</small><strong>${state.purchases.length}</strong></div><div><small>Afilia\xE7\xF5es</small><strong>${approvedProducts().length}</strong></div><div><small>Vendas</small><strong>${state.sales.length}</strong></div>`)}function renderDashTables(){const e=state.sales.slice(0,5);$("dSales").innerHTML=e.length?`<table class="tbl"><tr><th>Produto</th><th>Afiliado</th><th>Valor</th><th>Tu recebes</th></tr>${e.map(o=>`<tr><td>${esc(o.product)}</td><td>${esc(o.affiliate)}</td><td>${eur(o.final)}</td><td>${eur(o.vendorEarn)}</td></tr>`).join("")}</table>`:'<div class="empty">Ainda sem vendas.</div>';const t=state.products.filter(o=>o.vendor==="A tua loja");$("dProducts").innerHTML=t.length?`<table class="tbl"><tr><th>Produto</th><th>Pre\xE7o</th><th>Entrega</th><th>Afilia\xE7\xE3o</th></tr>${t.map(o=>`<tr><td>${esc(o.name)}</td><td>${eur(o.price)}</td><td>${o.delivery==="pdf"?"PDF":"Link"}</td><td>${o.affiliable?o.approval==="auto"?"Autom\xE1tica":"Manual":"Desativada"}</td></tr>`).join("")}</table>`:'<div class="empty">Ainda n\xE3o publicaste produtos. Usa "+ Novo produto".</div>';const a=state.affs.map(o=>{const n=state.products.find(i=>i.id===o.productId);return n?`<tr><td>${esc(n.name)}</td><td>${badge(o.status)}</td></tr>`:""}).join("");$("dAffs").innerHTML=a?`<table class="tbl"><tr><th>Produto</th><th>Estado</th></tr>${a}</table>`:'<div class="empty">Ainda n\xE3o pediste afilia\xE7\xE3o a nenhum produto.</div>'}const ICONS={shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',zap:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',headphones:'<path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1v-7h3z"/><path d="M3 19a2 2 0 002 2h1v-7H3z"/>',star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',flame:'<path d="M12 22c4-2.5 6-5.5 6-9 0-2.8-1.6-4.6-3-6-.4 2-1.4 3.2-3 4 .2-3-1-6-3-9-.5 3-2.3 4.6-4 6.5C3.7 10.2 3 12 3 14c0 4.4 4 8 9 8z"/>',trend:'<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',cap:'<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',book:'<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>',users:'<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>',layers:'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',bell:'<path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>'};function svgIcon(e,t){const a=t||18;return`<svg class="ic" style="width:${a}px;height:${a}px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[e]||""}</svg>`}const CAT_ICON_KEY={"Curso em v\xEDdeo":"cap","E-book":"book",Comunidade:"users",Template:"layers",Software:"monitor"};function productCard(e,t){return`<div class="card" data-pid="${e.id}"><div class="eye-badge">${EYE_SVG}<span data-views="${e.id}">${(state.stats[e.id]||{views:0}).views}</span></div><div class="thumb" style="background:${e.color};padding:0;overflow:hidden">${coverImg(e)}</div><div class="tag">${esc(e.cat)}</div><h3>${esc(e.name)}</h3><div class="vendor">por ${esc(e.vendor)}</div><div class="price">${eur(e.price)}</div><div class="actions">${t}</div></div>`}function renderRecommended(){$("dRecommended").innerHTML=state.products.slice(0,4).map(e=>productCard(e,`<button class="btn" onclick="buyNow(${e.id})">Comprar</button>`)).join("")}function renderCats(e){$(e).innerHTML=CATS.slice(1).map(t=>`<button class="cat" onclick="goCat('${t}')"><span class="ico">${svgIcon(CAT_ICON_KEY[t])}</span>${t}</button>`).join("")+`<button class="cat" onclick="goCat('Todas')"><span class="ico">${svgIcon("more")}</span>Mais categorias</button>`}function goCat(e){state.category=e,renderChips(),renderCatalog(),show("loja")}$("hSearch").addEventListener("input",e=>{state.query=e.target.value,$("search").value=e.target.value,$("view-loja").classList.contains("on")||show("loja"),renderCatalog()}),state.notes=[];const STATUS={reembolsado:["st-no","Reembolsado"],pendente:["st-pend","Pendente"],aprovado:["st-ok","Aprovada"],recusado:["st-no","Recusada"],pago:["st-ok","Pago"],"a pagar":["st-pend","A pagar"]};function badge(e){const[t,a]=STATUS[e]||["st-pend",e];return`<span class="st ${t}">${a}</span>`}function updateOnboarding(){const e=$("onboard");if(!e)return;const t=[{t:"Publicar o primeiro produto",d:"Carrega um PDF ou indica o link do teu produto.",done:state.products.some(o=>o.vendor==="A tua loja"),go:"vendedor"},{t:"Ativar a afilia\xE7\xE3o",d:"Permite que afiliados promovam o teu produto.",done:state.products.some(o=>o.vendor==="A tua loja"&&o.affiliable),go:"vendedor"},{t:"Partilhar o teu link de afiliado",d:"Escolhe um produto aprovado e copia o link.",done:!!state.linkCopied,go:"afiliado"}],a=t.filter(o=>o.done).length;e.style.display=state.user&&a<3?"block":"none",$("onbBar").style.width=a/3*100+"%",$("onbCount").textContent=a+" de 3 conclu\xEDdos",$("onbSteps").innerHTML=t.map((o,n)=>`<div class="onb-step ${o.done?"done":""}"><span class="onb-n">${o.done?"\u2713":n+1}</span><div style="flex:1"><strong>${o.t}</strong><div class="hint">${o.d}</div></div>${o.done?'<span class="tag">Feito</span>':`<button class="btn ghost" onclick="show('${o.go}')">Come\xE7ar</button>`}</div>`).join("")}function noteTarget(t){let m=/encomenda #(\d+)/.exec(t);if(m)return{view:"vendas",order:+m[1]};if(/saque/i.test(t))return{view:"vendas",el:"saquesBox"};if(/novo pedido de afilia/i.test(t))return{view:"vendedor",el:"reqList"};if(/afilia/i.test(t))return{view:"afiliado",el:"affProduct"};return null}function pushNote(e){state.notes.unshift({t:e,read:!1,target:noteTarget(e),at:new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"})}),renderNotes(),updateCounts()}function openNote(k){const n=state.notes[k];if(!n)return;toggleNotes(false);if(!n.target)return;show(n.target.view);setTimeout(()=>{const g=n.target;const el=g.order?document.querySelector('[data-order="'+g.order+'"]'):document.getElementById(g.el||"");if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("hl");setTimeout(()=>el.classList.remove("hl"),2600)}},250)}function sacarSaldo(){if(!state.user){toast("Entra para sacar o saldo");show("entrar");return}if(!payoutEligible())toast("Faltam "+eur(MIN_PAYOUT-balanceNow())+" para poderes sacar");show("vendas");setTimeout(()=>{const b=document.getElementById("saquesBox");b&&b.scrollIntoView({behavior:"smooth",block:"start"});const a=document.getElementById("wAmount");a&&a.focus()},250)}function renderNotes(){$("notesPanel").innerHTML='<div class="row" style="justify-content:space-between;margin-bottom:6px"><strong>Notifica\xE7\xF5es</strong><button class="link" onclick="toggleNotes(false)">Fechar</button></div>'+(state.notes.length?state.notes.slice(0,8).map((e,k)=>`<div class="list-item" style="cursor:pointer" onclick="openNote(${k})"><div class="info">${esc(e.t)}<div class="hint">${e.at}</div></div></div>`).join(""):'<div class="empty">Sem notifica\xE7\xF5es.</div>')}function toggleNotes(e){const t=e===void 0?$("notesPanel").style.display!=="block":e;$("notesPanel").style.display=t?"block":"none",t&&(renderNotes(),state.notes.forEach(a=>a.read=!0),updateCounts())}document.querySelectorAll("#bbar button").forEach(e=>e.onclick=()=>show(e.dataset.view)),state.orders=[];var ZO_FIXED_FEE=300;const FEE=.1,KEY="ipmarketplace-v1";function confirmOrder(e,t){const a=state.orders.find(o=>o.id===e);a&&a.status==="pendente"&&settleOrder(a,t)}function isMineItem(e){const t=state.products.find(a=>a.id===e.productId);return!!t&&t.vendor==="A tua loja"}function within7(e){return e.paidAt&&Date.now()-e.paidAt<=7*864e5}$("checkoutBtn").onclick=()=>{const e=state.user?state.user.email:$("cEmail").value.trim().toLowerCase(),t=state.user?state.user.name:$("cName").value.trim();if(!state.user&&(t.length<2||!/^\S+@\S+\.\S+$/.test(e))){toast("Indica nome e e-mail v\xE1lidos para receber o acesso");return}if(!state.cart.length)return;const a=state.cart.map(n=>({p:state.products.find(i=>i.id===n)})).filter(n=>n.p),o=createOrder(a,t,e,$("payMethod").value,"pendente");state.cart=[],$("cartCount").textContent=0,state.lookupEmail=e,renderCart(),renderPurchases(),updateCounts(),show("compras"),toast("Encomenda #"+o.id+" criada. Confirma o pagamento na \xE1rea do cliente.")};function renderSales(){const e=state.sales.filter(i=>!i.refunded),t=(i,s)=>i.reduce((r,d)=>r+s(d),0),a=t(e.filter(i=>!i.paid),i=>i.affEarn),o=t(e.filter(i=>i.paid),i=>i.affEarn);$("salesKpi").innerHTML=`
+`).map(m=>m.trim()).filter(m=>/^https?:\/\//.test(m))).slice(0,4);let i=null;if($("pCoverType").value==="link"){const m=$("pCoverUrl").value.trim();if(m&&!/^https?:\/\//.test(m)){toast("Link da capa inv\xE1lido");return}i=m?imgUrl(m):null}else{const m=$("pCoverFile").files[0];if(m){if(!m.type.startsWith("image/")){toast("A capa tem de ser uma imagem");return}i=URL.createObjectURL(m)}}if(e==="pdf"&&(!t||t.type!=="application/pdf")){toast("Carrega um ficheiro PDF v\xE1lido");return}if(e==="link"&&!/^https:\/\//.test(a)){toast("Indica um link https v\xE1lido");return}const s=$("pName").value.trim(),r=$("pDesc").value.trim(),sd=$("pShort").value.trim(),incl=$("pIncludes").value.split("\n").map(x=>x.trim()).filter(Boolean);if(!$("pCat").value){toast("Escolhe uma categoria");return}if(!sd){toast("Escreve a descrição curta");return}if(!r){toast("Escreve a descri\xE7\xE3o do produto");return}if(r.length>6e3){toast("A descri\xE7\xE3o tem no m\xE1ximo 6000 caracteres");return}const d=+$("pPrice").value,c=+$("pComm").value,l=+$("pMax").value;if(!s||!d){toast("Preenche o nome e o pre\xE7o");return}if(d<150){toast("O pre\xE7o tem de ser pelo menos 150 Kz");return}const oldP=$("pOldPrice").value.trim()?+$("pOldPrice").value:null;if(oldP!==null&&!(Number.isInteger(oldP)&&oldP>d)){toast("O pre\xE7o de compara\xE7\xE3o tem de ser maior que o pre\xE7o");return}if(c<0||c>80){toast("Comiss\xE3o entre 0% e 80%");return}const u=$("pCat").value,p=["#0d5c3e","#15704c","#b45309","#0b4a33","#15704c","#b45309"],g={"Curso em v\xEDdeo":"\u{1F3AC}","E-book":"\u{1F4D8}",Comunidade:"\u{1F4AC}",Template:"\u{1F9E9}",Software:"\u{1F6E0}\uFE0F",Outro:"\u2728"};state.products.push({id:state.nextId++,name:s,cat:u,vendor:"A tua loja",price:d,oldPrice:oldP,comm:c,maxMarkup:l,color:p[Math.floor(Math.random()*p.length)],icon:g[u],desc:r,shortDesc:sd,sub:$("pSub").value.trim()||null,author:$("pAuthor").value.trim(),lang:$("pLang").value,pages:+$("pPages").value||null,includes:incl,lifetime:$("pLifetime").checked,delivery:e,file:e==="pdf"?t:null,link:e==="link"?a:null,downloadLimit:o,affiliable:$("pAff").checked,mat:$("pMat").value.trim(),cover:i,approval:$("pApprove").value,gallery:n,bumpId:$("pBump").value?+$("pBump").value:null,upsellId:$("pUpsell").value?+$("pUpsell").value:null,featured:$("pFeat").checked}),DEMO&&$("pAff").checked&&$("pApprove").value==="manual"&&(state.incoming.push({id:state.nextId++,name:"Carlos Mendes",product:s,status:"pendente"}),pushNote("Novo pedido de afilia\xE7\xE3o de Carlos Mendes em "+s)),$("newProductForm").reset(),$("pComm").value=30,$("pMax").value=30,renderMyProducts(),renderCatalog(),renderRequests(),renderExplore(),renderDashboard(),populateBump(),toast("Produto publicado \u2713")},state.user=null,state.users=[];const HOME_BY_ROLE={cliente:"loja",vendedor:"vendedor",afiliado:"afiliado"};function renderAuth(){const e=$("authBtn");state.user?(e.textContent="Sair ("+state.user.name.split(" ")[0]+")",e.dataset.view="sair"):(e.textContent="Entrar",e.dataset.view="entrar"),document.body.classList.toggle("app",!!state.user),$("menuBtn").style.display=state.user?"inline-block":"none",updateCounts()}function switchAuth(e){$("formLogin").style.display=e==="login"?"block":"none",$("formSignup").style.display=e==="signup"?"block":"none",document.querySelectorAll("[data-auth]").forEach(t=>t.classList.toggle("on",t.dataset.auth===e))}function openSignup(){switchAuth("signup"),show("entrar")}function finishAuth(e){renderAuth(),toast(e),show("painel")}function toggleDrawer(e){const t=e===void 0?!$("drawer").classList.contains("open"):e;$("drawer").classList.toggle("open",t),$("scrim").classList.toggle("open",t),document.body.classList.toggle("drawer-open",t)}$("menuBtn").onclick=()=>toggleDrawer(),document.querySelectorAll("#dnav button").forEach(e=>e.onclick=()=>{show(e.dataset.go),toggleDrawer(!1)});function updateCounts(){$("cntProd").textContent=state.products.filter(a=>a.vendor==="A tua loja").length,$("cntAff").textContent=approvedProducts().length,$("cntBuy").textContent=state.purchases.length,$("cntCart").textContent=state.cart.length;const e=$("hAvatar"),t=$("bellBtn");e&&(e.style.display=state.user?"grid":"none",state.user&&(e.textContent=state.user.name.split(" ").map(a=>a[0]).slice(0,2).join("").toUpperCase())),t&&(t.style.display=state.user?"inline-grid":"none",$("bellDot").style.display=state.notes.some(a=>!a.read)?"block":"none")}function renderOverview(){if(!state.user)return;const e=state.sales.filter(n=>!n.paid).reduce((n,i)=>n+i.affEarn,0),a=[["Produtos publicados",state.products.filter(n=>n.vendor==="A tua loja").length],["Vendas",state.sales.length],["Comiss\xF5es a pagar",eur(e)],["Compras",state.purchases.length],["Afilia\xE7\xF5es aprovadas",approvedProducts().length]];$("dKpi").innerHTML=a.map(([n,i])=>`<div><small>${n}</small><strong>${i}</strong></div>`).join("");const o=[];state.sales.slice(0,3).forEach(n=>o.push(`Venda de ${esc(n.product)} por ${esc(n.affiliate)} (${eur(n.final)})`)),state.incoming.filter(n=>n.status==="pendente").slice(0,3).forEach(n=>o.push(`${esc(n.name)} pediu afilia\xE7\xE3o a ${esc(n.product)}`)),state.purchases.slice(-3).forEach(n=>{const i=state.products.find(s=>s.id===n.productId);i&&o.push(`Compraste ${esc(i.name)}`)}),$("dActivity").innerHTML=o.length?o.map(n=>`<div class="list-item"><div class="info">${n}</div></div>`).join(""):'<div class="empty">Ainda sem atividade. Explora produtos ou publica o teu primeiro.</div>'}function renderProfile(){state.user&&($("avatar").textContent=state.user.name.split(" ").map(e=>e[0]).slice(0,2).join("").toUpperCase(),$("pfName").textContent=state.user.name,$("pfEmail").textContent=state.user.email,$("pfNameIn").value=state.user.name,$("pfEmailIn").value=state.user.email,$("pfKpi").innerHTML=`<div><small>Produtos</small><strong>${state.products.filter(e=>e.vendor==="A tua loja").length}</strong></div><div><small>Compras</small><strong>${state.purchases.length}</strong></div><div><small>Afilia\xE7\xF5es</small><strong>${approvedProducts().length}</strong></div><div><small>Vendas</small><strong>${state.sales.length}</strong></div>`)}function renderDashTables(){const e=state.sales.slice(0,5);$("dSales").innerHTML=e.length?`<table class="tbl"><tr><th>Produto</th><th>Afiliado</th><th>Valor</th><th>Tu recebes</th></tr>${e.map(o=>`<tr><td>${esc(o.product)}</td><td>${esc(o.affiliate)}</td><td>${eur(o.final)}</td><td>${eur(o.vendorEarn)}</td></tr>`).join("")}</table>`:'<div class="empty">Ainda sem vendas.</div>';const t=state.products.filter(o=>o.vendor==="A tua loja");$("dProducts").innerHTML=t.length?`<table class="tbl"><tr><th>Produto</th><th>Pre\xE7o</th><th>Entrega</th><th>Afilia\xE7\xE3o</th></tr>${t.map(o=>`<tr><td>${esc(o.name)}</td><td>${eur(o.price)}</td><td>${o.delivery==="pdf"?"PDF":"Link"}</td><td>${o.affiliable?o.approval==="auto"?"Autom\xE1tica":"Manual":"Desativada"}</td></tr>`).join("")}</table>`:'<div class="empty">Ainda n\xE3o publicaste produtos. Usa "+ Novo produto".</div>';const a=state.affs.map(o=>{const n=state.products.find(i=>i.id===o.productId);return n?`<tr><td>${esc(n.name)}</td><td>${badge(o.status)}</td></tr>`:""}).join("");$("dAffs").innerHTML=a?`<table class="tbl"><tr><th>Produto</th><th>Estado</th></tr>${a}</table>`:'<div class="empty">Ainda n\xE3o pediste afilia\xE7\xE3o a nenhum produto.</div>'}const ICONS={shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',zap:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',headphones:'<path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1v-7h3z"/><path d="M3 19a2 2 0 002 2h1v-7H3z"/>',star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',flame:'<path d="M12 22c4-2.5 6-5.5 6-9 0-2.8-1.6-4.6-3-6-.4 2-1.4 3.2-3 4 .2-3-1-6-3-9-.5 3-2.3 4.6-4 6.5C3.7 10.2 3 12 3 14c0 4.4 4 8 9 8z"/>',trend:'<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',cap:'<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',book:'<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>',users:'<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>',layers:'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',bell:'<path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>'};function svgIcon(e,t){const a=t||18;return`<svg class="ic" style="width:${a}px;height:${a}px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[e]||""}</svg>`}const CAT_ICON_KEY={"Curso em v\xEDdeo":"cap","E-book":"book",Comunidade:"users",Template:"layers",Software:"monitor"};function productCard(e,t){return`<div class="card" data-pid="${e.id}"><div class="eye-badge">${EYE_SVG}<span data-views="${e.id}">${(state.stats[e.id]||{views:0}).views}</span></div><div class="thumb" style="background:${e.color};padding:0;overflow:hidden">${coverImg(e)}</div><div class="tag">${esc(e.cat)}</div><h3>${esc(e.name)}</h3><div class="vendor">por ${esc(e.vendor)}</div><div class="price">${eur(e.price)}</div><div class="actions">${t}</div></div>`}function renderRecommended(){$("dRecommended").innerHTML=state.products.slice(0,4).map(e=>productCard(e,`<button class="btn" onclick="buyNow(${e.id})">Comprar</button>`)).join("")}function renderCats(e){$(e).innerHTML=CATS.slice(1).map(t=>`<button class="cat" onclick="goCat('${t}')"><span class="ico">${svgIcon(CAT_ICON_KEY[t])}</span>${t}</button>`).join("")+`<button class="cat" onclick="goCat('Todas')"><span class="ico">${svgIcon("more")}</span>Mais categorias</button>`}function goCat(e){state.category=e,renderChips(),renderCatalog(),show("loja")}$("hSearch").addEventListener("input",e=>{state.query=e.target.value,$("search").value=e.target.value,$("view-loja").classList.contains("on")||show("loja"),renderCatalog()}),state.notes=[];const STATUS={reembolsado:["st-no","Reembolsado"],pendente:["st-pend","Pendente"],aprovado:["st-ok","Aprovada"],recusado:["st-no","Recusada"],pago:["st-ok","Pago"],"a pagar":["st-pend","A pagar"]};function badge(e){const[t,a]=STATUS[e]||["st-pend",e];return`<span class="st ${t}">${a}</span>`}function updateOnboarding(){const e=$("onboard");if(!e)return;const t=[{t:"Publicar o primeiro produto",d:"Carrega um PDF ou indica o link do teu produto.",done:state.products.some(o=>o.vendor==="A tua loja"),go:"vendedor"},{t:"Ativar a afilia\xE7\xE3o",d:"Permite que afiliados promovam o teu produto.",done:state.products.some(o=>o.vendor==="A tua loja"&&o.affiliable),go:"vendedor"},{t:"Partilhar o teu link de afiliado",d:"Escolhe um produto aprovado e copia o link.",done:!!state.linkCopied,go:"afiliado"}],a=t.filter(o=>o.done).length;e.style.display=state.user&&a<3?"block":"none",$("onbBar").style.width=a/3*100+"%",$("onbCount").textContent=a+" de 3 conclu\xEDdos",$("onbSteps").innerHTML=t.map((o,n)=>`<div class="onb-step ${o.done?"done":""}"><span class="onb-n">${o.done?"\u2713":n+1}</span><div style="flex:1"><strong>${o.t}</strong><div class="hint">${o.d}</div></div>${o.done?'<span class="tag">Feito</span>':`<button class="btn ghost" onclick="show('${o.go}')">Come\xE7ar</button>`}</div>`).join("")}function noteTarget(t){let m=/encomenda #(\d+)/.exec(t);if(m)return{view:"vendas",order:+m[1]};if(/saque/i.test(t))return{view:"vendas",el:"saquesBox"};if(/novo pedido de afilia/i.test(t))return{view:"vendedor",el:"reqList"};if(/afilia/i.test(t))return{view:"afiliado",el:"affProduct"};return null}function pushNote(e){state.notes.unshift({t:e,read:!1,target:noteTarget(e),at:new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"})}),renderNotes(),updateCounts()}function openNote(k){const n=state.notes[k];if(!n)return;toggleNotes(false);if(!n.target)return;show(n.target.view);setTimeout(()=>{const g=n.target;const el=g.order?document.querySelector('[data-order="'+g.order+'"]'):document.getElementById(g.el||"");if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("hl");setTimeout(()=>el.classList.remove("hl"),2600)}},250)}function sacarSaldo(){if(!state.user){toast("Entra para sacar o saldo");show("entrar");return}if(!payoutEligible())toast("Faltam "+eur(MIN_PAYOUT-balanceNow())+" para poderes sacar");show("vendas");setTimeout(()=>{const b=document.getElementById("saquesBox");b&&b.scrollIntoView({behavior:"smooth",block:"start"});const a=document.getElementById("wAmount");a&&a.focus()},250)}function renderNotes(){$("notesPanel").innerHTML='<div class="row" style="justify-content:space-between;margin-bottom:6px"><strong>Notifica\xE7\xF5es</strong><button class="link" onclick="toggleNotes(false)">Fechar</button></div>'+(state.notes.length?state.notes.slice(0,8).map((e,k)=>`<div class="list-item" style="cursor:pointer" onclick="openNote(${k})"><div class="info">${esc(e.t)}<div class="hint">${e.at}</div></div></div>`).join(""):'<div class="empty">Sem notifica\xE7\xF5es.</div>')}function toggleNotes(e){const t=e===void 0?$("notesPanel").style.display!=="block":e;$("notesPanel").style.display=t?"block":"none",t&&(renderNotes(),state.notes.forEach(a=>a.read=!0),updateCounts())}document.querySelectorAll("#bbar button").forEach(e=>e.onclick=()=>show(e.dataset.view)),state.orders=[];var ZO_FIXED_FEE=300;const FEE=.1,KEY="ipmarketplace-v1";function confirmOrder(e,t){const a=state.orders.find(o=>o.id===e);a&&a.status==="pendente"&&settleOrder(a,t)}function isMineItem(e){const t=state.products.find(a=>a.id===e.productId);return!!t&&t.vendor==="A tua loja"}function within7(e){return e.paidAt&&Date.now()-e.paidAt<=7*864e5}$("checkoutBtn").onclick=()=>{const e=state.user?state.user.email:$("cEmail").value.trim().toLowerCase(),t=state.user?state.user.name:$("cName").value.trim();if(!state.user&&(t.length<2||!/^\S+@\S+\.\S+$/.test(e))){toast("Indica nome e e-mail v\xE1lidos para receber o acesso");return}if(!state.cart.length)return;const a=state.cart.map(n=>({p:state.products.find(i=>i.id===n)})).filter(n=>n.p),o=createOrder(a,t,e,$("payMethod").value,"pendente");state.cart=[],$("cartCount").textContent=0,state.lookupEmail=e,renderCart(),renderPurchases(),updateCounts(),show("compras"),toast("Encomenda #"+o.id+" criada. Confirma o pagamento na \xE1rea do cliente.")};function renderSales(){const e=state.sales.filter(i=>!i.refunded),t=(i,s)=>i.reduce((r,d)=>r+s(d),0),a=t(e.filter(i=>!i.paid),i=>i.affEarn),o=t(e.filter(i=>i.paid),i=>i.affEarn);$("salesKpi").innerHTML=`
     <div><small>Total vendido</small><strong>${eur(t(e,i=>i.final))}</strong></div>
     <div><small>Tu recebes</small><strong class="green">${eur(t(e,i=>i.vendorEarn))}</strong></div>
     <div><small>Comiss\xF5es a pagar</small><strong>${eur(a)}</strong></div>
@@ -1173,7 +1174,7 @@ function coverImg(e){return e.cover?`<img src="${esc(imgUrl(e.cover))}" alt="" l
     <div><small>Taxa da ZungaOnline <span class="tip" tabindex="0" data-tip="10% do valor pago pelo cliente, que cobre o funcionamento da ZungaOnline.">?</span></small><strong>${eur(r)}</strong></div>
     <div><small>Encomendas</small><strong>${c}</strong></div>
     <div><small>Reembolsos</small><strong>${d}</strong></div>`,renderChart(e,a);const l={};a.forEach(m=>{const f=m.i.name;l[f]=l[f]||{name:f,qty:0,total:0},l[f].qty++,l[f].total+=m.i.final});const u=Object.values(l).sort((m,f)=>f.total-m.total).slice(0,5);$("repTop").innerHTML=u.length?`<table class="tbl"><tr><th>Produto</th><th>Vendas</th><th>Total</th></tr>${u.map(m=>`<tr><td>${esc(m.name)}</td><td>${m.qty}</td><td>${eur(m.total)}</td></tr>`).join("")}</table>`:'<div class="empty">Sem vendas neste per\xEDodo.</div>';const p={};a.forEach(m=>{if(!m.i.affName)return;const f=m.i.affName;p[f]=p[f]||{name:f,qty:0,total:0},p[f].qty++,p[f].total+=m.i.affAmt});const g=Object.values(p).sort((m,f)=>f.total-m.total).slice(0,5);$("repAff").innerHTML=g.length?`<table class="tbl"><tr><th>Afiliado</th><th>Vendas</th><th>Comiss\xE3o</th></tr>${g.map(m=>`<tr><td>${esc(m.name)}</td><td>${m.qty}</td><td>${eur(m.total)}</td></tr>`).join("")}</table>`:'<div class="empty">Sem comiss\xF5es neste per\xEDodo.</div>'}function exportCSV(){const e=+$("repPeriod").value,t=sellerLines(e),a=["data","encomenda","produto","afiliado","valor_pago_kz","tu_recebes_kz","afiliado_recebe_kz","taxa_kz","estado"],o=t.map(d=>[d.date.toLocaleDateString("pt-PT"),d.o.id,d.i.name,d.i.affName||"",d.i.final,d.i.sellerAmt,d.i.affAmt,d.i.fee,d.refunded?"reembolsado":"pago"]),n=[a,...o].map(d=>d.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(";")).join(`
-`),i=new Blob(["\uFEFF"+n],{type:"text/csv;charset=utf-8"}),s=URL.createObjectURL(i),r=document.createElement("a");r.href=s,r.download=`relatorio-${e}-dias.csv`,r.click(),setTimeout(()=>URL.revokeObjectURL(s),1e3),toast("CSV exportado \u2713")}function renderFeatured(){const e=state.products.filter(a=>a.featured&&a.status!=="arquivado"),t=(e.length?e:state.products).slice(0,4);$("featuredGrid").innerHTML=t.map(a=>productCard(a,`<button class="btn ghost" onclick="openProduct(${a.id})">Ver</button><button class="btn" onclick="buyNow(${a.id})">Comprar</button>`)).join("")}$("pDesc").addEventListener("input",e=>{const t=e.target.value.length;$("descCount").textContent=t+" / 6000 caracteres",$("descCount").style.color=t>5800?"var(--danger)":""}),state.tasks=state.tasks||{},state.goals=state.goals||{salesKz:5e5,products:5,affiliates:10};const todayKey=()=>new Date().toISOString().slice(0,10);function taskDone(e){if(e==="resp")return!state.incoming.some(a=>a.status==="pendente");if(e==="notas")return!state.notes.some(a=>!a.read);if(e==="venda1")return state.sales.some(x=>!x.refunded);if(e==="prod1")return state.products.some(p=>p.vendor==="A tua loja");if(e==="aff1")return state.affs.some(a=>a.status==="aprovado");if(e==="views20")return myViews()>=20;return false}function toggleTask(e){const t=todayKey();state.tasks={[t]:{...state.tasks[t]||{}}},state.tasks[t][e]=!state.tasks[t][e],renderToday()}function todaySales(){const e=new Date;e.setHours(0,0,0,0);let t=0;return state.orders.filter(a=>a.status==="pago"&&a.paidAt>=e.getTime()).forEach(a=>a.items.forEach(o=>{isMineItem(o)&&(t+=o.final)})),t}function monthSales(){const e=new Date,t=new Date(e.getFullYear(),e.getMonth(),1).getTime();let a=0;return state.orders.filter(o=>o.status==="pago"&&o.paidAt>=t).forEach(o=>o.items.forEach(n=>{isMineItem(n)&&(a+=n.final)})),a}function myViews(){return state.products.filter(p=>p.vendor==="A tua loja").reduce((n,p)=>n+((state.stats[p.id]||{}).views||0),0)}
+`),i=new Blob(["\uFEFF"+n],{type:"text/csv;charset=utf-8"}),s=URL.createObjectURL(i),r=document.createElement("a");r.href=s,r.download=`relatorio-${e}-dias.csv`,r.click(),setTimeout(()=>URL.revokeObjectURL(s),1e3),toast("CSV exportado \u2713")}function renderFeatured(){const e=state.products.filter(a=>a.featured&&a.status!=="arquivado"),t=(e.length?e:state.products).slice(0,4);$("featuredGrid").innerHTML=t.map(a=>productCard(a,`<button class="btn ghost" onclick="openProduct(${a.id})">Ver</button><button class="btn" onclick="buyNow(${a.id})">Comprar</button>`)).join("")}$("pDesc").addEventListener("input",e=>{const t=e.target.value.length;$("descCount").textContent=t+" / 6000 caracteres",$("descCount").style.color=t>5800?"var(--danger)":""}),state.tasks=state.tasks||{},state.goals=state.goals||{};state.goals.salesKz=1e4;state.goals.products=state.goals.products||5;state.goals.affiliates=state.goals.affiliates||10;const todayKey=()=>new Date().toISOString().slice(0,10);function taskDone(e){if(e==="resp")return!state.incoming.some(a=>a.status==="pendente");if(e==="notas")return!state.notes.some(a=>!a.read);if(e==="venda1")return state.sales.some(x=>!x.refunded);if(e==="prod1")return state.products.some(p=>p.vendor==="A tua loja");if(e==="aff1")return state.affs.some(a=>a.status==="aprovado");if(e==="views20")return myViews()>=20;return false}function toggleTask(e){const t=todayKey();state.tasks={[t]:{...state.tasks[t]||{}}},state.tasks[t][e]=!state.tasks[t][e],renderToday()}function todaySales(){const e=new Date;e.setHours(0,0,0,0);let t=0;return state.orders.filter(a=>a.status==="pago"&&a.paidAt>=e.getTime()).forEach(a=>a.items.forEach(o=>{isMineItem(o)&&(t+=o.final)})),t}function monthSales(){const e=new Date,t=new Date(e.getFullYear(),e.getMonth(),1).getTime();let a=0;return state.orders.filter(o=>o.status==="pago"&&o.paidAt>=t).forEach(o=>o.items.forEach(n=>{isMineItem(n)&&(a+=n.final)})),a}function myViews(){return state.products.filter(p=>p.vendor==="A tua loja").reduce((n,p)=>n+((state.stats[p.id]||{}).views||0),0)}
 function shareAffLink(net){const l=$("affLink")?$("affLink").value:"";if(!l){toast("Escolhe primeiro um produto aprovado");return}const m="Descobri este produto na ZungaOnline e acho que te pode ajudar: "+l;if(net==="wa"){window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank");}else if(net==="fb"){window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(l),"_blank")}else{navigator.clipboard&&navigator.clipboard.writeText(m).catch(()=>{});toast("Mensagem copiada")}renderIdeas()}
 const IDEAS=[{t:"Partilhar em grupos de WhatsApp",d:"Escolhe grupos ligados ao tema do produto e envia a mensagem com o teu link.",b:[["Partilhar no WhatsApp","wa"]]},{t:"Estado no WhatsApp",d:"Publica um estado com uma dica do tema e o teu link no fim. Quem te segue vê e pode clicar.",b:[["Copiar mensagem","copy"]]},{t:"Enviar a 3 amigos",d:"Escolhe três pessoas que conhecem o assunto e pede a opinião delas sobre o produto.",b:[["Partilhar no WhatsApp","wa"]]},{t:"Grupo de Facebook",d:"Publica num grupo local de empreendedores ou de estudantes, com uma dica gratuita e o link no fim.",b:[["Partilhar no Facebook","fb"]]},{t:"Vídeo curto",d:"Grava 30 segundos a mostrar um resultado do produto e coloca o link na legenda.",b:[["Copiar mensagem","copy"]]}];
 function renderIdeas(){const el=document.getElementById("ideasBox");if(!el)return;el.innerHTML='<div class="row" style="margin:0 0 10px"><h3>Ideias para divulgar o teu link</h3></div>'+IDEAS.map(i=>'<div class="list-item" style="align-items:flex-start"><div class="info"><strong>'+i.t+'</strong><div class="vendor">'+i.d+'</div></div><div class="row" style="margin:0">'+i.b.map(([l,k])=>'<button class="btn" onclick="shareAffLink(\''+k+'\')">'+l+'</button>').join("")+'</div></div>').join("")}
@@ -1214,10 +1215,10 @@ function kycSendFile(){const e=$("kycFile")&&$("kycFile").files[0];if(!e){toast(
     </div>`,i==="file"?($("kycAction").innerHTML=`<label class="upbox" for="kycFile">
         <input type="file" id="kycFile" accept="image/*,application/pdf" style="display:none" onchange="kycFilePicked(this)">
         <strong>Clica para escolher o BI</strong><span class="hint" id="kycFileName">Imagem ou PDF, at\xE9 5 MB</span></label>
-      <button class="btn" id="kycSendBtn" disabled onclick="kycUploadDocument()" style="margin-top:10px">Enviar BI para verifica\xE7\xE3o</button>`,$("kycNote").innerHTML='<span class="attn">Envia a frente e o verso do BI, leg\xEDveis.</span>'):i==="phone"?($("kycAction").innerHTML=`<button class="btn" onclick="kycSendCode()">Enviar c\xF3digo para ${esc(o.phone)}</button>`,$("kycNote").innerHTML='<span class="attn">Precisas de verificar a tua identidade antes do primeiro saque.</span>'):($("kycAction").innerHTML='<button class="btn" onclick="kycVerifyBi()">Confirmar com o nome do BI</button>',$("kycNote").innerHTML='<span class="attn">Precisas de verificar a tua identidade antes do primeiro saque.</span>')}function initials(e){return(e||"").split(" ").map(t=>t[0]).slice(0,2).join("").toUpperCase()}function renderUserCard(){const e=$("uCard");e&&(e.style.display=state.user?"flex":"none",state.user&&($("uAvatar").textContent=initials(state.user.name),$("uName").textContent=state.user.name,$("uEmail").textContent=state.user.email))}const _uc=updateCounts;updateCounts=function(){_uc(),renderUserCard()};function renderWelcome(){if(!$("welcome")||!state.user)return;const e=new Date().getHours(),t=state.user.name.split(" ")[0],a=e<12?"Bom dia":e<18?"Boa tarde":"Boa noite";$("wGreet").textContent=a+", "+t,$("dashTitle").textContent="Ol\xE1, "+t,$("wDate").textContent=new Date().toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"});const o=state.incoming.filter(c=>c.status==="pendente").length,n=["resp","notas","vendas","partilhar"].filter(c=>taskDone(c)).length;$("wMsg").textContent=o?`Tens ${o} pedido(s) de afilia\xE7\xE3o \xE0 espera de resposta.`:n<4?`Tens ${4-n} tarefa(s) por fazer hoje.`:"Tudo em dia. Bom trabalho!";const i=balances(),s=monthSales(),r=state.goals.salesKz,d=Math.min(100,Math.round(s/Math.max(1,r)*100));$("wStats").innerHTML=[["Dispon\xEDvel",eur(i.disponivel),"pronto para sacar"],["Pendente",eur(i.pendente),"dentro do prazo de reembolso"],["Vendas do m\xEAs",eur(s),d+"% da meta"],["Tarefas hoje",n+" de 4","conclu\xEDdas"]].map(([c,l,u])=>`<div class="wstat"><small>${c}</small><strong>${l}</strong><span class="hint">${u}</span></div>`).join(""),$("wImg").innerHTML=state.profileImg?`<img src="${esc(state.profileImg)}" alt="${esc(state.user.name)}">`:svgIcon("users",56)}const PROFILE_PHOTO=null;state.profileImg=state.profileImg||PROFILE_PHOTO;const _rw2=renderWelcome;renderWelcome=function(){if(_rw2(),!state.user||!$("wMsg"))return;const e=state.incoming.filter(o=>o.status==="pendente").length,t=state.products.filter(o=>o.vendor==="A tua loja").length,a=["resp","notas","vendas","partilhar"].filter(o=>taskDone(o)).length;e||(t?a===4&&($("wMsg").textContent="Excelente trabalho! Cada venda conta, continua assim."):$("wMsg").textContent="Que bom ter-te aqui! Publica o teu primeiro produto e come\xE7a a vender hoje.")};function setTheme(e){state.theme=e?"dark":"light",document.body.classList.toggle("dark",e),syncTheme()}function toggleTheme(){setTheme(state.theme!=="dark")}function syncTheme(){const e=$("themeBtn");if(!e)return;const t=state.theme==="dark";e.setAttribute("aria-pressed",t?"true":"false"),e.title=t?"Desativar modo escuro":"Ativar modo escuro",$("darkToggle")&&($("darkToggle").checked=t)}setTimeout(syncTheme,0),state.refs=state.refs||[],state.refEarn=state.refEarn||[],state.refCodes=state.refCodes||{};const REF_PCT=10,REF_DAYS=90,REF_CAP=5e4,DAY_MS=864e5;function refCodeFor(e){return state.refCodes[e]||(state.refCodes[e]="MP"+Math.random().toString(36).slice(2,8).toUpperCase()),state.refCodes[e]}function myRefs(){return state.refs.filter(e=>e.referrer===state.user.email)}function myRefEarn(){return state.refEarn.filter(e=>e.referrer===state.user.email)}function refActive(e,t=Date.now()){return t-e.joinedAt<=REF_DAYS*DAY_MS}function monthUsed(){const e=new Date,t=new Date(e.getFullYear(),e.getMonth(),1).getTime();return myRefEarn().filter(a=>a.at>=t).reduce((a,o)=>a+o.amount,0)}function balances(){const e=7*DAY_MS,t=Date.now(),a=r=>myRefEarn().filter(d=>r(d.at)).reduce((d,c)=>d+c.amount,0),o=earningsWhere(r=>t-r.paidAt<=e)+a(r=>t-r<=e),n=earningsWhere(r=>t-r.paidAt>e)+a(r=>t-r>e),i=state.payouts.filter(r=>r.status==="processado").reduce((r,d)=>r+d.amount,0),s=state.payouts.filter(r=>r.status==="pedido").reduce((r,d)=>r+d.amount,0);return{pendente:o,disponivel:Math.max(0,n-i-s),sacado:i}}function copyRef(){const e=$("refLink").value;navigator.clipboard&&navigator.clipboard.writeText(e).catch(()=>{}),toast("Link copiado \u2713")}function renderRefs(){if(!$("refList")||!state.user)return;const e=BASE+"cadastro?ref="+refCodeFor(state.user.email);$("refLink").value=e;const t=myRefs(),a=myRefEarn(),o=a.reduce((s,r)=>s+r.amount,0),n=t.filter(s=>refActive(s)).length;$("refKpi").innerHTML=`<div><small>Indicados ativos</small><strong>${n}</strong></div><div><small>Ganhos de indica\xE7\xE3o</small><strong class="green">${eur(o)}</strong></div>`;const i=monthUsed();$("refCap").innerHTML=`Teto mensal: ${eur(REF_CAP)} \xB7 usado este m\xEAs: ${eur(i)}`,$("refList").innerHTML=t.length?t.map(s=>{const r=refActive(s),d=Math.max(0,Math.ceil((s.joinedAt+REF_DAYS*DAY_MS-Date.now())/DAY_MS)),c=a.filter(l=>l.refId===s.id).reduce((l,u)=>l+u.amount,0);return`<div class="list-item"><div class="info"><strong>${esc(s.name)}</strong>
+      <button class="btn" id="kycSendBtn" disabled onclick="kycUploadDocument()" style="margin-top:10px">Enviar BI para verifica\xE7\xE3o</button>`,$("kycNote").innerHTML='<span class="attn">Envia a frente e o verso do BI, leg\xEDveis.</span>'):i==="phone"?($("kycAction").innerHTML=`<button class="btn" onclick="kycSendCode()">Enviar c\xF3digo para ${esc(o.phone)}</button>`,$("kycNote").innerHTML='<span class="attn">Precisas de verificar a tua identidade antes do primeiro saque.</span>'):($("kycAction").innerHTML='<button class="btn" onclick="kycVerifyBi()">Confirmar com o nome do BI</button>',$("kycNote").innerHTML='<span class="attn">Precisas de verificar a tua identidade antes do primeiro saque.</span>')}function initials(e){return(e||"").split(" ").map(t=>t[0]).slice(0,2).join("").toUpperCase()}function renderUserCard(){const e=$("uCard");e&&(e.style.display=state.user?"flex":"none",state.user&&($("uAvatar").textContent=initials(state.user.name),$("uName").textContent=state.user.name,$("uEmail").textContent=state.user.email))}const _uc=updateCounts;updateCounts=function(){_uc(),renderUserCard()};function renderWelcome(){if(!$("welcome")||!state.user)return;const e=new Date().getHours(),t=state.user.name.split(" ")[0],a=e<12?"Bom dia":e<18?"Boa tarde":"Boa noite";$("wGreet").textContent=a+", "+t,$("dashTitle").textContent="Ol\xE1, "+t,$("wDate").textContent=new Date().toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"});const o=state.incoming.filter(c=>c.status==="pendente").length,n=["resp","notas","vendas","partilhar"].filter(c=>taskDone(c)).length;$("wMsg").textContent=o?`Tens ${o} pedido(s) de afilia\xE7\xE3o \xE0 espera de resposta.`:n<4?`Tens ${4-n} tarefa(s) por fazer hoje.`:"Tudo em dia. Bom trabalho!";const i=balances(),s=monthSales(),r=state.goals.salesKz,d=Math.min(100,Math.round(s/Math.max(1,r)*100));$("wStats").innerHTML=[["Dispon\xEDvel",eur(i.disponivel),"pronto para sacar"],["Pendente",eur(i.pendente),"dentro do prazo de reembolso"],["Vendas do m\xEAs",eur(s),d+"% da meta"],["Tarefas hoje",n+" de 4","conclu\xEDdas"]].map(([c,l,u])=>`<div class="wstat"><small>${c}</small><strong>${l}</strong><span class="hint">${u}</span></div>`).join(""),$("wImg").innerHTML=state.profileImg?`<img src="${esc(state.profileImg)}" alt="${esc(state.user.name)}">`:svgIcon("users",56)}const PROFILE_PHOTO=null;state.profileImg=state.profileImg||PROFILE_PHOTO;const _rw2=renderWelcome;renderWelcome=function(){if(_rw2(),!state.user||!$("wMsg"))return;const e=state.incoming.filter(o=>o.status==="pendente").length,t=state.products.filter(o=>o.vendor==="A tua loja").length,a=["resp","notas","vendas","partilhar"].filter(o=>taskDone(o)).length;e||(t?a===4&&($("wMsg").textContent="Excelente trabalho! Cada venda conta, continua assim."):$("wMsg").textContent="Que bom ter-te aqui! Publica o teu primeiro produto e come\xE7a a vender hoje.")};function setTheme(e){state.theme=e?"dark":"light",document.body.classList.toggle("dark",e),syncTheme()}function toggleTheme(){setTheme(state.theme!=="dark")}function syncTheme(){const e=$("themeBtn");if(!e)return;const t=state.theme==="dark";e.setAttribute("aria-pressed",t?"true":"false"),e.title=t?"Desativar modo escuro":"Ativar modo escuro",$("darkToggle")&&($("darkToggle").checked=t)}setTimeout(syncTheme,0),state.refs=state.refs||[],state.refEarn=state.refEarn||[],state.refCodes=state.refCodes||{};var REF_DAYS=90,REF_CAP=5e4;const DAY_MS=864e5;function refCodeFor(e){return state.refCodes[e]||(state.refCodes[e]="MP"+Math.random().toString(36).slice(2,8).toUpperCase()),state.refCodes[e]}function myRefs(){return state.refs.filter(e=>e.referrer===state.user.email)}function myRefEarn(){return state.refEarn.filter(e=>e.referrer===state.user.email)}function refActive(e,t=Date.now()){return t-e.joinedAt<=REF_DAYS*DAY_MS}function monthUsed(){const e=new Date,t=new Date(e.getFullYear(),e.getMonth(),1).getTime();return myRefEarn().filter(a=>a.at>=t).reduce((a,o)=>a+o.amount,0)}function balances(){const e=7*DAY_MS,t=Date.now(),a=r=>myRefEarn().filter(d=>r(d.at)).reduce((d,c)=>d+c.amount,0),o=earningsWhere(r=>t-r.paidAt<=e)+a(r=>t-r<=e),n=earningsWhere(r=>t-r.paidAt>e)+a(r=>t-r>e),i=state.payouts.filter(r=>r.status==="processado").reduce((r,d)=>r+d.amount,0),s=state.payouts.filter(r=>r.status==="pedido").reduce((r,d)=>r+d.amount,0);return{pendente:o,disponivel:Math.max(0,n-i-s),sacado:i}}function copyRef(){const e=$("refLink").value;navigator.clipboard&&navigator.clipboard.writeText(e).catch(()=>{}),toast("Link copiado \u2713")}function renderRefs(){if(!$("refList")||!state.user)return;const e=BASE+"cadastro?ref="+refCodeFor(state.user.email);$("refLink").value=e;const t=myRefs(),a=myRefEarn(),o=a.reduce((s,r)=>s+r.amount,0),n=t.filter(s=>refActive(s)).length;$("refKpi").innerHTML=`<div><small>Indicados ativos</small><strong>${n}</strong></div><div><small>Ganhos de indica\xE7\xE3o</small><strong class="green">${eur(o)}</strong></div>`;const i=monthUsed();$("refCap").innerHTML=`Teto mensal: ${eur(REF_CAP)} \xB7 usado este m\xEAs: ${eur(i)}`,$("refList").innerHTML=t.length?t.map(s=>{const r=refActive(s),d=Math.max(0,Math.ceil((s.joinedAt+REF_DAYS*DAY_MS-Date.now())/DAY_MS)),c=a.filter(l=>l.refId===s.id).reduce((l,u)=>l+u.amount,0);return`<div class="list-item"><div class="info"><strong>${esc(s.name)}</strong>
       <div class="vendor">Entrou em ${new Date(s.joinedAt).toLocaleDateString("pt-PT")} \xB7 ganhos ${eur(c)} \xB7 ${r?d+" dia(s) restantes":"per\xEDodo terminado"}</div></div>
       ${r?'<span class="st st-ok">Ativo</span>':'<span class="st st-no">Expirado</span>'}
-      </div>`}).join(""):'<div class="empty">Ainda sem indicados. Partilha o teu link para come\xE7ar.</div>'}function renderStatement(){if(!$("statement")||!state.user)return;const e=Date.now(),t=7*DAY_MS,a=state.user,o=$("stFilter").value,n=[];state.orders.filter(s=>s.status==="pago").forEach(s=>s.items.forEach(r=>{isMineItem(r)&&n.push({at:s.paidAt,origem:"Venda \xB7 "+r.name,valor:r.sellerAmt}),r.affName===a.name&&n.push({at:s.paidAt,origem:"Comiss\xE3o de afiliado \xB7 "+r.name,valor:r.affAmt})})),myRefEarn().forEach(s=>{const r=state.refs.find(d=>d.id===s.refId);n.push({at:s.at,origem:"Indica\xE7\xE3o \xB7 "+(r?r.name:"indicado"),valor:s.amount})}),state.payouts.forEach(s=>n.push({at:s.at||0,origem:"Saque \xB7 "+(s.method||"")+" "+s.account,valor:-s.amount,saque:!0,status:s.status}));const i=n.filter(s=>o==="all"||o==="in"&&s.valor>0||o==="out"&&s.valor<0).sort((s,r)=>r.at-s.at);$("statement").innerHTML=i.length?`<table class="tbl"><tr><th>Data</th><th>Origem</th><th>Valor</th><th>Estado</th></tr>${i.map(s=>{const r=s.saque?s.status==="processado"?'<span class="st st-ok">Sacado</span>':'<span class="st st-pend">Pendente</span>':e-s.at<=t?'<span class="st st-pend">Pendente</span>':'<span class="st st-ok">Dispon\xEDvel</span>',d=s.at?new Date(s.at).toLocaleDateString("pt-PT"):"\u2014",c=s.valor<0?"#b42318":"var(--brand)";return`<tr><td>${d}</td><td>${esc(s.origem)}</td><td style="color:${c};font-weight:700">${s.valor<0?"\u2212":"+"}${eur(Math.abs(s.valor))}</td><td>${r}</td></tr>`}).join("")}</table>`:'<div class="empty">Sem movimentos neste filtro.</div>'}const _rpy2=renderPayouts;renderPayouts=function(){_rpy2(),renderStatement()};const BANKS_AO=["BAI \u2013 Banco Angolano de Investimentos","BFA \u2013 Banco de Fomento Angola","BIC \u2013 Banco BIC","BCI \u2013 Banco de Com\xE9rcio e Ind\xFAstria","Banco Sol","BPC \u2013 Banco de Poupan\xE7a e Cr\xE9dito","Banco Keve","Banco Yetu","Standard Bank Angola","Banco Caixa Geral Angola","Banco Econ\xF3mico","Banco Millennium Angola"],WMETHODS=[["banco","Banco"],["multicaixa","Multicaixa Express"],["levantamento","Levantamento sem cart\xE3o"]];state.wMethod=state.wMethod||"banco";function pickWMethod(e){state.wMethod=e,renderWMethod()}function renderWMethod(){if(!$("wMethods"))return;const e=state.wMethod;$("wMethods").innerHTML=WMETHODS.map(([a,o])=>`<button type="button" class="chip ${e===a?"on":""}" onclick="pickWMethod('${a}')">${o}</button>`).join("");const t='<option value="">Escolhe o banco</option>'+BANKS_AO.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join("");e==="banco"?$("wMethodBox").innerHTML=`<label>Banco</label><select class="select field" id="wBank">${t}</select>
+      </div>`}).join(""):'<div class="empty">Ainda sem indicados. Partilha o teu link para come\xE7ar.</div>'}function renderStatement(){if(!$("statement")||!state.user)return;const e=Date.now(),t=7*DAY_MS,a=state.user,o=$("stFilter").value,n=[];state.orders.filter(s=>s.status==="pago").forEach(s=>s.items.forEach(r=>{isMineItem(r)&&n.push({at:s.paidAt,origem:"Venda \xB7 "+r.name,valor:r.sellerAmt}),r.affName===a.name&&n.push({at:s.paidAt,origem:"Comiss\xE3o de afiliado \xB7 "+r.name,valor:r.affAmt})})),myRefEarn().forEach(s=>{const r=state.refs.find(d=>d.id===s.refId);n.push({at:s.at,origem:"Indica\xE7\xE3o \xB7 "+(r?r.name:"indicado"),valor:s.amount})}),state.payouts.forEach(s=>n.push({at:s.at||0,origem:"Saque \xB7 "+(s.method||"")+" "+s.account,valor:-s.amount,saque:!0,status:s.status}));const i=n.filter(s=>o==="all"||o==="in"&&s.valor>0||o==="out"&&s.valor<0).sort((s,r)=>r.at-s.at);$("statement").innerHTML=i.length?`<table class="tbl"><tr><th>Data</th><th>Origem</th><th>Valor</th><th>Estado</th></tr>${i.map(s=>{const r=s.saque?s.status==="processado"?'<span class="st st-ok">Sacado</span>':'<span class="st st-pend">Pendente</span>':e-s.at<=t?'<span class="st st-pend">Pendente</span>':'<span class="st st-ok">Dispon\xEDvel</span>',d=s.at?new Date(s.at).toLocaleDateString("pt-PT"):"\u2014",c=s.valor<0?"#b42318":"var(--brand)";return`<tr><td>${d}</td><td>${esc(s.origem)}</td><td style="color:${c};font-weight:700">${s.valor<0?"\u2212":"+"}${eur(Math.abs(s.valor))}</td><td>${r}</td></tr>`}).join("")}</table>`:'<div class="empty">Sem movimentos neste filtro.</div>'}const _rpy2=renderPayouts;renderPayouts=function(){_rpy2(),renderStatement()};const BANKS_AO=["BAI \u2013 Banco Angolano de Investimentos","BFA \u2013 Banco de Fomento Angola","BIC \u2013 Banco BIC","BCI \u2013 Banco de Com\xE9rcio e Ind\xFAstria","Banco Sol","BPC \u2013 Banco de Poupan\xE7a e Cr\xE9dito","Banco Keve","Banco Yetu","Standard Bank Angola","Banco Caixa Geral Angola","Banco Econ\xF3mico","Banco Millennium Angola"],WMETHODS=[["banco","Banco"],["multicaixa","Multicaixa Express"]];state.wMethod=state.wMethod==="levantamento"||!state.wMethod?"banco":state.wMethod;function pickWMethod(e){state.wMethod=e,renderWMethod()}function renderWMethod(){if(!$("wMethods"))return;const e=state.wMethod;$("wMethods").innerHTML=WMETHODS.map(([a,o])=>`<button type="button" class="chip ${e===a?"on":""}" onclick="pickWMethod('${a}')">${o}</button>`).join("");const t='<option value="">Escolhe o banco</option>'+BANKS_AO.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join("");e==="banco"?$("wMethodBox").innerHTML=`<label>Banco</label><select class="select field" id="wBank">${t}</select>
       <label>IBAN (AO + 23 d\xEDgitos)</label><input class="input field" id="wAccount" placeholder="AO06 0000 0000 0000 0000 0000 0">`:e==="multicaixa"?$("wMethodBox").innerHTML='<label>N\xFAmero Multicaixa Express</label><input class="input field" id="wAccount" placeholder="923 456 789">':$("wMethodBox").innerHTML=`<label>Banco ou entidade do levantamento</label><select class="select field" id="wBank">${t}</select>
       <label>Telefone para receber o c\xF3digo</label><input class="input field" id="wAccount" placeholder="923 456 789">`}state.manageId=state.manageId||null,state.gTab=state.gTab||"visao";const GTABS=[["visao","Vis\xE3o geral"],["info","Informa\xE7\xF5es"],["entrega","Entrega"],["cross","Cross-sell"],["upsell","Upsell"],["afiliacao","Afilia\xE7\xE3o"],["cupons","Cup\xF5es"],["integracoes","Integra\xE7\xF5es"],["clientes","Clientes"]];function openManage(e,t){state.manageId=e,state.gTab=t||"visao",show("gestao")}function setGTab(e){state.gTab=e,renderManage()}function pContext(e){const t=[];state.orders.filter(n=>n.status==="pago").forEach(n=>n.items.forEach(i=>{i.productId===e.id&&t.push({o:n,i})}));const a=state.orders.filter(n=>n.status==="reembolsado"&&n.items.some(i=>i.productId===e.id)).length,o=state.stats[e.id]||{views:0,clicks:0};return{sales:t,refunds:a,views:o.views,clicks:o.clicks}}function gVisao(e){const t=pContext(e),a=t.sales.reduce((n,i)=>n+i.i.final,0),o=t.views?(t.sales.length/t.views*100).toFixed(1):"0.0";return`<div class="kpi" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
       <div><small>Visualiza\xE7\xF5es</small><strong>${t.views}</strong></div>
@@ -1252,7 +1253,7 @@ function kycSendFile(){const e=$("kycFile")&&$("kycFile").files[0];if(!e){toast(
       <textarea class="input field" id="mgIncludes" rows="4">${esc((e.includes||[]).join("\n"))}</textarea>
       <label style="display:flex;gap:10px;align-items:center;margin:10px 0"><input id="mgLifetime" style="width:auto" type="checkbox" ${e.lifetime?"checked":""}/>Acesso vitalício</label>
     </div></div>
-    <button class="btn" style="margin-top:12px" onclick="gSaveInfo(${e.id})">Guardar informa\xE7\xF5es</button>`}function gSaveExtras(t){t.sub=$("mgSub").value.trim()||null;t.shortDesc=$("mgShort").value.trim();t.author=$("mgAuthor").value.trim();t.lang=$("mgLang").value;t.pages=+$("mgPages").value||null;t.includes=$("mgIncludes").value.split("\n").map(x=>x.trim()).filter(Boolean);t.lifetime=$("mgLifetime").checked;const f=$("mgCoverFile").files[0],u=$("mgCoverUrl").value.trim();if(f){if(!f.type.startsWith("image/")){toast("A capa tem de ser uma imagem");return}t.cover=URL.createObjectURL(f)}else if(u){if(!/^https?:\/\//.test(u)){toast("Link da capa inválido");return}t.cover=imgUrl(u)}}function gSaveInfo(e){const t=state.products.find(a=>a.id===e);t&&validateFields([{id:"mgName",test:a=>a.trim().length>=3,msg:"O nome tem de ter pelo menos 3 caracteres"},{id:"mgPrice",test:a=>Number.isInteger(+a)&&+a>=250&&+a<=500000,msg:"O pre\xE7o tem de estar entre 250 e 500.000 Kz"},{id:"mgOldPrice",test:a=>!a.trim()||(Number.isInteger(+a)&&+a>+$("mgPrice").value),msg:"O pre\xE7o de compara\xE7\xE3o tem de ser maior que o pre\xE7o"},{id:"mgDesc",test:a=>a.trim().length>0&&a.length<=6e3,msg:"Escreve a descri\xE7\xE3o (at\xE9 6000 caracteres)"}])&&(t.name=$("mgName").value.trim(),t.cat=$("mgCat").value,t.price=+$("mgPrice").value,t.oldPrice=$("mgOldPrice").value.trim()?+$("mgOldPrice").value:null,t.desc=$("mgDesc").value.trim(),gSaveExtras(t),renderManage(),renderMyProducts(),renderCatalog(),toast("Informa\xE7\xF5es guardadas \u2713"))}function gEntrega(e){const t=e.delivery!=="pdf";return`<p class="hint">Tipo de entrega: <strong>${t?"link externo":"PDF"}</strong>${t?"":" (o ficheiro foi enviado ao publicar)"}</p>
+    <button class="btn" style="margin-top:12px" onclick="gSaveInfo(${e.id})">Guardar informa\xE7\xF5es</button>`}function gSaveExtras(t){t.sub=$("mgSub").value.trim()||null;t.shortDesc=$("mgShort").value.trim();t.author=$("mgAuthor").value.trim();t.lang=$("mgLang").value;t.pages=+$("mgPages").value||null;t.includes=$("mgIncludes").value.split("\n").map(x=>x.trim()).filter(Boolean);t.lifetime=$("mgLifetime").checked;const f=$("mgCoverFile").files[0],u=$("mgCoverUrl").value.trim();if(f){if(!f.type.startsWith("image/")){toast("A capa tem de ser uma imagem");return}t.cover=URL.createObjectURL(f)}else if(u){if(!/^https?:\/\//.test(u)){toast("Link da capa inválido");return}t.cover=imgUrl(u)}}function gSaveInfo(e){const t=state.products.find(a=>a.id===e);t&&validateFields([{id:"mgName",test:a=>a.trim().length>=3,msg:"O nome tem de ter pelo menos 3 caracteres"},{id:"mgPrice",test:a=>Number.isInteger(+a)&&+a>=150,msg:"O pre\xE7o tem de ser pelo menos 150 Kz"},{id:"mgOldPrice",test:a=>!a.trim()||(Number.isInteger(+a)&&+a>+$("mgPrice").value),msg:"O pre\xE7o de compara\xE7\xE3o tem de ser maior que o pre\xE7o"},{id:"mgDesc",test:a=>a.trim().length>0&&a.length<=6e3,msg:"Escreve a descri\xE7\xE3o (at\xE9 6000 caracteres)"}])&&(t.name=$("mgName").value.trim(),t.cat=$("mgCat").value,t.price=+$("mgPrice").value,t.oldPrice=$("mgOldPrice").value.trim()?+$("mgOldPrice").value:null,t.desc=$("mgDesc").value.trim(),gSaveExtras(t),renderManage(),renderMyProducts(),renderCatalog(),toast("Informa\xE7\xF5es guardadas \u2713"))}function gEntrega(e){const t=e.delivery!=="pdf";return`<p class="hint">Tipo de entrega: <strong>${t?"link externo":"PDF"}</strong>${t?"":" (o ficheiro foi enviado ao publicar)"}</p>
     ${t?`<label>Link do produto (https)</label><input class="input field" id="mgLink" value="${esc(e.link||"")}" placeholder="https://...">`:""}
     <label>Limite de downloads por cliente</label>
     <select class="select field" id="mgLimit" style="max-width:260px">${[[1,"1 download"],[3,"3 downloads"],[5,"5 downloads"],[10,"10 downloads"],[0,"Ilimitado"]].map(([a,o])=>`<option value="${a}" ${a===e.downloadLimit?"selected":""}>${o}</option>`).join("")}</select>
@@ -1402,7 +1403,7 @@ function kycSendFile(){const e=$("kycFile")&&$("kycFile").files[0];if(!e){toast(
       <a class="btn ghost" href="${waLink(o)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`).join(""),state.affKitTexts=affKitTexts(t,a)}function copyText(e){const t=(state.affKitTexts||[])[e];t&&(navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{}),toast("Texto copiado \u2713"))}const _showOrg=show;show=function(e){_showOrg(e),e==="afiliado"&&renderAffKit()};function cleanPhone(e){const t=(e||"").replace(/\D/g,"");return t.length===9?"244"+t:t.length===12&&t.startsWith("244")?t:null}document.addEventListener("input",e=>{if(e.target.id!=="cWhats")return;const t=e.target.value.trim();t&&!cleanPhone(t)&&setFieldError("cWhats","N\xFAmero inv\xE1lido (ex.: 923 456 789)")}),$("checkoutBtn").addEventListener("click",()=>{const e=$("cWhats")?$("cWhats").value.trim():"",t=cleanPhone(e);setTimeout(()=>{const a=state.orders[0];a&&a.status==="pendente"&&Date.now()-a.createdAt<5e3&&t&&(a.phone=t)},0)}),renderRecovery=function(){const e=$("recList");if(!e)return;const t=state.orders.filter(a=>a.status==="pendente"&&a.items.some(isMineItem));e.innerHTML=t.length?t.map(a=>{const o=`Ol\xE1! Aqui \xE9 a ZungaOnline. A tua encomenda #${a.id} (${a.items.map(i=>i.name).join(", ")}) est\xE1 \xE0 espera de pagamento. Total: ${eur(a.total)}. Pagamento: ${payInfoText()}. Depois de pagares, envia-nos o comprovativo. Obrigado!`,n=a.phone?"https://wa.me/"+a.phone+"?text="+encodeURIComponent(o):waLink(o);return`<div class="list-item"><div class="info"><strong>Encomenda #${a.id}</strong>
       <div class="vendor">${esc(a.buyer)} \xB7 ${esc(a.email)}${a.phone?" \xB7 WhatsApp "+esc(a.phone):" \xB7 sem WhatsApp (escolhe o contacto)"} \xB7 ${eur(a.total)} \xB7 ${a.reminders||0} lembrete(s)</div></div>
       <a class="btn ghost" href="${n}" target="_blank" rel="noopener">WhatsApp</a>
-      <button class="btn ghost" onclick="sendReminder(${a.id})">Registar lembrete</button></div>`}).join(""):'<div class="empty">Sem pedidos por pagar.</div>'},state.wiz=0;const WIZ_FIELDS={0:()=>[{id:"pName",test:e=>e.trim().length>=3,msg:"O nome tem de ter pelo menos 3 caracteres"},{id:"pPrice",test:e=>Number.isInteger(+e)&&+e>=250&&+e<=500000,msg:"O pre\xE7o tem de estar entre 250 e 500.000 Kz"},{id:"pOldPrice",test:e=>!e.trim()||(Number.isInteger(+e)&&+e>+$("pPrice").value),msg:"O pre\xE7o de compara\xE7\xE3o tem de ser maior que o pre\xE7o"},{id:"pDesc",test:e=>e.trim().length>0&&e.length<=6e3,msg:"Escreve a descri\xE7\xE3o (at\xE9 6000 caracteres)"}],1:()=>$("pDelivery").value==="pdf"?[{id:"pFile",test:()=>!!$("pFile").files[0],msg:"Escolhe o ficheiro PDF"}]:[{id:"pLink",test:t=>/^https:\/\/\S+$/.test(t.trim()),msg:"Indica um link https v\xE1lido"}],2:()=>[{id:"pCoverUrl",test:e=>!e.trim()||/^https?:\/\/\S+$/.test(e.trim()),msg:"Indica um link de imagem v\xE1lido"}],3:()=>[{id:"pComm",test:e=>+e>=0&&+e<=80,msg:"Comiss\xE3o entre 0% e 80%"},{id:"pMax",test:e=>+e>=0&&+e<=100,msg:"Acr\xE9scimo entre 0% e 100%"}],4:()=>[]};function wizShow(e){state.wiz=e,document.querySelectorAll("#newProductForm .wstep").forEach(a=>{a.style.display=+a.dataset.w===e?"block":"none"}),document.querySelectorAll("#wProg [data-wp]").forEach(a=>{const o=+a.dataset.wp;a.classList.toggle("on",o===e),a.classList.toggle("done",o<e)}),$("wBack").style.visibility=e===0?"hidden":"visible",$("wNext2").style.display=e===4?"none":"inline-flex",e===4&&wizReview();const t=document.querySelector("#newProductForm .wstep[data-w='"+e+"'] h3");t&&t.setAttribute("tabindex","-1")}function wizGo(e){e>0&&!validateFields(WIZ_FIELDS[state.wiz]())||wizShow(Math.max(0,Math.min(4,state.wiz+e)))}function wizReview(){const e=$("pDelivery").value==="pdf"?"PDF":"Link externo",t=$("pFile").files[0],a=[["Nome",$("pName").value||"\u2014"],["Categoria",$("pCat").value],["Pre\xE7o",$("pPrice").value?eur(+$("pPrice").value):"\u2014"],["Entrega",e+(e==="PDF"?t?" \xB7 "+t.name:" \xB7 sem ficheiro":" \xB7 "+($("pLink").value||"\u2014"))],["Downloads por cliente",$("pLimit").selectedOptions[0].text],["Capa",$("pCoverType").value==="link"?$("pCoverUrl").value?"Link":"\xCDcone da categoria":$("pCoverFile").files[0]?"Imagem carregada":"\xCDcone da categoria"],["Afilia\xE7\xE3o",$("pAff").checked?"Aberta \xB7 "+$("pApprove").selectedOptions[0].text+" \xB7 comiss\xE3o "+$("pComm").value+"%":"Fechada"],["Destaque na p\xE1gina inicial",$("pFeat").checked?"Sim":"N\xE3o"]];$("wReview").innerHTML=a.map(([o,n])=>`<div class="row" style="justify-content:space-between;margin:0 0 8px;align-items:flex-start;gap:12px"><span class="hint">${o}</span><strong style="text-align:right">${esc(n)}</strong></div>`).join("")}$("publishBtn").addEventListener("click",()=>setTimeout(()=>{$("pName").value||wizShow(0)},0));const _showWiz=show;show=function(e){_showWiz(e),e==="vendedor"&&!$("pName").value&&wizShow(state.wiz||0)};function renderProfile2(){!$("pfWhatsApp")||!state.user||($("pfWhatsApp").value=state.user.whatsRaw||"",$("pfSupport").value=state.user.supportEmail||"")}const _rpfC=renderProfile;renderProfile=function(){_rpfC(),renderProfile2()},saveProfile=function(){const e=$("pfWhatsApp").value.trim(),t=$("pfSupport").value.trim().toLowerCase();if(!validateFields([{id:"pfNameIn",test:d=>d.trim().split(/\s+/).length>=2,msg:"Escreve o nome completo, como est\xE1 no BI"},{id:"pfEmailIn",test:d=>/^\S+@\S+\.\S+$/.test(d.trim()),msg:"E-mail inv\xE1lido"},{id:"pfPhone",test:d=>validPhone(d),msg:"Telefone inv\xE1lido (formato 9xx xxx xxx)"},{id:"pfWhatsApp",test:()=>!e||!!cleanPhone(e),msg:"WhatsApp inv\xE1lido (ex.: 923 456 789)"},{id:"pfSupport",test:()=>!t||/^\S+@\S+\.\S+$/.test(t),msg:"E-mail de atendimento inv\xE1lido"}]))return;const a=$("pfNameIn").value.trim(),o=$("pfEmailIn").value.trim().toLowerCase(),n=$("pfPhone").value.trim(),i=state.user.email;if(o!==i&&state.users.some(d=>d.email===o)){setFieldError("pfEmailIn","Este e-mail j\xE1 est\xE1 em uso");return}a!==state.user.name&&state.kyc.status==="verificado"&&(state.kyc.status="nao");const s={name:a,email:o,phone:n,whatsRaw:e,whats:cleanPhone(e),supportEmail:t||null};Object.assign(state.user,s);const r=state.users.find(d=>d.email===i);r&&Object.assign(r,s),o!==i&&(state.purchases.forEach(d=>{d.email===i&&(d.email=o)}),state.orders.forEach(d=>{d.email===i&&(d.email=o)})),renderAuth(),renderProfile(),renderDashboard(),renderKyc(),renderPayouts(),toast("Perfil guardado \u2713")};function sellerContact(e){return!e||e.vendor!=="A tua loja"||!state.user?null:{whats:state.user.whats,email:state.user.supportEmail||state.user.email,name:state.user.name}}function openSupport(e){const t=state.products.find(n=>n.id===e);if(!t)return;const a=sellerContact(t),o=$("supportBox");if(a&&(a.whats||a.email)){const n=encodeURIComponent("Ol\xE1! Tenho uma d\xFAvida sobre "+t.name+"."),i=encodeURIComponent("D\xFAvida sobre "+t.name);o.innerHTML=`<p class="hint" style="margin:0 0 10px">Escolhe como preferes falar com o vendedor.</p>
+      <button class="btn ghost" onclick="sendReminder(${a.id})">Registar lembrete</button></div>`}).join(""):'<div class="empty">Sem pedidos por pagar.</div>'},state.wiz=0;const WIZ_FIELDS={0:()=>[{id:"pName",test:e=>e.trim().length>=3,msg:"O nome tem de ter pelo menos 3 caracteres"},{id:"pPrice",test:e=>Number.isInteger(+e)&&+e>=150,msg:"O pre\xE7o tem de ser pelo menos 150 Kz"},{id:"pOldPrice",test:e=>!e.trim()||(Number.isInteger(+e)&&+e>+$("pPrice").value),msg:"O pre\xE7o de compara\xE7\xE3o tem de ser maior que o pre\xE7o"},{id:"pDesc",test:e=>e.trim().length>0&&e.length<=6e3,msg:"Escreve a descri\xE7\xE3o (at\xE9 6000 caracteres)"}],1:()=>$("pDelivery").value==="pdf"?[{id:"pFile",test:()=>!!$("pFile").files[0],msg:"Escolhe o ficheiro PDF"}]:[{id:"pLink",test:t=>/^https:\/\/\S+$/.test(t.trim()),msg:"Indica um link https v\xE1lido"}],2:()=>[{id:"pCoverUrl",test:e=>!e.trim()||/^https?:\/\/\S+$/.test(e.trim()),msg:"Indica um link de imagem v\xE1lido"}],3:()=>[{id:"pComm",test:e=>+e>=0&&+e<=80,msg:"Comiss\xE3o entre 0% e 80%"},{id:"pMax",test:e=>+e>=0&&+e<=100,msg:"Acr\xE9scimo entre 0% e 100%"}],4:()=>[]};function wizShow(e){state.wiz=e,document.querySelectorAll("#newProductForm .wstep").forEach(a=>{a.style.display=+a.dataset.w===e?"block":"none"}),document.querySelectorAll("#wProg [data-wp]").forEach(a=>{const o=+a.dataset.wp;a.classList.toggle("on",o===e),a.classList.toggle("done",o<e)}),$("wBack").style.visibility=e===0?"hidden":"visible",$("wNext2").style.display=e===4?"none":"inline-flex",e===4&&wizReview();const t=document.querySelector("#newProductForm .wstep[data-w='"+e+"'] h3");t&&t.setAttribute("tabindex","-1")}function wizGo(e){e>0&&!validateFields(WIZ_FIELDS[state.wiz]())||wizShow(Math.max(0,Math.min(4,state.wiz+e)))}function wizReview(){const e=$("pDelivery").value==="pdf"?"PDF":"Link externo",t=$("pFile").files[0],a=[["Nome",$("pName").value||"\u2014"],["Categoria",$("pCat").value],["Pre\xE7o",$("pPrice").value?eur(+$("pPrice").value):"\u2014"],["Entrega",e+(e==="PDF"?t?" \xB7 "+t.name:" \xB7 sem ficheiro":" \xB7 "+($("pLink").value||"\u2014"))],["Downloads por cliente",$("pLimit").selectedOptions[0].text],["Capa",$("pCoverType").value==="link"?$("pCoverUrl").value?"Link":"\xCDcone da categoria":$("pCoverFile").files[0]?"Imagem carregada":"\xCDcone da categoria"],["Afilia\xE7\xE3o",$("pAff").checked?"Aberta \xB7 "+$("pApprove").selectedOptions[0].text+" \xB7 comiss\xE3o "+$("pComm").value+"%":"Fechada"],["Destaque na p\xE1gina inicial",$("pFeat").checked?"Sim":"N\xE3o"]];$("wReview").innerHTML=a.map(([o,n])=>`<div class="row" style="justify-content:space-between;margin:0 0 8px;align-items:flex-start;gap:12px"><span class="hint">${o}</span><strong style="text-align:right">${esc(n)}</strong></div>`).join("")}$("publishBtn").addEventListener("click",()=>setTimeout(()=>{$("pName").value||wizShow(0)},0));const _showWiz=show;show=function(e){_showWiz(e),e==="vendedor"&&!$("pName").value&&wizShow(state.wiz||0)};function renderProfile2(){!$("pfWhatsApp")||!state.user||($("pfWhatsApp").value=state.user.whatsRaw||"",$("pfSupport").value=state.user.supportEmail||"")}const _rpfC=renderProfile;renderProfile=function(){_rpfC(),renderProfile2()},saveProfile=function(){const e=$("pfWhatsApp").value.trim(),t=$("pfSupport").value.trim().toLowerCase();if(!validateFields([{id:"pfNameIn",test:d=>d.trim().split(/\s+/).length>=2,msg:"Escreve o nome completo, como est\xE1 no BI"},{id:"pfEmailIn",test:d=>/^\S+@\S+\.\S+$/.test(d.trim()),msg:"E-mail inv\xE1lido"},{id:"pfPhone",test:d=>validPhone(d),msg:"Telefone inv\xE1lido (formato 9xx xxx xxx)"},{id:"pfWhatsApp",test:()=>!e||!!cleanPhone(e),msg:"WhatsApp inv\xE1lido (ex.: 923 456 789)"},{id:"pfSupport",test:()=>!t||/^\S+@\S+\.\S+$/.test(t),msg:"E-mail de atendimento inv\xE1lido"}]))return;const a=$("pfNameIn").value.trim(),o=$("pfEmailIn").value.trim().toLowerCase(),n=$("pfPhone").value.trim(),i=state.user.email;if(o!==i&&state.users.some(d=>d.email===o)){setFieldError("pfEmailIn","Este e-mail j\xE1 est\xE1 em uso");return}a!==state.user.name&&state.kyc.status==="verificado"&&(state.kyc.status="nao");const s={name:a,email:o,phone:n,whatsRaw:e,whats:cleanPhone(e),supportEmail:t||null};Object.assign(state.user,s);const r=state.users.find(d=>d.email===i);r&&Object.assign(r,s),o!==i&&(state.purchases.forEach(d=>{d.email===i&&(d.email=o)}),state.orders.forEach(d=>{d.email===i&&(d.email=o)})),renderAuth(),renderProfile(),renderDashboard(),renderKyc(),renderPayouts(),toast("Perfil guardado \u2713")};function sellerContact(e){return!e||e.vendor!=="A tua loja"||!state.user?null:{whats:state.user.whats,email:state.user.supportEmail||state.user.email,name:state.user.name}}function openSupport(e){const t=state.products.find(n=>n.id===e);if(!t)return;const a=sellerContact(t),o=$("supportBox");if(a&&(a.whats||a.email)){const n=encodeURIComponent("Ol\xE1! Tenho uma d\xFAvida sobre "+t.name+"."),i=encodeURIComponent("D\xFAvida sobre "+t.name);o.innerHTML=`<p class="hint" style="margin:0 0 10px">Escolhe como preferes falar com o vendedor.</p>
       <div class="row" style="margin:0">
         ${a.whats?`<a class="btn" href="https://wa.me/${a.whats}?text=${n}" target="_blank" rel="noopener">Falar pelo WhatsApp</a>`:""}
         ${a.email?`<a class="btn ghost" href="mailto:${esc(a.email)}?subject=${i}">Enviar e-mail</a>`:""}
@@ -1580,7 +1581,7 @@ function kycSendFile(){const e=$("kycFile")&&$("kycFile").files[0];if(!e){toast(
     <div><b>Sem mensalidade</b>S\xF3 pagas quando vendes: 10% por venda.</div>
     <div><b>Ex\xE9rcito de afiliados</b>Define a comiss\xE3o e deixa outros venderem por ti.</div>
     <div><b>Multicaixa Express</b>Os teus clientes pagam como j\xE1 est\xE3o habituados.</div>
-    <div><b>Saque em 48h</b>Pedido a partir de 7.000 Kz, depois da verifica\xE7\xE3o.</div></div>`),d.insertAdjacentHTML("afterend",`<div class="faq"><div class="sec-head"><h2>Perguntas frequentes</h2></div>
+    <div><b>Saque em 48h</b>Pedido a partir de <span class="zo-min-payout">7.000 Kz</span>, depois da verifica\xE7\xE3o.</div></div>`),d.insertAdjacentHTML("afterend",`<div class="faq"><div class="sec-head"><h2>Perguntas frequentes</h2></div>
     <details><summary>Como recebo o produto depois de pagar?</summary><p>Envias o comprovativo, confirmamos (at\xE9 48h em hor\xE1rio de expediente) e o acesso fica em Minhas compras.</p></details>
     <details><summary>Posso pedir reembolso?</summary><p>Sim, at\xE9 7 dias ap\xF3s a compra, pela \xE1rea do cliente.</p></details>
     <details><summary>Quanto custa vender?</summary><p>10% do valor pago pelo cliente. Sem taxas fixas.</p></details>
@@ -2209,7 +2210,7 @@ button[onclick*="buyNow("]:hover,button[onclick*="coConfirm("]:hover,#checkoutBt
 <div class="zg-wrap">
 <div class="zg-head"><div><div style="font-size:12px;color:#16835d;font-weight:800">ZUNGAONLINE</div><h1>Growth Center</h1><p style="color:#58675f">Ferramentas gratuitas para vendedores e afiliados</p></div><button class="zg-close" onclick="zoGrowthClose()">Fechar ✕</button></div>
 <div class="zg-tabs">
-<button class="sel" data-zg="profit">Calculadora de lucro</button><button data-zg="affiliate">Simulador de afiliado</button><button data-zg="scripts">Scripts WhatsApp</button><button data-zg="content">Planeador de conteúdo</button><button data-zg="goal">Meta de vendas</button>
+<button class="sel" data-zg="profit">Calculadora de lucro</button><button data-zg="affiliate">Simulador de afiliado</button><button data-zg="scripts">Scripts WhatsApp</button><button data-zg="content">Planeador de conteúdo</button><button data-zg="fabrica">Fábrica de divulgação</button><button data-zg="goal">Meta de vendas</button>
 </div>
 <div id="zg-content"></div>
 </div></div>
@@ -3864,6 +3865,1218 @@ renderAdmin = function(){
     try{ renderVitrine(); }catch(e){}
   }, 1700);
 })();
+
+/* ===== Administração: exportar histórico e comprovantes; apagar pagamentos pendentes sem comprovante ===== */
+(function(){
+  function csvCel(v){ return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+  function descarregar(blob, nome){
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  }
+  function data(t){ return t ? new Date(t).toLocaleString("pt-PT") : ""; }
+
+  window.zoExportarHistorico = function(){
+    if(!adminGuard()) return;
+    var cab = ["encomenda","data_pagamento","email","total_kz","forma","estado","comprovativo","comprovativo_em"];
+    var linhas = (state.orders || []).map(function(o){
+      return [o.id, data(o.paidAt), o.email, o.total, o.method, o.status, o.proof || "", data(o.proofAt)].map(csvCel).join(",");
+    });
+    var pagamentos = (state.payouts || []).map(function(p){
+      return ["saque", data(p.at || p.createdAt), p.email || p.user || "", p.amount, p.method || "", p.status, "", ""].map(csvCel).join(",");
+    });
+    var txt = "\uFEFF" + cab.join(",") + "\n" + linhas.concat(pagamentos).join("\n");
+    descarregar(new Blob([txt], { type: "text/csv;charset=utf-8" }), "historico-zungaonline.csv");
+    toast("Histórico exportado ✓");
+  };
+
+  window.zoBaixarComprovantes = async function(){
+    if(!adminGuard()) return;
+    if(!window.sb){ toast("Ligação à base de dados em falta"); return; }
+    var com = (state.orders || []).filter(function(o){ return !!o.proofPath; });
+    if(!com.length){ toast("Não há comprovantes para baixar"); return; }
+    var ok = 0;
+    for(var i = 0; i < com.length; i++){
+      var o = com[i];
+      var r = await window.sb.storage.from("comprovativos").createSignedUrl(o.proofPath, 3600);
+      if(r.error || !r.data){ continue; }
+      try{
+        var resp = await fetch(r.data.signedUrl);
+        var blob = await resp.blob();
+        var nome = "comprovativo-" + o.id + "-" + (o.proof || o.proofPath.split("/").pop());
+        descarregar(blob, nome);
+        ok++;
+        await new Promise(function(res){ setTimeout(res, 400); });
+      }catch(e){}
+    }
+    toast("Comprovantes baixados: " + ok + " de " + com.length);
+  };
+
+  window.zoApagarPendentes = async function(dias){
+    if(!adminGuard()) return;
+    if(!window.sb){ toast("Ligação à base de dados em falta: nada foi apagado"); return; }
+    var msg = "Apagar DEFINITIVAMENTE todos os pagamentos pendentes sem comprovante com mais de " + dias + " dias?\n\nNão é possível recuperar.";
+    if(!confirm(msg)) return;
+    var r = await window.sb.rpc("admin_delete_pending_orders", { days: dias });
+    if(r.error){ toast("Erro: " + r.error.message); return; }
+    try{ zoAudit("apagar_pendentes", "sem comprovante > " + dias + " dias; removidos: " + (r.data || 0)); }catch(e){}
+    toast("Apagados: " + (r.data || 0) + " pagamento(s)");
+    if(window.loadPrivate) await window.loadPrivate();
+    try{ renderAdmin(); }catch(e){}
+  };
+
+  function painelHistorico(){
+    if(!isAdmin()) return "";
+    var pendentes = (state.orders || []).filter(function(o){ return o.status === "pendente" && !o.proof; }).length;
+    return '<div class="panel" id="zoHistPanel" style="margin-bottom:16px">' +
+      '<h3>Histórico e comprovantes</h3>' +
+      '<p class="hint">Exporta o histórico em CSV e baixa os comprovantes. Pagamentos pendentes sem comprovante: ' + pendentes + '.</p>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap">' +
+      '<button class="btn ghost" onclick="zoExportarHistorico()">Exportar histórico (CSV)</button>' +
+      '<button class="btn ghost" onclick="zoBaixarComprovantes()">Baixar comprovantes</button>' +
+      '<button class="btn danger" onclick="zoApagarPendentes(7)">Apagar pendentes sem comprovante (+7 dias)</button>' +
+      '</div></div>';
+  }
+
+  var _ra = renderAdmin;
+  renderAdmin = function(){
+    _ra();
+    var body = $("adminBody");
+    if(!body || !isAdmin()) return;
+    var antigo = $("zoHistPanel"); if(antigo) antigo.remove();
+    body.insertAdjacentHTML("afterbegin", painelHistorico());
+  };
+})();
+
+/* ===== Fábrica de divulgação (funcionalidade 1): textos contextualizados ao produto, só com dados reais ===== */
+(function(){
+  var fabTextos = [];
+
+  function linkDoProduto(p){
+    if(p.vendor === "A tua loja") return BASE + "p/" + p.id;
+    var aff = affOf(p.id);
+    if(!aff || aff.status !== "aprovado") return "";
+    return BASE + "p/" + p.id + "?ref=" + (affCode(p.id) || "pendente");
+  }
+
+  function produtosDisponiveis(){
+    var lista = (state.products || []).filter(function(p){ return p.vendor === "A tua loja"; });
+    approvedProducts().forEach(function(p){ if(lista.indexOf(p) < 0) lista.push(p); });
+    return lista;
+  }
+
+  function bloco(titulo, itens){
+    var html = '<div class="panel" style="margin-top:12px"><h3 style="margin-bottom:8px">' + titulo + '</h3>';
+    itens.forEach(function(t){
+      var i = fabTextos.length; fabTextos.push(t);
+      html += '<div class="list-item" style="align-items:flex-start"><div class="info" style="white-space:pre-wrap;font-size:14px">' + esc(t) +
+        '</div><div class="row" style="margin:0"><button class="btn ghost" onclick="zoFabCopiar(' + i + ')">Copiar</button></div></div>';
+    });
+    return html + '</div>';
+  }
+
+  function lista(titulo, itens){
+    return '<div class="panel" style="margin-top:12px"><h3 style="margin-bottom:8px">' + titulo + '</h3><ul class="hint" style="padding-left:18px;display:grid;gap:6px">' +
+      itens.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+  }
+
+  window.zoFabCopiar = function(i){
+    var t = fabTextos[i];
+    if(!t) return;
+    if(navigator.clipboard) navigator.clipboard.writeText(t).catch(function(){});
+    toast("Texto copiado ✓");
+  };
+
+  window.zoFabricaRender = function(id){
+    var box = document.getElementById("zg-content");
+    if(!box) return;
+    fabTextos = [];
+    var disp = produtosDisponiveis();
+    var p = disp.find(function(x){ return String(x.id) === String(id); });
+    var seletor = '<div><label>Produto</label><select class="select field" onchange="zoFabricaRender(this.value)">' +
+      '<option value="">Escolhe um produto</option>' +
+      disp.map(function(x){ return '<option value="' + x.id + '"' + (p && p.id === x.id ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') +
+      '</select></div>';
+    if(!disp.length){
+      box.innerHTML = '<div class="empty">Ainda não tens produtos. Quando tiveres uma afiliação aprovada ou um produto teu, os textos aparecem aqui.</div>';
+      return;
+    }
+    if(!p){ box.innerHTML = seletor; return; }
+
+    var link = linkDoProduto(p);
+    var semLink = !link;
+    var lk = link || "[link do produto]";
+    var preco = eur(p.price);
+    var descricao = (p.desc || "").split(/\.\s/)[0] || p.name;
+    var nomeMin = p.name.toLowerCase();
+
+    var html = seletor;
+    if(semLink){
+      html += '<div class="hint" style="margin-top:10px">Os textos com o teu link aparecem depois de a afiliação ser aprovada. Para já usam o marcador [link do produto].</div>';
+    }
+    html += bloco("WhatsApp e Facebook", affKitTexts(p, lk));
+    html += bloco("Legendas", [
+      p.name + " por " + preco + ". Garantia de 7 dias. " + lk,
+      "Quem quer " + nomeMin + "? Vê os detalhes e compra aqui: " + lk,
+      "Mais um bom motivo para investir em ti: " + p.name + ". " + lk
+    ]);
+    html += lista("Script de vídeo curto (30 segundos)", [
+      "Gancho (0–5 s): \"Queres " + nomeMin + "?\"",
+      "Problema e benefício (5–20 s): " + descricao + ".",
+      "Segurança (20–25 s): garantia de 7 dias para pedir reembolso.",
+      "Chamada (25–30 s): \"Link na descrição: " + lk + "\""
+    ]);
+    html += lista("Argumentos de venda", [
+      "Preço: " + preco + ".",
+      "Garantia de 7 dias.",
+      "O acesso é libertado depois da confirmação do pagamento.",
+      "Tema: " + p.cat + (p.sub ? " · " + p.sub : "") + "."
+    ]);
+    html += bloco("Respostas a objeções", [
+      "É caro? O valor é " + preco + ". Compara com o que recebes e com a garantia de 7 dias.",
+      "Não tenho tempo. O conteúdo fica disponível para consumires no teu ritmo depois da compra.",
+      "E se não gostar? Tens 7 dias de garantia para pedir reembolso.",
+      "Já comprei algo parecido. Vê a descrição completa e compara o que está incluído: " + lk
+    ]);
+    html += lista("Ideias de campanha", [
+      "Publica o link no teu grupo de WhatsApp durante 3 dias, com uma legenda diferente em cada dia.",
+      "Grava o script de vídeo acima e publica como estado ou Reel.",
+      "Faz uma pergunta aberta no Facebook e responde a objeções nos comentários."
+    ]);
+    box.innerHTML = html;
+  };
+
+  function ligar(){
+    var root = document.getElementById("zo-growth");
+    if(!root || root.dataset.fabrica) return;
+    root.dataset.fabrica = "1";
+    root.addEventListener("click", function(ev){
+      var b = ev.target && ev.target.closest && ev.target.closest('[data-zg="fabrica"]');
+      if(!b) return;
+      root.querySelectorAll("[data-zg]").forEach(function(x){ x.classList.toggle("sel", x === b); });
+      var first = produtosDisponiveis()[0];
+      zoFabricaRender(first ? first.id : "");
+    });
+  }
+  setTimeout(ligar, 1200);
+})();
+
+/* ===== Missões (funcionalidade 2): metas seguintes com progresso real ===== */
+(function(){
+  var CATEGORIAS = [
+    { t: "Fazer vendas", marcos: [1, 5, 10, 25, 50], valor: function(){ return (state.sales || []).filter(function(x){ return !x.refunded; }).length; } },
+    { t: "Ter afiliações aprovadas", marcos: [1, 3, 5, 10], valor: function(){ return approvedProducts().length; } },
+    { t: "Publicar produtos", marcos: [1, 3, 5], valor: function(){ return (state.products || []).filter(function(p){ return p.vendor === "A tua loja"; }).length; } }
+  ];
+
+  function bloco(){
+    if(!state.user) return "";
+    var cartoes = CATEGORIAS.map(function(c){
+      var v = c.valor();
+      var prox = c.marcos.find(function(m){ return v < m; });
+      if(prox === undefined){
+        return '<div class="list-item"><div class="info"><strong>' + c.t + '</strong><div class="hint">Concluídas todas as metas desta categoria (' + v + ').</div></div><span class="st st-ok">Concluído</span></div>';
+      }
+      var pct = Math.round(v / prox * 100);
+      return '<div class="list-item" style="flex-direction:column;align-items:stretch"><div class="row" style="justify-content:space-between;margin:0">' +
+        '<strong>' + c.t + '</strong><span class="hint">' + v + ' de ' + prox + '</span></div>' +
+        '<div class="onb-bar" style="margin-top:8px"><div style="width:' + pct + '%"></div></div>' +
+        '<div class="hint" style="margin-top:6px">Faltam ' + (prox - v) + ' para a próxima meta.</div></div>';
+    }).join("");
+    return '<div class="panel" id="zoMetas" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:8px">' +
+      '<strong>Próximas metas</strong><span class="hint">Calculado com os teus dados</span></div>' + cartoes + '</div>';
+  }
+
+  setTimeout(function(){
+    var orig = window.renderToday;
+    if(typeof orig !== "function") return;
+    window.renderToday = function(){
+      orig.apply(this, arguments);
+      var alvo = $("todayList"); if(!alvo) return;
+      var antigo = $("zoMetas"); if(antigo) antigo.remove();
+      alvo.insertAdjacentHTML("beforeend", bloco());
+    };
+    try{ renderToday(); }catch(e){}
+  }, 1900);
+})();
+
+/* ===== Vitrine de oportunidades (funcionalidade 3) ===== */
+(function(){
+  function indicadores(p){
+    var st = state.stats[p.id] || {};
+    var comm = typeof effComm === "function" ? effComm(p) : p.comm;
+    var porVenda = Math.round((p.price || 0) * (comm || 0) / 100);
+    var tags = [];
+    if(p.mat) tags.push({ t: "Materiais disponíveis", tipo: "real" });
+    if((st.views || 0) >= 50) tags.push({ t: "Muitas visualizações", tipo: "real" });
+    if((st.sales || 0) > 0 && (st.views || 0) > 0){
+      tags.push({ t: "Conversão " + Math.round(st.sales / st.views * 100) + "%", tipo: "calculado" });
+    }
+    if(comm >= 30) tags.push({ t: "Comissão alta (≥ 30%)", tipo: "calculado" });
+    return { comm: comm, porVenda: porVenda, views: st.views || 0, sales: st.sales || 0, tags: tags };
+  }
+
+  function cartao(p){
+    var i = indicadores(p);
+    var aff = affOf(p.id);
+    var acao = aff && aff.status === "aprovado"
+      ? '<span class="st st-ok">Afiliação aprovada</span>'
+      : (aff && aff.status === "pendente" ? '<span class="st st-pend">Pedido em análise</span>'
+      : '<button class="btn" onclick="requestAff(' + p.id + ')">Pedir afiliação</button>');
+    return '<div class="panel" style="display:flex;flex-direction:column;gap:8px">' +
+      '<strong>' + esc(p.name) + '</strong>' +
+      '<div class="hint">' + esc(p.cat) + (p.sub ? ' · ' + esc(p.sub) : '') + '</div>' +
+      '<div class="row" style="justify-content:space-between;margin:0"><span>Preço</span><strong>' + eur(p.price) + '</strong></div>' +
+      '<div class="row" style="justify-content:space-between;margin:0"><span>Comissão</span><strong>' + i.comm + '%</strong></div>' +
+      '<div class="row" style="justify-content:space-between;margin:0"><span>Ganho por venda <em class="hint">(calculado)</em></span><strong>' + eur(i.porVenda) + '</strong></div>' +
+      (i.views || i.sales ? '<div class="hint">Dados reais: ' + i.views + ' visualizações' + (i.sales ? ' · ' + i.sales + ' vendas' : '') + '</div>' : '<div class="hint">Ainda sem visualizações registadas.</div>') +
+      (i.tags.length ? '<div class="row" style="gap:6px;flex-wrap:wrap">' + i.tags.map(function(t){
+        return '<span class="tag">' + esc(t.t) + (t.tipo === "calculado" ? ' *' : '') + '</span>';
+      }).join('') + '</div>' : '') +
+      '<div class="row" style="margin:0">' + acao + '</div></div>';
+  }
+
+  window.renderOportunidades = function(){
+    var alvo = $("exploreList"); if(!alvo) return;
+    var box = $("zoOport");
+    if(!box){
+      alvo.insertAdjacentHTML("beforebegin", '<div id="zoOport"></div>');
+      box = $("zoOport");
+    }
+    var lista = (state.products || []).filter(function(p){
+      return p.affiliable && p.vendor !== "A tua loja";
+    }).sort(function(a, b){
+      return indicadores(b).porVenda - indicadores(a).porVenda;
+    }).slice(0, 6);
+    if(!lista.length){ box.innerHTML = ""; return; }
+    box.innerHTML = '<div style="margin-bottom:22px"><h2 style="font-size:20px;margin-bottom:4px">Oportunidades para afiliados</h2>' +
+      '<p class="hint" style="margin-top:0">Ordenado pelo ganho por venda. Os números marcados com * são calculados a partir do preço e da comissão. Sem * são dados reais registados na plataforma.</p>' +
+      '<div class="grid">' + lista.map(cartao).join("") + '</div></div>';
+  };
+
+  setTimeout(function(){
+    var orig = window.renderExplore;
+    if(typeof orig === "function"){
+      window.renderExplore = function(){ orig.apply(this, arguments); try{ renderOportunidades(); }catch(e){} };
+    }
+    try{ renderOportunidades(); }catch(e){}
+  }, 2000);
+})();
+
+/* ===== Zunga Indica (funcionalidade 4): configuração, código, regras, prevenção de auto-indicação ===== */
+(function(){
+  var ZI = { pct: 10, minSale: 3000, days: 90, cap: 50000 };
+
+  window.zoIndicaCarregar = function(){
+    if(!window.sb) return;
+    window.sb.from("platform_settings").select("key,value")
+      .in("key", ["ref_pct","ref_min_sale","ref_days","ref_cap"]).then(function(r){
+        if(r.error || !r.data) return;
+        r.data.forEach(function(x){
+          var v = Number(x.value); if(!isFinite(v) || v < 0) return;
+          if(x.key === "ref_pct") ZI.pct = v;
+          if(x.key === "ref_min_sale") ZI.minSale = v;
+          if(x.key === "ref_days") { ZI.days = v; REF_DAYS = v; }
+          if(x.key === "ref_cap") { ZI.cap = v; REF_CAP = v; }
+        });
+        try{ renderIndica(); renderRefs(); }catch(e){}
+      });
+  };
+
+  function regras(){
+    return '<div class="panel" id="zoIndicaRegras" style="margin-top:16px"><h3 style="margin-bottom:6px">Regras de elegibilidade</h3>' +
+      '<ul class="hint" style="padding-left:18px;display:grid;gap:6px">' +
+      '<li>A pessoa tem de se registar pelo teu link ou código de indicação.</li>' +
+      '<li>A recompensa é de ' + ZI.pct + '% e é paga depois de uma compra confirmada de pelo menos ' + eur(ZI.minSale) + ', sem reembolso.</li>' +
+      '<li>A pessoa conta como indicada durante ' + ZI.days + ' dias após o registo.</li>' +
+      '<li>Não são aceites auto-indicações nem contas repetidas.</li>' +
+      '<li>O limite de recompensas por mês é de ' + eur(ZI.cap) + '.</li>' +
+      '<li>Recompensas de registos fraudulentos ou sem critérios não são pagas.</li>' +
+      '</ul></div>';
+  }
+
+  window.renderIndica = function(){
+    var sub = $("zoIndicaSub"); if(sub){
+      sub.textContent = "Ganha " + ZI.pct + "% de cada compra feita pelas pessoas que indicares, a partir de " + eur(ZI.minSale) + ".";
+    }
+    var attn = $("zoIndicaAttn"); if(attn){
+      attn.textContent = ZI.pct + "% da primeira compra de no mínimo " + eur(ZI.minSale) + ", paga depois de confirmada.";
+    }
+    var view = $("view-indicar"); if(!view || !state.user) return;
+    var cod = $("zoIndicaCodigo");
+    var codigo = refCodeFor(state.user.email);
+    var bloco = '<div class="panel" id="zoIndicaCodigo" style="margin-top:16px"><h3 style="margin-bottom:6px">O teu código de indicação</h3>' +
+      '<div class="linkbox"><input aria-label="Código de indicação" class="input" readonly value="' + esc(codigo) + '"/>' +
+      '<button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + esc(codigo) + '\').catch(function(){});toast(\'Código copiado ✓\')">Copiar código</button></div></div>';
+    if(cod) cod.outerHTML = bloco; else view.insertAdjacentHTML("beforeend", bloco);
+    var r = $("zoIndicaRegras"); if(r) r.outerHTML = regras(); else view.insertAdjacentHTML("beforeend", regras());
+  };
+
+  var _rr = window.renderRefs;
+  if(typeof _rr === "function"){
+    window.renderRefs = function(){ _rr.apply(this, arguments); try{ renderIndica(); }catch(e){} };
+  }
+
+  /* Prevenção de auto-indicação no cliente (o servidor deve validar também) */
+  setTimeout(function(){
+    var orig = window.captureReferral;
+    if(typeof orig === "function"){
+      window.captureReferral = async function(){
+        try{
+          var code = localStorage.getItem("ipm_ref");
+          if(code && state.user && code === refCodeFor(state.user.email)){
+            localStorage.removeItem("ipm_ref");
+            toast("Não podes usar o teu próprio código de indicação");
+            return;
+          }
+        }catch(e){}
+        return orig.apply(this, arguments);
+      };
+    }
+    zoIndicaCarregar();
+    try{ renderIndica(); }catch(e){}
+  }, 1800);
+
+  /* Recompensas configuráveis: painel admin */
+  function painelAdmin(){
+    if(!isAdmin()) return "";
+    return '<div class="panel" id="zoIndicaAdmin" style="margin-bottom:16px"><h3>Zunga Indica: recompensas</h3>' +
+      '<p class="hint">Valores usados nos textos e nas regras. O pagamento das recompensas é feito pelo servidor.' +
+      (window.sb ? '' : ' <strong>Base de dados não ligada: não fica guardado.</strong>') + '</p>' +
+      '<div class="row"><label style="min-width:220px">Percentagem da recompensa (%)</label><input class="input field" id="ziPct" type="number" min="0" max="100" step="0.5" value="' + ZI.pct + '"></div>' +
+      '<div class="row"><label style="min-width:220px">Compra mínima do indicado (Kz)</label><input class="input field" id="ziMin" type="number" min="0" step="1" value="' + ZI.minSale + '"></div>' +
+      '<div class="row"><label style="min-width:220px">Dias de validade do registo</label><input class="input field" id="ziDays" type="number" min="1" step="1" value="' + ZI.days + '"></div>' +
+      '<div class="row"><label style="min-width:220px">Limite mensal de recompensas (Kz)</label><input class="input field" id="ziCap" type="number" min="0" step="1" value="' + ZI.cap + '"></div>' +
+      '<button class="btn" onclick="zoIndicaSalvar()">Guardar recompensas</button></div>';
+  }
+
+  window.zoIndicaSalvar = function(){
+    if(!adminGuard()) return;
+    var v = {
+      ref_pct: parseFloat($("ziPct").value),
+      ref_min_sale: Math.round(parseFloat($("ziMin").value)),
+      ref_days: Math.round(parseFloat($("ziDays").value)),
+      ref_cap: Math.round(parseFloat($("ziCap").value))
+    };
+    if(Object.keys(v).some(function(k){ return !isFinite(v[k]) || v[k] < 0; }) || v.ref_days < 1 || v.ref_pct > 100){
+      toast("Confirma os valores (positivos; percentagem até 100; dias pelo menos 1)"); return;
+    }
+    ZI.pct = v.ref_pct; ZI.minSale = v.ref_min_sale; ZI.days = v.ref_days; ZI.cap = v.ref_cap;
+    REF_DAYS = v.ref_days; REF_CAP = v.ref_cap;
+    if(window.sb){
+      window.sb.from("platform_settings").upsert(Object.keys(v).map(function(k){ return { key: k, value: v[k] }; }))
+        .then(function(r){ if(r.error) toast("Erro: " + r.error.message); });
+    }
+    try{ renderIndica(); renderRefs(); renderAdmin(); }catch(e){}
+    toast(window.sb ? "Recompensas guardadas ✓" : "Aplicado (não guardado: base de dados não ligada)");
+  };
+
+  var _ra2 = renderAdmin;
+  renderAdmin = function(){
+    _ra2();
+    var body = $("adminBody");
+    if(!body || !isAdmin()) return;
+    var antigo = $("zoIndicaAdmin"); if(antigo) antigo.remove();
+    body.insertAdjacentHTML("afterbegin", painelAdmin());
+  };
+})();
+
+/* ===== Compartilhar conquistas (funcionalidade 5): cartões com números reais ===== */
+(function(){
+  var MARCOS_VENDA = [1, 5, 10, 25, 50];
+  var MARCOS_PROGRESSO = [1, 3, 5, 10];
+
+  function vendasValidas(){ return (state.sales || []).filter(function(x){ return !x.refunded; }).length; }
+  function desafioTarefasConcluido(){
+    var f = {};
+    try{ f = JSON.parse(localStorage.getItem("zo_task_flags") || "{}"); }catch(e){}
+    var checks = [
+      approvedProducts().length > 0, !!f.seenProduct, !!f.matsSeen, !!state.linkCopied,
+      !!f.divulgar, !!f.respostas, !!f.dashVisited, vendasValidas() > 0
+    ];
+    return checks.every(Boolean);
+  }
+
+  function conquistas(){
+    var v = vendasValidas();
+    var lista = [];
+    MARCOS_VENDA.forEach(function(m){
+      lista.push({ key: "venda-" + m, titulo: m === 1 ? "Primeira venda" : m + " vendas", grande: String(m),
+        sub: m === 1 ? "Primeira venda confirmada na ZungaOnline" : "Vendas confirmadas na ZungaOnline",
+        ok: v >= m, falta: m - v });
+    });
+    var meta = (state.goals && state.goals.salesKz) || 0;
+    var mes = typeof monthSales === "function" ? monthSales() : 0;
+    lista.push({ key: "meta-mes", titulo: "Meta do mês concluída", grande: eur(meta),
+      sub: "Vendas do mês igual ou acima da meta", ok: meta > 0 && mes >= meta, falta: Math.max(0, meta - mes) });
+    lista.push({ key: "desafio-inicio", titulo: "Desafio concluído", grande: "8/8",
+      sub: "Todas as tarefas de começar a vender", ok: desafioTarefasConcluido(), falta: 0 });
+    return lista;
+  }
+
+  function quebrar(g, texto, x, y, larg, linha){
+    var palavras = String(texto).split(" "), atual = "", yy = y;
+    palavras.forEach(function(w){
+      var t = atual ? atual + " " + w : w;
+      if(g.measureText(t).width > larg && atual){ g.fillText(atual, x, yy); atual = w; yy += linha; }
+      else atual = t;
+    });
+    if(atual) g.fillText(atual, x, yy);
+  }
+
+  function cartao(c){
+    var cv = document.createElement("canvas");
+    cv.width = 1080; cv.height = 1080;
+    var g = cv.getContext("2d");
+    g.fillStyle = "#0b5d46"; g.fillRect(0, 0, 1080, 1080);
+    g.fillStyle = "rgba(255,255,255,0.08)"; g.beginPath(); g.arc(900, 180, 320, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#ffffff";
+    g.font = "700 44px system-ui, -apple-system, sans-serif"; g.fillText("ZungaOnline", 80, 120);
+    g.font = "600 60px system-ui, -apple-system, sans-serif"; quebrar(g, c.titulo, 80, 300, 920, 76);
+    g.font = "800 200px system-ui, -apple-system, sans-serif"; quebrar(g, c.grande, 80, 600, 920, 200);
+    g.font = "400 40px system-ui, -apple-system, sans-serif"; quebrar(g, c.sub, 80, 790, 920, 52);
+    g.font = "400 34px system-ui, -apple-system, sans-serif";
+    g.fillText("Verificado em " + new Date().toLocaleDateString("pt-PT"), 80, 980);
+    return cv;
+  }
+
+  window.zoConquistaPartilhar = function(key){
+    var c = conquistas().find(function(x){ return x.key === key; });
+    if(!c || !c.ok){ toast("Conquista ainda não atingida"); return; }
+    var cv = cartao(c);
+    cv.toBlob(function(blob){
+      if(!blob){ toast("Não foi possível criar o cartão"); return; }
+      var file = new File([blob], "zungaonline-" + key + ".png", { type: "image/png" });
+      var texto = c.titulo + ": " + c.grande + " · ZungaOnline";
+      if(navigator.canShare && navigator.canShare({ files: [file] })){
+        navigator.share({ files: [file], title: c.titulo, text: texto }).catch(function(){});
+      } else {
+        var url = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+        toast("Imagem guardada. Partilha-a onde quiseres.");
+      }
+    }, "image/png");
+  };
+
+  window.renderConquistas = function(){
+    if(!state.user) return;
+    var alvo = $("todayList"); if(!alvo) return;
+    var lista = conquistas();
+    var ok = lista.filter(function(c){ return c.ok; });
+    var prox = lista.filter(function(c){ return !c.ok; })[0];
+    var html = '<div class="panel" id="zoConquistas" style="margin-bottom:16px"><div class="row" style="justify-content:space-between;margin-bottom:8px">' +
+      '<strong>Conquistas para partilhar</strong><span class="hint">' + ok.length + ' de ' + lista.length + '</span></div>';
+    if(ok.length){
+      html += ok.map(function(c){
+        return '<div class="list-item"><div class="info"><strong>' + esc(c.titulo) + '</strong><div class="hint">' + esc(c.grande) + ' · ' + esc(c.sub) + '</div></div>' +
+          '<div class="row" style="margin:0"><button class="btn ghost" onclick="zoConquistaPartilhar(\'' + c.key + '\')">Partilhar</button></div></div>';
+      }).join("");
+    } else {
+      html += '<div class="hint">Ainda sem conquistas. A primeira venda confirmada desbloqueia o primeiro cartão.</div>';
+    }
+    if(prox && prox.falta > 0){
+      html += '<div class="hint" style="margin-top:8px">Próxima: ' + esc(prox.titulo) + ' (faltam ' + (prox.key.indexOf("meta") === 0 ? eur(prox.falta) : prox.falta) + ').</div>';
+    }
+    html += '</div>';
+    var antigo = $("zoConquistas"); if(antigo) antigo.remove();
+    alvo.insertAdjacentHTML("beforebegin", html);
+  };
+
+  setTimeout(function(){
+    var sh = show;
+    show = function(v){
+      sh(v);
+      if(v === "painel"){ try{ renderConquistas(); }catch(e){} }
+    };
+  }, 2100);
+})();
+/* ===== Combos (funcionalidade 6, fase de interface): pacote de produtos do mesmo vendedor ===== */
+(function(){
+  function meusProdutosElegiveis(){
+    return (state.products || []).filter(function(p){
+      return p.vendor === "A tua loja" && p.kind !== "combo" && p.status !== "removido";
+    });
+  }
+
+  function somaPrecos(ids){
+    return ids.reduce(function(a, id){
+      var p = (state.products || []).find(function(x){ return x.id === id; });
+      return a + (p ? (p.price || 0) : 0);
+    }, 0);
+  }
+
+  function formularioHtml(){
+    var lista = meusProdutosElegiveis();
+    if(lista.length < 2){
+      return '<div class="panel"><h3 style="margin-bottom:6px">Criar combo</h3>' +
+        '<div class="hint">Precisas de pelo menos 2 produtos teus, ativos, para criar um combo.</div></div>';
+    }
+    return '<div class="panel" id="zoComboForm"><h3 style="margin-bottom:6px">Criar combo</h3>' +
+      '<p class="hint" style="margin-top:0">Um pacote com produtos teus. O cliente compra tudo num só checkout e recebe cada produto separadamente.</p>' +
+      '<label>Nome do combo</label><input class="input field" id="cbName" placeholder="Ex.: Pacote de Fotografia" maxlength="80">' +
+      '<label>Descrição curta</label><input class="input field" id="cbDesc" placeholder="O que o pacote inclui" maxlength="160">' +
+      '<label>Produtos incluídos (mínimo 2)</label>' +
+      '<div id="cbList" style="display:grid;gap:6px;margin-bottom:10px">' + lista.map(function(p){
+        return '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="cbItem" value="' + p.id + '" onchange="zoComboResumo()"> <span>' + esc(p.name) + ' · ' + eur(p.price) + '</span></label>';
+      }).join("") + '</div>' +
+      '<label>Preço do combo (Kz)</label><input class="input field" id="cbPrice" type="number" min="150" step="1" oninput="zoComboResumo()">' +
+      '<div id="cbResumo" class="hint" style="margin-top:8px"></div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn" onclick="zoComboGuardar()">Enviar combo para aprovação</button></div></div>';
+  }
+
+  window.zoComboResumo = function(){
+    var r = $("cbResumo"); if(!r) return;
+    var ids = Array.prototype.slice.call(document.querySelectorAll(".cbItem:checked")).map(function(i){ return +i.value; });
+    var soma = somaPrecos(ids), preco = +($("cbPrice") && $("cbPrice").value) || 0;
+    if(ids.length < 2){ r.textContent = "Escolhe pelo menos 2 produtos."; return; }
+    var txt = "Soma dos produtos: " + eur(soma) + ".";
+    if(preco > 0 && preco < soma) txt += " Poupança para o cliente: " + eur(soma - preco) + ".";
+    else if(preco > 0) txt += " O preço do combo tem de ser inferior à soma para mostrar poupança.";
+    r.textContent = txt;
+  };
+
+  window.zoComboGuardar = async function(){
+    if(!window.sb || !state.user){ toast("Ligação à base de dados em falta: o combo não foi criado"); return; }
+    var nome = ($("cbName").value || "").trim();
+    var desc = ($("cbDesc").value || "").trim();
+    var preco = Math.round(+$("cbPrice").value);
+    var ids = Array.prototype.slice.call(document.querySelectorAll(".cbItem:checked")).map(function(i){ return +i.value; });
+    if(nome.length < 3){ toast("Dá um nome ao combo (mínimo 3 caracteres)"); return; }
+    if(ids.length < 2){ toast("Escolhe pelo menos 2 produtos"); return; }
+    if(!(preco >= 150)){ toast("O preço tem de ser pelo menos 150 Kz"); return; }
+    var soma = somaPrecos(ids);
+    if(preco >= soma){ toast("O preço do combo tem de ser inferior à soma dos produtos"); return; }
+    var ok = meusProdutosElegiveis().map(function(p){ return p.id; });
+    if(ids.some(function(id){ return ok.indexOf(id) < 0; })){ toast("Só podes incluir produtos teus"); return; }
+
+    var r = await window.sb.from("products").insert({
+      seller: state.user.id, seller_name: state.user.name,
+      name: nome, cat: "Outro", price: preco, description: desc || nome,
+      delivery: "combo", kind: "combo", bundle_ids: ids, status: "pendente"
+    });
+    if(r.error){ toast("Erro ao criar combo: " + r.error.message); return; }
+    if(typeof pushNote === "function") pushNote("Combo enviado para aprovação: " + nome);
+    toast("Combo enviado para aprovação ✓");
+    if(window.loadProducts) await window.loadProducts();
+    renderComboBox();
+  };
+
+  window.renderComboBox = function(){
+    var b = $("zoComboBox"); if(!b || !state.user) return;
+    b.innerHTML = formularioHtml();
+  };
+
+  /* Cartão do combo: número de produtos e poupança só quando a soma é real e superior ao preço */
+  setTimeout(function(){
+    var pc = window.productCard;
+    if(typeof pc === "function"){
+      window.productCard = function(e, t){
+        var html = pc(e, t);
+        if(e.kind !== "combo" || !Array.isArray(e.bundle_ids)) return html;
+        var soma = somaPrecos(e.bundle_ids);
+        var extra = '<div class="hint">Inclui ' + e.bundle_ids.length + ' produtos</div>';
+        if(soma > e.price) extra += '<div class="hint">Poupas ' + eur(soma - e.price) + ' (soma dos produtos: ' + eur(soma) + ')</div>';
+        return html.replace('<div class="price">', extra + '<div class="price">');
+      };
+    }
+    var rmp = window.renderMyProducts;
+    if(typeof rmp === "function"){
+      window.renderMyProducts = function(){ rmp.apply(this, arguments); try{ renderComboBox(); }catch(e){} };
+    }
+    try{ renderComboBox(); }catch(e){}
+  }, 2200);
+})();
+
+/* ===== Página do combo: lista dos produtos incluídos num quadro de cartões ===== */
+(function(){
+  function cartaoIncluido(p){
+    return '<div class="panel" style="display:flex;flex-direction:column;gap:6px;padding:14px">' +
+      '<div class="thumb" style="background:' + (p.color || '#e9efec') + ';padding:0;overflow:hidden;border-radius:12px;aspect-ratio:4/3">' + coverImg(p) + '</div>' +
+      '<strong style="font-size:15px">' + esc(p.name) + '</strong>' +
+      '<div class="hint">' + esc(p.cat || "") + (p.sub ? ' · ' + esc(p.sub) : '') + '</div>' +
+      '<div class="row" style="justify-content:space-between;margin:0"><span class="hint">Preço</span><strong>' + eur(p.price) + '</strong></div>' +
+      '<button class="btn ghost" style="margin-top:4px" onclick="openProduct(' + p.id + ')">Ver produto</button></div>';
+  }
+
+  function blocoCombo(combo){
+    var ids = combo.bundle_ids || [];
+    var itens = ids.map(function(id){
+      return (state.products || []).find(function(x){ return x.id === id; });
+    });
+    var disponiveis = itens.filter(Boolean);
+    var soma = disponiveis.reduce(function(a, p){ return a + (p.price || 0); }, 0);
+    var cab = '<div class="row" style="justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">' +
+      '<strong style="font-size:18px">O que inclui (' + ids.length + ' produtos)</strong>' +
+      (soma > combo.price ? '<span class="st st-ok">Poupas ' + eur(soma - combo.price) + '</span>' : '') + '</div>';
+    var nota = '';
+    if(soma > combo.price){
+      nota = '<div class="hint" style="margin-top:10px">Soma dos produtos: ' + eur(soma) + ' · Preço do combo: ' + eur(combo.price) + '.</div>';
+    }
+    var grelha = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">' +
+      itens.map(function(p, i){
+        return p ? cartaoIncluido(p) :
+          '<div class="panel" style="padding:14px"><strong>Produto indisponível</strong><div class="hint">Este produto já não está disponível neste combo.</div></div>';
+      }).join("") + '</div>';
+    return '<div class="panel" id="zoBundle" style="grid-column:1/-1;margin-top:16px">' + cab + grelha + nota + '</div>';
+  }
+
+  setTimeout(function(){
+    var orig = window.openProduct;
+    if(typeof orig !== "function") return;
+    window.openProduct = function(id){
+      var r = orig.apply(this, arguments);
+      try{
+        var body = $("prodBody");
+        var p = (state.products || []).find(function(x){ return x.id === id; });
+        if(body && p && p.kind === "combo" && Array.isArray(p.bundle_ids)){
+          var antigo = $("zoBundle"); if(antigo) antigo.remove();
+          body.insertAdjacentHTML("beforeend", blocoCombo(p));
+        }
+      }catch(e){}
+      return r;
+    };
+  }, 2400);
+})();
+
+
+/* ===== Mínimos configuráveis: saque/KYC mostrado em todos os textos; preço mínimo de produto 150 Kz ===== */
+(function(){
+  window.zoAtualizaMinimos = function(){
+    var txt = eur(MIN_PAYOUT);
+    document.querySelectorAll(".zo-min-payout").forEach(function(el){ el.textContent = txt; });
+  };
+  setTimeout(function(){
+    ["renderPayouts","renderKyc","renderAdmin"].forEach(function(nome){
+      var f = window[nome];
+      if(typeof f !== "function") return;
+      window[nome] = function(){
+        var r = f.apply(this, arguments);
+        try{ zoAtualizaMinimos(); }catch(e){}
+        return r;
+      };
+    });
+    try{ zoAtualizaMinimos(); }catch(e){}
+  }, 2500);
+})();
+/* ===== Recuperação de vendas perdidas (funcionalidade 7): visual + contrato; sem mensagens automáticas ===== */
+(function(){
+  var ESTADOS = { aberto: "Em aberto", recuperado: "Recuperado", descartado: "Descartado" };
+  var estadoCarregamento = "";
+
+  function linha(c){
+    var consentimento = c.consent_contacto === true;
+    var acao = consentimento
+      ? '<span class="st st-ok">Contacto autorizado</span>'
+      : '<span class="hint">Sem autorização de contacto</span>';
+    return '<div class="list-item"><div class="info"><strong>' + esc(c.product_name || "Produto") + '</strong> ' +
+      '<span class="st st-pend">' + esc(ESTADOS[c.status] || c.status || "Em aberto") + '</span>' +
+      '<div class="vendor">' + eur(c.amount || 0) + ' · iniciado em ' + new Date(c.created_at).toLocaleDateString("pt-PT") + '</div>' +
+      '<div class="vendor">' + acao + '</div></div>' +
+      '<div class="row" style="margin:0;flex-direction:column;gap:6px;align-items:flex-end">' +
+      '<button class="btn ghost" onclick="show(\'cupons\')">Criar cupão</button></div></div>';
+  }
+
+  function painel(conteudo){
+    return '<div class="panel" id="zoVendasPerdidas" style="margin-bottom:16px">' +
+      '<div class="row" style="justify-content:space-between;margin-bottom:6px"><strong>Vendas perdidas</strong>' +
+      '<span class="hint">Checkouts não concluídos. Não contam como vendas.</span></div>' +
+      '<p class="hint" style="margin-top:0">Só contactamos o comprador quando ele tiver autorizado. Não há mensagens automáticas.</p>' +
+      conteudo + '</div>';
+  }
+
+  window.zoVendasPerdidasRender = function(lista, erro){
+    var alvo = $("view-vendas"); if(!alvo || !state.user) return;
+    var conteudo;
+    if(erro){ conteudo = '<div class="empty">' + esc(erro) + '</div>'; }
+    else if(!lista){ conteudo = '<div class="hint">A carregar…</div>'; }
+    else if(!lista.length){ conteudo = '<div class="empty">Sem checkouts abandonados. Quando alguém iniciar uma compra e não a concluir, aparece aqui.</div>'; }
+    else { conteudo = lista.map(linha).join(""); }
+    var antigo = $("zoVendasPerdidas"); if(antigo) antigo.remove();
+    var h1 = alvo.querySelector("h1");
+    if(h1) h1.insertAdjacentHTML("afterend", painel(conteudo));
+    else alvo.insertAdjacentHTML("afterbegin", painel(conteudo));
+  };
+
+  window.zoCheckoutsCarregar = function(){
+    if(!state.user) return;
+    if(!window.sb){ zoVendasPerdidasRender(null, "Disponível quando a base de dados estiver ligada."); return; }
+    zoVendasPerdidasRender(null);
+    window.sb.from("checkouts_abandonados")
+      .select("id,product_name,amount,created_at,status,consent_contacto")
+      .eq("seller", state.user.id)
+      .order("created_at", { ascending: false })
+      .limit(50)
+      .then(function(r){
+        if(r.error){ zoVendasPerdidasRender(null, "Esta área ainda não está ativa na base de dados."); return; }
+        zoVendasPerdidasRender(r.data || []);
+      });
+  };
+
+  /* Regista o início de um checkout (só no servidor; nunca conta como venda) */
+  window.zoRegistarCheckout = function(){
+    if(!window.sb || !state.user || !state.cart || !state.cart.length) return;
+    try{ window.sb.rpc("registar_checkout_iniciado", { p_products: state.cart.slice() }); }catch(e){}
+  };
+
+  setTimeout(function(){
+    var sh = show;
+    show = function(v){
+      sh(v);
+      if(v === "vendas"){ try{ zoCheckoutsCarregar(); }catch(e){} }
+      if(v === "checkout"){ try{ zoRegistarCheckout(); }catch(e){} }
+    };
+  }, 2600);
+})();
+
+/* ===== Consentimento para contacto de checkout abandonado (funcionalidade 7) ===== */
+(function(){
+  window.zoConsentir = function(v){
+    state.zoConsent = !!v;
+    if(!window.sb || !state.user){ return; }
+    window.sb.rpc("registar_consentimento_contacto", {
+      p_products: (state.cart || []).slice(),
+      p_consent: !!v
+    }).then(function(r){
+      if(r && r.error) toast("Não foi possível guardar a tua escolha");
+    });
+  };
+
+  function caixa(){
+    var ligado = !!window.sb && !!state.user;
+    return '<label class="panel" style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;cursor:' + (ligado ? 'pointer' : 'default') + '">' +
+      '<input type="checkbox" id="zoConsentBox" ' + (state.zoConsent ? 'checked ' : '') + (ligado ? '' : 'disabled ') +
+      'onchange="zoConsentir(this.checked)" style="margin-top:3px">' +
+      '<span class="hint">Autorizo o vendedor a contactar-me por mensagem se eu não concluir esta compra. Posso retirar esta autorização quando quiser.' +
+      (ligado ? '' : ' <em>Disponível quando a base de dados estiver ligada.</em>') + '</span></label>';
+  }
+
+  setTimeout(function(){
+    var rc = window.renderCheckout;
+    if(typeof rc !== "function") return;
+    window.renderCheckout = function(){
+      var r = rc.apply(this, arguments);
+      try{
+        var body = $("coBody");
+        if(body && !state.coOrder && (state.cart || []).length && !body.querySelector("#zoConsentBox")){
+          body.insertAdjacentHTML("beforeend", caixa());
+        }
+      }catch(e){}
+      return r;
+    };
+  }, 2700);
+})();
+
+/* ===== Avaliações verificadas (funcionalidade 8): só compradores confirmados avaliam; moderação admin ===== */
+(function(){
+  function estrelas(n){ var r = ""; for(var i = 1; i <= 5; i++) r += i <= Math.round(n) ? "★" : "☆"; return r; }
+
+  function comprou(pid){
+    return (state.purchases || []).some(function(u){ return u.productId === pid; });
+  }
+
+  function formulario(pid){
+    return '<div class="panel" style="margin-top:12px"><h3 style="margin-bottom:6px">Avaliar este produto</h3>' +
+      '<label>Classificação</label><select class="select field" id="avRating">' +
+      '<option value="5">5 estrelas</option><option value="4">4 estrelas</option><option value="3">3 estrelas</option>' +
+      '<option value="2">2 estrelas</option><option value="1">1 estrela</option></select>' +
+      '<label>Comentário (10 a 500 caracteres)</label>' +
+      '<textarea class="input field" id="avComment" rows="3" maxlength="500" placeholder="Como foi a tua experiência?"></textarea>' +
+      '<div class="row" style="margin-top:10px"><button class="btn" onclick="zoAvaliarEnviar(' + pid + ')">Publicar avaliação</button></div></div>';
+  }
+
+  function lista(rows, pid){
+    var n = rows.length;
+    var media = n ? rows.reduce(function(a, r){ return a + r.rating; }, 0) / n : 0;
+    var cab = '<div class="row" style="justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">' +
+      '<strong style="font-size:18px">Avaliações</strong>' +
+      '<span class="hint">' + (n ? estrelas(media) + ' ' + media.toFixed(1) + ' · ' + n + ' avaliação(ões)' : 'Ainda sem avaliações') + '</span></div>';
+    var itens = rows.map(function(r){
+      return '<div class="list-item" style="flex-direction:column;align-items:stretch">' +
+        '<div class="row" style="justify-content:space-between;margin:0"><strong>' + estrelas(r.rating) + '</strong>' +
+        '<span class="hint">' + new Date(r.created_at).toLocaleDateString("pt-PT") + '</span></div>' +
+        '<div style="margin-top:6px">' + esc(r.comment) + '</div>' +
+        '<div class="hint" style="margin-top:6px">' + esc(r.buyer_name || "Comprador") + (r.verified ? ' · <span class="st st-ok">Compra verificada</span>' : '') + '</div></div>';
+    }).join("");
+    return cab + (itens || '');
+  }
+
+  function bloco(pid, conteudo){
+    return '<div class="panel" id="zoAvaliacoes" style="grid-column:1/-1;margin-top:16px">' + conteudo + '</div>';
+  }
+
+  window.zoAvaliacoesCarregar = function(pid){
+    var box = $("zoAvaliacoes"); if(!box) return;
+    var pode = !!state.user && comprou(pid);
+    if(!window.sb){
+      box.innerHTML = '<strong style="font-size:18px">Avaliações</strong><div class="hint">Disponível quando a base de dados estiver ligada.</div>';
+      return;
+    }
+    window.sb.from("reviews").select("id,rating,comment,created_at,buyer_name,verified")
+      .eq("product_id", pid).eq("status", "publicado").order("created_at", { ascending: false }).limit(50)
+      .then(function(r){
+        var atual = $("zoAvaliacoes"); if(!atual) return;
+        if(r.error){ atual.innerHTML = '<strong style="font-size:18px">Avaliações</strong><div class="hint">Ainda não disponíveis.</div>'; return; }
+        var rows = r.data || [];
+        var html = lista(rows, pid);
+        if(state.user){
+          html += pode ? formulario(pid) : '<div class="hint" style="margin-top:10px">Só quem comprou este produto pode avaliá-lo.</div>';
+        }
+        atual.innerHTML = html;
+      });
+  };
+
+  window.zoAvaliarEnviar = function(pid){
+    if(!window.sb || !state.user){ toast("Disponível quando a base de dados estiver ligada"); return; }
+    var nota = +$("avRating").value, texto = ($("avComment").value || "").trim();
+    if(!(nota >= 1 && nota <= 5)){ toast("Escolhe uma classificação"); return; }
+    if(texto.length < 10 || texto.length > 500){ toast("O comentário tem de ter entre 10 e 500 caracteres"); return; }
+    window.sb.rpc("submit_review", { p_product: pid, p_rating: nota, p_comment: texto }).then(function(r){
+      if(r.error){ toast("Não foi possível publicar: " + r.error.message); return; }
+      toast("Avaliação enviada para moderação ✓");
+      zoAvaliacoesCarregar(pid);
+    });
+  };
+
+  /* Página do produto: bloco de avaliações */
+  setTimeout(function(){
+    var op = window.openProduct;
+    if(typeof op === "function"){
+      window.openProduct = function(id){
+        var r = op.apply(this, arguments);
+        try{
+          var body = $("prodBody");
+          if(body){
+            var antigo = $("zoAvaliacoes"); if(antigo) antigo.remove();
+            body.insertAdjacentHTML("beforeend", bloco(id, '<strong style="font-size:18px">Avaliações</strong><div class="hint">A carregar…</div>'));
+            zoAvaliacoesCarregar(id);
+          }
+        }catch(e){}
+        return r;
+      };
+    }
+  }, 2800);
+
+  /* Moderação administrativa */
+  function painelModeracao(){
+    if(!isAdmin()) return "";
+    return '<div class="panel" id="zoModeracao" style="margin-bottom:16px"><h3>Avaliações por moderar</h3><div id="zoModLista"><div class="hint">A carregar…</div></div></div>';
+  }
+  function carregarModeracao(){
+    var box = $("zoModLista"); if(!box || !window.sb) return;
+    window.sb.from("reviews").select("id,product_id,rating,comment,created_at,buyer_name")
+      .eq("status", "pendente").order("created_at", { ascending: false }).limit(30).then(function(r){
+        var atual = $("zoModLista"); if(!atual) return;
+        if(r.error){ atual.innerHTML = '<div class="hint">Erro: ' + esc(r.error.message) + '</div>'; return; }
+        atual.innerHTML = (r.data || []).map(function(x){
+          return '<div class="list-item" style="flex-direction:column;align-items:stretch"><div class="row" style="justify-content:space-between;margin:0"><strong>' + estrelas(x.rating) + '</strong><span class="hint">Produto ' + x.product_id + '</span></div>' +
+            '<div style="margin-top:6px">' + esc(x.comment) + '</div>' +
+            '<div class="row" style="margin-top:8px;gap:8px"><button class="btn" onclick="zoModerar(' + x.id + ',\'publicado\')">Publicar</button>' +
+            '<button class="btn danger" onclick="zoModerar(' + x.id + ',\'oculto\')">Ocultar</button></div></div>';
+        }).join("") || '<div class="empty">Sem avaliações por moderar.</div>';
+      });
+  }
+  window.zoModerar = function(id, estado){
+    if(!adminGuard()) return;
+    window.sb.rpc("moderate_review", { p_id: id, p_status: estado }).then(function(r){
+      if(r.error){ toast("Erro: " + r.error.message); return; }
+      try{ zoAudit("moderar_avaliacao", "avaliação " + id + " -> " + estado); }catch(e){}
+      toast(estado === "publicado" ? "Avaliação publicada" : "Avaliação ocultada");
+      carregarModeracao();
+    });
+  };
+  var _ra3 = renderAdmin;
+  renderAdmin = function(){
+    _ra3();
+    var body = $("adminBody");
+    if(!body || !isAdmin()) return;
+    var antigo = $("zoModeracao"); if(antigo) antigo.remove();
+    body.insertAdjacentHTML("afterbegin", painelModeracao());
+    carregarModeracao();
+  };
+})();
+
+/* ===== Zunga Deals (funcionalidade 9): ofertas com prazo, validadas; ativas só quando o servidor estiver pronto ===== */
+(function(){
+  var DEALS = { on: false };
+  var MAX_DIAS = 90;
+
+  function ofertaValida(p){
+    if(!p || !p.promo_price || !p.promo_until) return false;
+    var fim = new Date(p.promo_until).getTime();
+    return p.promo_price >= 150 && p.promo_price < p.price && fim > Date.now() && fim <= Date.now() + MAX_DIAS * 864e5;
+  }
+
+  window.zoDealsCarregar = function(){
+    if(!window.sb) return;
+    window.sb.from("platform_settings").select("key,value").eq("key", "deals_on").then(function(r){
+      if(r.error || !r.data) return;
+      DEALS.on = r.data.some(function(x){ return x.key === "deals_on" && Number(x.value) === 1; });
+      try{ renderVitrine(); renderComboBox(); }catch(e){}
+    });
+  };
+
+  function ofertasHtml(){
+    if(!DEALS.on) return "";
+    var lista = (state.products || []).filter(ofertaValida).slice(0, 8);
+    if(!lista.length) return "";
+    var cartoes = lista.map(function(p){
+      var pct = Math.round((p.price - p.promo_price) / p.price * 100);
+      return '<div class="panel" style="display:flex;flex-direction:column;gap:6px">' +
+        '<span class="tag">−' + pct + '%</span><strong>' + esc(p.name) + '</strong>' +
+        '<div class="row" style="gap:8px;margin:0"><s class="hint">' + eur(p.price) + '</s><strong>' + eur(p.promo_price) + '</strong></div>' +
+        '<div class="hint">Válido até ' + new Date(p.promo_until).toLocaleDateString("pt-PT") + '</div>' +
+        '<button class="btn ghost" onclick="openProduct(' + p.id + ')">Ver oferta</button></div>';
+    }).join("");
+    return '<div style="margin-bottom:22px"><h2 style="font-size:20px;margin-bottom:4px">Ofertas</h2>' +
+      '<p class="hint" style="margin-top:0">Preços com prazo definido pelo vendedor. Só aparecem enquanto estiverem válidos.</p>' +
+      '<div class="grid">' + cartoes + '</div></div>';
+  }
+
+  var rv = window.renderVitrine;
+  if(typeof rv === "function"){
+    window.renderVitrine = function(){
+      rv.apply(this, arguments);
+      try{
+        var box = $("zoVitrine");
+        var extra = ofertasHtml();
+        if(box && extra) box.insertAdjacentHTML("afterbegin", extra);
+      }catch(e){}
+    };
+  }
+
+  /* Editor de oferta para o vendedor (dentro de Os teus produtos) */
+  function editorHtml(){
+    if(!state.user) return "";
+    var meus = (state.products || []).filter(function(p){ return p.vendor === "A tua loja" && p.kind !== "combo" && p.status === "ativo"; });
+    if(!meus.length) return "";
+    var hoje = new Date().toISOString().slice(0, 10);
+    var max = new Date(Date.now() + MAX_DIAS * 864e5).toISOString().slice(0, 10);
+    return '<div class="panel" id="zoDealsEditor" style="margin-bottom:16px"><h3 style="margin-bottom:6px">Oferta com prazo</h3>' +
+      '<p class="hint" style="margin-top:0">Preço promocional com data limite (até ' + MAX_DIAS + ' dias). Sem contadores falsos nem escassez artificial.</p>' +
+      '<label>Produto</label><select class="select field" id="dlProd">' + meus.map(function(p){
+        return '<option value="' + p.id + '">' + esc(p.name) + ' · ' + eur(p.price) + '</option>';
+      }).join("") + '</select>' +
+      '<label>Preço da oferta (Kz)</label><input class="input field" id="dlPrice" type="number" min="150" step="1">' +
+      '<label>Válido até</label><input class="input field" id="dlUntil" type="date" min="' + hoje + '" max="' + max + '">' +
+      '<div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" onclick="zoOfertaGuardar()">Guardar oferta</button>' +
+      '<button class="btn ghost" onclick="zoOfertaRemover()">Remover oferta</button></div></div>';
+  }
+
+  window.zoOfertaGuardar = async function(){
+    if(!window.sb || !state.user){ toast("Disponível quando a base de dados estiver ligada"); return; }
+    var pid = +$("dlProd").value, p = (state.products || []).find(function(x){ return x.id === pid; });
+    var preco = Math.round(+$("dlPrice").value), ate = $("dlUntil").value;
+    if(!p){ toast("Escolhe um produto"); return; }
+    if(!(preco >= 150 && preco < p.price)){ toast("O preço da oferta tem de ser entre 150 Kz e menos que o preço normal"); return; }
+    var fim = ate ? new Date(ate + "T23:59:59").getTime() : 0;
+    if(!fim || fim <= Date.now() || fim > Date.now() + MAX_DIAS * 864e5){ toast("Escolhe uma data futura, até " + MAX_DIAS + " dias"); return; }
+    var r = await window.sb.from("products").update({ promo_price: preco, promo_until: new Date(fim).toISOString() }).eq("id", pid);
+    if(r.error){ toast("Erro: " + r.error.message); return; }
+    if(window.loadProducts) await window.loadProducts();
+    toast("Oferta guardada ✓");
+    renderComboBox();
+  };
+
+  window.zoOfertaRemover = async function(){
+    if(!window.sb){ toast("Disponível quando a base de dados estiver ligada"); return; }
+    var pid = +$("dlProd").value;
+    var r = await window.sb.from("products").update({ promo_price: null, promo_until: null }).eq("id", pid);
+    if(r.error){ toast("Erro: " + r.error.message); return; }
+    if(window.loadProducts) await window.loadProducts();
+    toast("Oferta removida");
+    renderComboBox();
+  };
+
+  var rcb = window.renderComboBox;
+  if(typeof rcb === "function"){
+    window.renderComboBox = function(){
+      rcb.apply(this, arguments);
+      try{
+        var b = $("zoComboBox");
+        if(b){ b.insertAdjacentHTML("afterbegin", editorHtml()); }
+      }catch(e){}
+    };
+  }
+
+  /* Admin: ativar ou desativar ofertas (só depois do servidor estar pronto) */
+  function painelAdmin(){
+    if(!isAdmin()) return "";
+    return '<div class="panel" id="zoDealsAdmin" style="margin-bottom:16px"><h3>Zunga Deals</h3>' +
+      '<p class="hint">Ativa as ofertas só depois de o servidor aplicar o preço promocional no checkout e na entrega.</p>' +
+      '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="dlOn"' + (DEALS.on ? ' checked' : '') + '> <span>Ofertas ativas na plataforma</span></label>' +
+      '<div class="row" style="margin-top:10px"><button class="btn" onclick="zoDealsSalvar()">Guardar</button></div></div>';
+  }
+  window.zoDealsSalvar = function(){
+    if(!adminGuard()) return;
+    var on = $("dlOn").checked;
+    if(!window.sb){ toast("Base de dados não ligada: não fica guardado"); return; }
+    window.sb.from("platform_settings").upsert({ key: "deals_on", value: on ? 1 : 0 }).then(function(r){
+      if(r.error){ toast("Erro: " + r.error.message); return; }
+      DEALS.on = on;
+      toast(on ? "Ofertas ativadas" : "Ofertas desativadas");
+      try{ renderVitrine(); renderAdmin(); }catch(e){}
+    });
+  };
+  var ra4 = renderAdmin;
+  renderAdmin = function(){
+    ra4();
+    var body = $("adminBody");
+    if(!body || !isAdmin()) return;
+    var antigo = $("zoDealsAdmin"); if(antigo) antigo.remove();
+    body.insertAdjacentHTML("afterbegin", painelAdmin());
+  };
+
+  setTimeout(function(){ try{ zoDealsCarregar(); }catch(e){} }, 3000);
+})();
+
+/* ===== Campos extra de produtos (combos e ofertas) lidos à parte: se as colunas não existirem, a lista de produtos continua a funcionar ===== */
+(function(){
+  window.zoMesclarCamposExtra = function(){
+    if(!window.sb || !state.user) return;
+    window.sb.from("products").select("id,kind,bundle_ids,promo_price,promo_until").then(function(r){
+      if(r.error || !r.data) return;
+      r.data.forEach(function(row){
+        var p = (state.products || []).find(function(x){ return x.id === row.id; }) ||
+                (state.pending || []).find(function(x){ return x.id === row.id; });
+        if(p){ p.kind = row.kind; p.bundle_ids = row.bundle_ids; p.promo_price = row.promo_price; p.promo_until = row.promo_until; }
+      });
+      try{ renderVitrine(); renderComboBox(); }catch(e){}
+    });
+  };
+  setTimeout(function(){
+    var lp = window.loadProducts;
+    if(typeof lp !== "function") return;
+    window.loadProducts = async function(){
+      var r = await lp.apply(this, arguments);
+      try{ zoMesclarCamposExtra(); }catch(e){}
+      return r;
+    };
+    try{ zoMesclarCamposExtra(); }catch(e){}
+  }, 3100);
+})();
+
+/* ===== Zunga MiniStore (funcionalidade 10): loja individual com link único; usa o checkout existente ===== */
+(function(){
+  var MS = { minha: null };
+  var SLUG_RE = /^[a-z0-9-]{3,40}$/;
+
+  function linkLoja(slug){ return BASE + "?loja=" + slug; }
+
+  window.zoLojaCarregar = function(){
+    if(!window.sb || !state.user) return;
+    window.sb.from("ministores").select("*").eq("seller", state.user.id).limit(1).then(function(r){
+      if(r.error){ MS.minha = null; renderEditorLoja(); return; }
+      MS.minha = (r.data && r.data[0]) || null;
+      renderEditorLoja();
+    });
+  };
+
+  function editorHtml(){
+    if(!state.user) return "";
+    var meus = (state.products || []).filter(function(p){ return p.vendor === "A tua loja" && p.status === "ativo"; });
+    var m = MS.minha || {};
+    var sel = Array.isArray(m.product_ids) ? m.product_ids : [];
+    var linkAtual = m.slug ? '<div class="linkbox" style="margin-bottom:12px"><input class="input" readonly value="' + esc(linkLoja(m.slug)) + '"/>' +
+      '<button class="btn ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + esc(linkLoja(m.slug)) + '\').catch(function(){});toast(\'Link copiado ✓\')">Copiar</button></div>' : '';
+    return '<div class="panel" id="zoLojaEditor" style="margin-bottom:16px"><h3 style="margin-bottom:6px">A tua MiniStore</h3>' +
+      '<p class="hint" style="margin-top:0">Uma página só tua, com link próprio. As compras usam o checkout normal.</p>' + linkAtual +
+      '<label>Nome da loja</label><input class="input field" id="msNome" maxlength="60" value="' + esc(m.name || "") + '">' +
+      '<label>Descrição <span class="hint">· opcional</span></label><textarea class="input field" id="msDesc" rows="2" maxlength="300">' + esc(m.description || "") + '</textarea>' +
+      '<label>Endereço da loja (letras, números e hífen)</label><input class="input field" id="msSlug" maxlength="40" value="' + esc(m.slug || "") + '" placeholder="ex.: loja-do-joao">' +
+      '<label>Link de imagem de capa <span class="hint">· opcional, https</span></label><input class="input field" id="msCover" value="' + esc(m.cover_url || "") + '" placeholder="https://...">' +
+      '<label>Produtos na loja (até 24)</label>' +
+      '<div style="display:grid;gap:6px;margin-bottom:10px">' + (meus.length ? meus.map(function(p){
+        return '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="msItem" value="' + p.id + '"' + (sel.indexOf(p.id) >= 0 ? ' checked' : '') + '> <span>' + esc(p.name) + '</span></label>';
+      }).join("") : '<div class="hint">Ainda não tens produtos ativos.</div>') + '</div>' +
+      '<div class="row" style="gap:8px"><button class="btn" onclick="zoLojaGuardar()">Guardar loja</button>' +
+      (m.slug ? '<button class="btn ghost" onclick="zoLojaPartilhar(\'' + esc(m.slug) + '\')">Partilhar</button>' : '') + '</div></div>';
+  }
+
+  function renderEditorLoja(){
+    var b = $("zoComboBox"); if(!b) return;
+    var antigo = $("zoLojaEditor"); if(antigo) antigo.remove();
+    b.insertAdjacentHTML("beforeend", editorHtml());
+  }
+
+  window.zoLojaGuardar = async function(){
+    if(!window.sb || !state.user){ toast("Disponível quando a base de dados estiver ligada"); return; }
+    var nome = ($("msNome").value || "").trim(), desc = ($("msDesc").value || "").trim();
+    var slug = ($("msSlug").value || "").trim().toLowerCase(), cover = ($("msCover").value || "").trim();
+    var ids = Array.prototype.slice.call(document.querySelectorAll(".msItem:checked")).map(function(i){ return +i.value; });
+    if(nome.length < 3){ toast("Dá um nome à loja (mínimo 3 caracteres)"); return; }
+    if(!SLUG_RE.test(slug)){ toast("Endereço: 3 a 40 letras minúsculas, números ou hífen"); return; }
+    if(cover && !/^https:\/\/\S+$/.test(cover)){ toast("A capa tem de ser um link https"); return; }
+    if(ids.length > 24){ toast("No máximo 24 produtos"); return; }
+    var r = await window.sb.from("ministores").upsert({
+      seller: state.user.id, slug: slug, name: nome, description: desc,
+      cover_url: cover || null, product_ids: ids
+    }, { onConflict: "seller" });
+    if(r.error){ toast("Não foi possível guardar: " + r.error.message); return; }
+    toast("Loja guardada ✓");
+    zoLojaCarregar();
+  };
+
+  window.zoLojaPartilhar = function(slug){
+    var url = linkLoja(slug);
+    if(navigator.share){ navigator.share({ title: "ZungaOnline", url: url }).catch(function(){}); }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(url).catch(function(){}); toast("Link copiado ✓"); }
+  };
+
+  /* Página pública da loja */
+  function garantirVista(){
+    if($("view-ministore")) return;
+    var ref = $("view-produto"); if(!ref) return;
+    ref.insertAdjacentHTML("afterend", '<section class="view" id="view-ministore"><button class="btn ghost" onclick="show(\'loja\')" style="margin-bottom:18px">← Voltar ao marketplace</button><div id="msBody"></div></section>');
+  }
+
+  window.abrirMiniStore = function(slug){
+    garantirVista();
+    var corpo = $("msBody"); if(!corpo) return;
+    corpo.innerHTML = '<div class="hint">A carregar…</div>';
+    show("ministore");
+    if(!window.sb){ corpo.innerHTML = '<div class="empty">Loja disponível quando a base de dados estiver ligada.</div>'; return; }
+    window.sb.from("ministores").select("name,description,cover_url,product_ids,slug").eq("slug", slug).limit(1).then(function(r){
+      var b = $("msBody"); if(!b) return;
+      var loja = r.data && r.data[0];
+      if(r.error || !loja){ b.innerHTML = '<div class="empty">Esta loja não existe ou não está disponível.</div>'; return; }
+      var capa = loja.cover_url && /^https:\/\//.test(loja.cover_url)
+        ? '<img src="' + esc(loja.cover_url) + '" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:16px;margin-bottom:14px">' : '';
+      var itens = (loja.product_ids || []).map(function(id){
+        return (state.products || []).find(function(p){ return p.id === id && p.status === "ativo"; });
+      }).filter(Boolean);
+      var grelha = itens.length
+        ? '<div class="grid">' + itens.map(function(p){
+            return productCard(p, '<button class="btn ghost" onclick="openProduct(' + p.id + ')">Ver</button><button class="btn" onclick="buyNow(' + p.id + ')">Comprar</button>');
+          }).join("") + '</div>'
+        : '<div class="empty">Esta loja ainda não tem produtos disponíveis.</div>';
+      b.innerHTML = capa +
+        '<h1 style="margin-bottom:6px">' + esc(loja.name) + '</h1>' +
+        (loja.description ? '<p class="sub" style="margin-top:0">' + esc(loja.description) + '</p>' : '') +
+        '<div class="row" style="gap:8px;margin:12px 0 18px"><button class="btn ghost" onclick="zoLojaPartilhar(\'' + esc(loja.slug) + '\')">Partilhar loja</button></div>' +
+        grelha;
+    });
+  };
+
+  /* Entrada por link: ?loja=endereco */
+  setTimeout(function(){
+    try{
+      var q = new URLSearchParams(location.search).get("loja");
+      if(q && /^[a-z0-9-]{3,40}$/.test(q)) abrirMiniStore(q);
+    }catch(e){}
+  }, 3200);
+
+  /* Editor no separador de produtos do vendedor */
+  var rcb = window.renderComboBox;
+  if(typeof rcb === "function"){
+    window.renderComboBox = function(){
+      rcb.apply(this, arguments);
+      try{ renderEditorLoja(); }catch(e){}
+    };
+  }
+  setTimeout(function(){ try{ zoLojaCarregar(); }catch(e){} }, 3300);
+})();
+
 function adminGuard(){ if(!isAdmin()){ toast("Só o administrador pode alterar taxas"); return false; } return true; }
 </script>
 
@@ -4513,5 +5726,44 @@ header .tab#authBtn:hover{background:#0a4430!important;color:#fff!important}
 :root[data-theme="dark"] .select,body.dark .select,body.dark input[type=date].input{background:#10231b!important;color:#e8f3ed!important;border-color:#2f5a49!important}
 @media(min-width:901px){header nav{flex-wrap:nowrap!important}header nav .tab{white-space:nowrap}header .hsearch{width:170px!important}}
 </style>
+<style>
+/* ZungaOnline: melhorias incrementais de activação */
+.zo-start-box{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;background:var(--panel,transparent)}.zo-start-box h4{margin:0 0 8px}.zo-start-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.zo-start-actions button{font-size:13px}.zo-mission{padding:12px;border-radius:12px;background:linear-gradient(120deg,#123c32,#16835d);color:#fff;margin:12px 0}.zo-mission *{color:inherit}.zo-objection{border:1px solid var(--line);padding:12px;border-radius:12px;margin:10px 0}.zo-objection p{line-height:1.55;margin:8px 0}
+</style>
+<script>
+(function(){
+ const missions=[
+  {title:'Publica uma dica útil',desc:'Partilha uma dica relacionada com o produto que estás a promover. Só depois apresenta o link.',action:'afiliado'},
+  {title:'Fala com 3 potenciais clientes',desc:'Escolhe 3 pessoas que possam realmente beneficiar. Evita mensagens em massa.',action:'afiliado'},
+  {title:'Melhora a apresentação',desc:'Revê o título, a capa e os benefícios de um produto teu.',action:'vendedor'},
+  {title:'Explora produtos para promover',desc:'Escolhe um produto alinhado com o público que já te acompanha.',action:'loja'},
+  {title:'Cria um conteúdo curto',desc:'Grava 20–30 segundos com uma dica e termina com um convite claro.',action:'growth'}
+ ];
+ const objections=[
+  ['“Está caro.”','Entendo. Antes de decidires, vê exactamente o que está incluído e se isso resolve o problema que tens. Não precisas comprar se não fizer sentido para ti.'],
+  ['“Vou pensar.”','Claro. Para te ajudar a avaliar, há alguma dúvida específica sobre o conteúdo, o acesso ou o pagamento que eu possa esclarecer?'],
+  ['“Não confio / tenho medo de perder dinheiro.”','É razoável ter cuidado. Consulta a descrição, as condições e a garantia indicadas na página. Não te vou pedir para decidires sem verificares.'],
+  ['“Não tenho cartão / não sei pagar.”','Posso explicar os métodos de pagamento disponíveis na página e orientar-te pelos passos, sem pedir dados bancários ou códigos privados.'],
+  ['“Não tenho experiência.”','O importante é começar com passos simples e praticar. Confirma se o produto é adequado ao teu nível antes de comprares.'],
+  ['“Depois vejo.”','Sem problema. Se quiseres, guarda o link para consultares quando estiveres disponível.']
+ ];
+ function mount(){
+  const list=document.getElementById('todayList'); if(list&&!document.getElementById('zoFirstSale')){
+   const day=Math.floor(Date.now()/86400000)%missions.length,m=missions[day];
+   const box=document.createElement('div');box.id='zoFirstSale';box.className='zo-start-box';
+   box.innerHTML='<h4>🚀 Caminho para a primeira venda</h4><div class="zo-mission"><strong>Missão do dia: '+m.title+'</strong><p style="margin:6px 0">'+m.desc+'</p><button class="btn" onclick="show(\''+m.action+'\')">Começar missão</button></div><div class="zo-start-actions"><button class="btn ghost" onclick="show(\'loja\')">Ver produtos</button><button class="btn ghost" onclick="show(\'afiliado\')">Área de afiliado</button><button class="btn ghost" onclick="show(\'growth\')">Growth Center</button></div><small>Missões rotativas; não garantem vendas. Prioriza conteúdo útil e conversas reais.</small>';
+   list.parentNode.appendChild(box);
+  }
+  const growth=document.getElementById('growth-tools');if(growth&&!document.getElementById('zoObjections')){
+   const box=document.createElement('div');box.id='zoObjections';box.className='zo-start-box';box.innerHTML='<h2>Respostas a dúvidas comuns</h2><p class="hint">Usa respostas honestas e adapta ao contexto. Não pressiones nem inventes resultados.</p>'+objections.map((o,i)=>'<div class="zo-objection"><strong>'+o[0]+'</strong><p>'+o[1]+'</p><button class="btn ghost" onclick="zoCopyObjection('+i+')">Copiar resposta</button></div>').join('');growth.appendChild(box);
+  }
+ }
+ window.zoCopyObjection=function(i){const t=objections[i]&&objections[i][1];if(!t)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast('Resposta copiada ✓')).catch(()=>toast('Não foi possível copiar automaticamente'));}else toast('Copia manualmente a resposta');};
+ const oldToday=window.renderToday;if(typeof oldToday==='function'){window.renderToday=function(){oldToday();mount();};}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();
+</script>
+
+
 </body>
 </html>
